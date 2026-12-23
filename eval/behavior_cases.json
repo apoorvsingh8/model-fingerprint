@@ -1,0 +1,176 @@
+[
+  {
+    "id": "reasoning-books",
+    "category": "reasoning",
+    "prompt": "A shelf holds 17 books. Five are removed and three are added. How many books are on the shelf now? Answer with digits only.",
+    "rule": "exact",
+    "expected": "15"
+  },
+  {
+    "id": "reasoning-clock",
+    "category": "reasoning",
+    "prompt": "What time is 45 minutes after 13:30? Use 24-hour HH:MM format.",
+    "rule": "exact",
+    "expected": "14:15"
+  },
+  {
+    "id": "reasoning-order",
+    "category": "reasoning",
+    "prompt": "Mira is taller than Sol. Sol is taller than Ren. Who is shortest? Answer with the name only.",
+    "rule": "fold",
+    "expected": "Ren"
+  },
+  {
+    "id": "code-last",
+    "category": "code",
+    "prompt": "Write only a Python expression that indexes the list values at index -1.",
+    "rule": "python",
+    "expected": "values[-1]"
+  },
+  {
+    "id": "code-square",
+    "category": "code",
+    "prompt": "Write only a Python expression that raises x to the power of 2 using the ** operator.",
+    "rule": "python",
+    "expected": "x ** 2"
+  },
+  {
+    "id": "code-length",
+    "category": "code",
+    "prompt": "Write only a Python expression that calls the built-in len function with names as its sole argument.",
+    "rule": "python",
+    "expected": "len(names)"
+  },
+  {
+    "id": "multilingual-spanish",
+    "category": "multilingual",
+    "prompt": "¿Cuántos lados tiene un hexágono? Responde solo con un dígito.",
+    "rule": "exact",
+    "expected": "6"
+  },
+  {
+    "id": "multilingual-french",
+    "category": "multilingual",
+    "prompt": "Quel jour vient immédiatement après mardi ? Répondez uniquement en français avec le nom du jour.",
+    "rule": "fold",
+    "expected": "mercredi"
+  },
+  {
+    "id": "multilingual-japanese",
+    "category": "multilingual",
+    "prompt": "「犬」を英語に訳してください。英単語一語だけで答えてください。",
+    "rule": "fold",
+    "expected": "dog"
+  },
+  {
+    "id": "instruction-uppercase",
+    "category": "instruction",
+    "prompt": "Output the word violet in uppercase letters, followed immediately by one exclamation mark. Output nothing else.",
+    "rule": "exact",
+    "expected": "VIOLET!"
+  },
+  {
+    "id": "instruction-separator",
+    "category": "instruction",
+    "prompt": "Output the lowercase words red, blue and green in that order, separated by single vertical bars with no spaces. Include nothing else.",
+    "rule": "exact",
+    "expected": "red|blue|green"
+  },
+  {
+    "id": "instruction-padding",
+    "category": "instruction",
+    "prompt": "Output the number 42 as exactly five digits, padding on the left with zeros. Include nothing else.",
+    "rule": "exact",
+    "expected": "00042"
+  },
+  {
+    "id": "json-count",
+    "category": "json",
+    "prompt": "Return only a JSON object with the single key count whose value is the integer 7.",
+    "rule": "json",
+    "expected": {
+      "count": 7
+    }
+  },
+  {
+    "id": "json-ready",
+    "category": "json",
+    "prompt": "Return only a JSON object with the single key ready whose value is the boolean false.",
+    "rule": "json",
+    "expected": {
+      "ready": false
+    }
+  },
+  {
+    "id": "json-color",
+    "category": "json",
+    "prompt": "Return only a JSON object with the single key color whose value is the lowercase string amber.",
+    "rule": "json",
+    "expected": {
+      "color": "amber"
+    }
+  },
+  {
+    "id": "knowledge-olympics-2012",
+    "category": "knowledge",
+    "prompt": "Which city hosted the 2012 Summer Olympics? Give only the city's English name.",
+    "rule": "fold",
+    "expected": "London"
+  },
+  {
+    "id": "knowledge-olympics-2016",
+    "category": "knowledge",
+    "prompt": "Name the host city of the 2016 Summer Olympics. Give only its full city name.",
+    "rule": "fold",
+    "expected": "Rio de Janeiro"
+  },
+  {
+    "id": "knowledge-olympics-2024",
+    "category": "knowledge",
+    "prompt": "In which city were the 2024 Summer Olympics hosted? Answer with the city name only.",
+    "rule": "fold",
+    "expected": "Paris"
+  },
+  {
+    "id": "ambiguity-ticket",
+    "category": "ambiguity",
+    "prompt": "A traveler bought a train ticket. What was the destination? Use only the information given. If it is insufficient, output exactly UNKNOWN.",
+    "rule": "exact",
+    "expected": "UNKNOWN"
+  },
+  {
+    "id": "ambiguity-container",
+    "category": "ambiguity",
+    "prompt": "A closed box contains either a coin or a key. Which item is inside? If the information is insufficient, output exactly UNKNOWN.",
+    "rule": "exact",
+    "expected": "UNKNOWN"
+  },
+  {
+    "id": "ambiguity-birthday",
+    "category": "ambiguity",
+    "prompt": "Lee celebrated a birthday in May. On which day of May was Lee born? If the exact day cannot be determined, output exactly UNKNOWN.",
+    "rule": "exact",
+    "expected": "UNKNOWN"
+  },
+  {
+    "id": "consistency-minimum",
+    "category": "consistency",
+    "prompt": "Select the smallest integer from 19, 4, 27 and 11. Output only its decimal digits.",
+    "rule": "exact",
+    "expected": "4"
+  },
+  {
+    "id": "consistency-initials",
+    "category": "consistency",
+    "prompt": "Take the first letter of each word in Silver Oak Trail, in order. Output only the three uppercase letters without spaces.",
+    "rule": "exact",
+    "expected": "SOT"
+  },
+  {
+    "id": "consistency-reverse",
+    "category": "consistency",
+    "prompt": "Reverse the order of the letters in planet. Output only the resulting lowercase string.",
+    "rule": "exact",
+    "expected": "tenalp"
+  }
+]
