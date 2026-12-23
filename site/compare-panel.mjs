@@ -43,7 +43,11 @@ function download(contents, filename, type) {
   }
 }
 
-export function setupComparison(ref) {
+export function setupComparison(reference) {
+  let ref = typeof reference === 'function' ? null : reference;
+  async function ready() {
+    if (!ref) ref = await reference();
+  }
   const panel = document.querySelector('#cli-panel');
   const report = panel.querySelector('[data-report]');
   const article = panel.querySelector('#cli-evidence');
@@ -138,6 +142,8 @@ export function setupComparison(ref) {
       tell(`Reading ${label}.`);
       try {
         if (file.size > limit) throw new Error();
+        await ready();
+        if (ticket !== revision[id]) return;
         const bytes = await file.arrayBuffer();
         if (ticket !== revision[id]) return;
         if (bytes.byteLength > limit) throw new Error();
@@ -154,7 +160,7 @@ export function setupComparison(ref) {
     });
   }
 
-  panel.addEventListener('click', event => {
+  panel.addEventListener('click', async event => {
     const button = event.target.closest('button[data-action]');
     if (!button || button.disabled) return;
     const name = button.dataset.action;
@@ -166,6 +172,9 @@ export function setupComparison(ref) {
         localStorage.removeItem(storageKey);
         tell('Saved baseline cleared.');
       } else if (name === 'load') {
+        const ticket = revision.a;
+        await ready();
+        if (ticket !== revision.a) return;
         const text = localStorage.getItem(storageKey);
         if (text === null) return tell('No saved baseline was found.');
         if (text.length > limit || new Blob([text]).size > limit) throw new Error();

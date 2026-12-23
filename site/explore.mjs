@@ -1,3 +1,4 @@
+import { setupModels } from './model-panel.mjs';
 import { setupPlayground } from './encoder-panel.mjs';
 
 const media = matchMedia('(prefers-color-scheme: light)')
@@ -7,4 +8,5 @@ function theme() {
 theme()
 media.addEventListener('change', theme)
 
+setupModels(document.getElementById('models'));
 setupPlayground(document.getElementById('playground'));

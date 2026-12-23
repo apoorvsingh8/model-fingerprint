@@ -72,13 +72,56 @@ function demo(ref){
   $('deltas').append(row)
  })
 }
-try{
- const ref=await (await fetch('../reference.json')).json()
- directory(ref)
- $('filter').oninput=()=>directory(ref)
- demo(ref)
- $('scenario').onchange=()=>demo(ref)
-}catch{
- $('verdict').textContent='Sample unavailable. Reload the guide and check the reference version.'
- if(!$('total').textContent)$('total').textContent='Reference unavailable. Reload the guide.'
+
+const referenceArticles='article#example, article#coverage'
+let reference
+let loading=false
+let observer
+
+async function loadReference(){
+ if(reference || loading)return
+ loading=true
+ try{
+  const response=await fetch('../reference.json',{mode:'same-origin',credentials:'omit',redirect:'error'})
+  if(!response.ok)throw new Error('Reference unavailable')
+  const ref=await response.json()
+  directory(ref)
+  demo(ref)
+  reference=ref
+  observer?.disconnect()
+ }catch{
+  $('verdict').textContent='Sample unavailable. Reload the guide and check the reference version.'
+  if(!$('total').textContent)$('total').textContent='Reference unavailable. Reload the guide.'
+ }finally{
+  loading=false
+ }
 }
+
+$('filter').oninput=()=>{
+ if(reference)directory(reference)
+}
+$('scenario').onchange=()=>{
+ if(reference)demo(reference)
+}
+for(const article of document.querySelectorAll(referenceArticles)){
+ for(const event of ['focusin','input','change']){
+  article.addEventListener(event,loadReference)
+ }
+}
+if(typeof IntersectionObserver==='function'){
+ observer=new IntersectionObserver(entries=>{
+  if(entries.some(entry=>entry.isIntersecting))loadReference()
+ })
+ for(const article of document.querySelectorAll(referenceArticles))observer.observe(article)
+}
+
+function checkHash(){
+ let id
+ try{
+  id=decodeURIComponent(location.hash.slice(1))
+ }catch{return}
+ if(id && $(id)?.closest(referenceArticles))loadReference()
+}
+addEventListener('hashchange',checkHash)
+checkHash()
+if(document.activeElement?.closest(referenceArticles))loadReference()

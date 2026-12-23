@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="./keel-theme.css">
   <link rel="stylesheet" href="./site.css">
   <link rel="stylesheet" href="./explore.css">
+  <link rel="stylesheet" href="./models.css">
   <script type="module" src="./explore.mjs"></script>
 </head>
 <body>
@@ -15,6 +16,7 @@
     <nav aria-label="Main navigation">
       <img src="./logo.svg" width="42" height="42" alt="">
       <span class="brand">Tokenizer fingerprint</span>
+      <a href="#models">Models</a>
       <a href="./">Identify</a>
       <a href="./docs/">Guide</a>
     </nav>
@@ -31,6 +33,10 @@
       <p>Choose a tokenizer for the left and right sides. Select <strong>Show tokenizer details</strong> to inspect the pair, then <strong>Load tokenizers</strong>. Enter up to 4,096 UTF-16 code units and select <strong>Compare text</strong>.</p>
       <p>This page processes your text locally without saving it. Once the tokenizers load, you can compare text offline while the page stays open.</p>
       <div id="playground"></div>
+    </section>
+    <section id="models">
+      <h2>Compare models</h2>
+      <p>Start with Muse Glimmer and Spark, then choose any two of 42 pinned models. Compare vocabulary, probe counts and model card evidence. The selected model links open their source revisions.</p>
     </section>
     <section>
       <h2>Read the comparison</h2>

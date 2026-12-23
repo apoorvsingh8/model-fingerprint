@@ -188,9 +188,92 @@ function renderAdaptive(input, panel) {
   panel.append(element('h3', 'Reference models by candidate group'), models)
 }
 
-$('input').oninput = clear
-$('match').onclick = () => {
+const status = $('referenceStatus')
+const stats = $('stats')
+const families = $('families')
+let loading
+let revision = 0
+
+function announce(message) {
+  status.textContent = message
+}
+
+async function initializeReference() {
+  const response = await fetch('./reference.json', {mode: 'same-origin', credentials: 'omit', redirect: 'error'})
+  if (!response.ok) throw Error('Reference request failed')
+  const data = await response.json()
+  const directory = document.createDocumentFragment()
+  let modelCount = 0
+  for (const group of data.groups) {
+    modelCount += group.models.length
+    directory.append(element('strong', group.name),
+      element('p', group.models.map(m => m.repo + ' (' + m.vocab.toLocaleString() + ')').join(' · ')))
+  }
+  if (data.sets.length + 1 !== options.length ||
+      data.sets.some((_, i) => options[i + 1].value !== data.version + '-' + i)) {
+    throw Error('Reference version mismatch')
+  }
+  families.append(directory)
+  stats.textContent = data.groups.length + ' groups · ' + modelCount + ' models'
+  ref = data
+  $('generate').disabled = options.disabled = data.sets.length === 0
+  announce(data.sets.length ? 'Reference data ready.' : 'Reference data ready. No probe sets available.')
+}
+
+function ensureReference() {
+  if (!loading) {
+    announce('Loading reference data…')
+    loading = initializeReference().then(() => true, () => {
+      loading = undefined
+      announce('Reference data unavailable. Use a reference control again to retry.')
+      return false
+    })
+  }
+  return loading
+}
+
+setupComparison(async () => {
+  if (!await ensureReference()) throw Error('Reference unavailable')
+  return ref
+})
+
+for (const panel of [$('cli-panel').querySelector('details'), families.closest('details')]) {
+  panel.addEventListener('toggle', () => {
+    if (panel.open) void ensureReference()
+  })
+}
+
+$('generate').disabled = options.disabled = $('match').disabled = false
+options.onchange = async () => {
+  const action = ++revision
+  const index = options.selectedIndex - 1
+  if (!await ensureReference()) {
+    if (action === revision) options.selectedIndex = currentIndex + 1
+    return
+  }
+  if (action === revision) choose(index)
+}
+$('generate').onclick = async () => {
+  const action = ++revision
+  if (!await ensureReference() || action !== revision) return
+  const count = ref.sets.length
+  if (!count) return
+  let index = Math.floor(Math.random() * count)
+  if (count > 1 && currentIndex >= 0) {
+    index = (currentIndex + 1 + Math.floor(Math.random() * (count - 1))) % count
+  }
+  choose(index)
+}
+
+$('input').oninput = () => {
+  ++revision
   clear()
+  void ensureReference()
+}
+$('match').onclick = async () => {
+  clear()
+  const action = ++revision
+  if (!await ensureReference() || action !== revision) return
   try {
     const input = $('input').value
     const panel = $('results')
@@ -202,35 +285,4 @@ $('match').onclick = () => {
   } catch (e) {
     $('error').textContent = e.message
   }
-}
-
-try {
-  const response = await fetch('./reference.json')
-  if (!response.ok) throw Error()
-  ref = await response.json()
-  setupComparison(ref)
-  $('stats').textContent = ref.groups.length + ' groups · ' + ref.groups.flatMap(g => g.models).length + ' models'
-  ref.groups.forEach(g => {
-    $('families').append(element('strong', g.name),
-      element('p', g.models.map(m => m.repo + ' (' + m.vocab.toLocaleString() + ')').join(' · ')))
-  })
-  ref.sets.forEach((_, i) => {
-    const id = ref.version + '-' + i
-    const option = element('option', id)
-    option.value = id
-    options.add(option)
-  })
-  options.onchange = () => choose(options.selectedIndex - 1)
-  $('generate').onclick = () => {
-    const count = ref.sets.length
-    let index = Math.floor(Math.random() * count)
-    if (count > 1 && currentIndex >= 0) {
-      index = (currentIndex + 1 + Math.floor(Math.random() * (count - 1))) % count
-    }
-    choose(index)
-  }
-  $('match').disabled = false
-  $('generate').disabled = ref.sets.length === 0
-} catch {
-  $('error').textContent = 'Reference data unavailable. Reload to try again.'
 }

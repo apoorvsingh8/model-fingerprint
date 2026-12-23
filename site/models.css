@@ -1,0 +1,203 @@
+#models {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  color: var(--ink);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+#models,
+#models * {
+  box-sizing: border-box;
+}
+
+#models > .model-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 0.75rem;
+}
+
+#models .model-controls label {
+  display: grid;
+  min-inline-size: 0;
+  gap: 0.25rem;
+}
+
+#models .model-controls label > span {
+  font-weight: 600;
+}
+
+#models .model-controls select,
+#models .model-controls button {
+  min-block-size: 2.75rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+#models .model-controls select {
+  inline-size: 100%;
+  min-inline-size: 0;
+  text-overflow: ellipsis;
+  padding-inline-end: 2rem;
+  background-image: var(--chevron-down);
+  background-position: right 16px center, right 10px center;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+}
+
+#models .model-controls button {
+  background-color: var(--elevated);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#models .model-controls button:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+
+#models > p[role="status"] {
+  margin-block: 0.5rem 0.75rem;
+  color: var(--muted);
+}
+
+#models .model-results {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+#models .model-scroll {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+}
+
+#models table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  background-color: var(--surface);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+#models caption {
+  padding: 0.5rem 0.65rem;
+  text-align: start;
+  font-weight: 700;
+}
+
+#models :is(th, td) {
+  padding: 0.45rem 0.65rem;
+  border-block-end: 1px solid var(--line);
+  text-align: start;
+  vertical-align: top;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+#models thead th {
+  border-block-end-color: var(--line-strong);
+  background-color: var(--elevated);
+}
+
+#models .model-scroll :is(th, td) {
+  min-inline-size: 7rem;
+}
+
+#models .model-trees h3 {
+  margin: 0 0 0.45rem;
+}
+
+#models .model-trees ul {
+  margin-block: 0.25rem;
+  padding-inline-start: 1.25rem;
+}
+
+#models .model-trees > ul + ul {
+  margin-block-start: 0.65rem;
+}
+
+#models .model-trees a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+#models details {
+  min-inline-size: 0;
+}
+
+#models summary {
+  padding-block: 0.4rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#models :focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+#models .model-scroll :focus-visible {
+  outline-offset: -2px;
+}
+
+@media (max-width: 600px) {
+  #models > .model-controls {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  #models :is(th, td) {
+    padding: 0.4rem 0.5rem;
+  }
+}
+
+@media print {
+  #models > .model-controls {
+    display: none;
+  }
+
+  #models .model-results,
+  #models .model-scroll {
+    display: block;
+    overflow: visible;
+  }
+
+  #models .model-results > * + * {
+    margin-block-start: 0.75rem;
+  }
+
+  #models details::details-content {
+    display: block;
+    content-visibility: visible;
+    block-size: auto;
+    overflow: visible;
+  }
+
+  #models details > .model-scroll {
+    display: block;
+  }
+
+  #models table {
+    table-layout: fixed;
+    font-size: 9pt;
+  }
+
+  #models .model-scroll :is(th, td) {
+    min-inline-size: 0;
+  }
+
+  #models tr {
+    break-inside: avoid;
+  }
+}
