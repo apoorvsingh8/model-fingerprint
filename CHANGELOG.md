@@ -2,7 +2,7 @@
 
 ## v0.2.0
 
-- Added [Adaptive Python](docs/adaptive.md). It chooses probes from the current set and can stop as soon as the tokenizer group decision is settled.
+- Added [Adaptive Python](docs/adaptive.md). It chooses probes from the current set and can stop early when score bounds settle the tokenizer group decision.
 - Added local replay of ordered `IDENTIFY v2` lines, a candidate table, evidence for each measured signal and explicit limits on what a match tells you. Fixed scripts and manual JSON still work.
 - Compared 12 paired runs on four reused checkpoints. Both methods agreed with the expected group or abstention in every pair. Adaptive runs averaged 10.5 requests overall and 11 on the evaluation split, versus 13 for full runs. This small sample cannot establish general accuracy.
 

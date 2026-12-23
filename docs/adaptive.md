@@ -1,6 +1,6 @@
 # Adaptive Python probes
 
-Adaptive Python selects probes as it runs and stops when the remaining probes cannot change the group decision. It uses at most 13 API requests, including the baseline.
+Adaptive Python selects probes as it runs and can stop early when score bounds prove that the remaining probes cannot change the group decision. The rules can require more probes than the theoretical minimum. It uses at most 13 API requests, including the baseline.
 
 Only test endpoints you have permission to use. Your provider may charge for each request.
 

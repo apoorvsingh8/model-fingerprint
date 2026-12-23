@@ -49,7 +49,7 @@ unset API_KEY</code></pre>
 <p>Enter your key when prompted. Expect at least 42 seconds of pauses plus network and generation time. A quiet terminal is normal. Success produces a single line starting with <code>IDENTIFY v1</code>.</p>
 <p>Copy the whole line into <strong>Compare counts</strong> and click <strong>Identify tokenizer</strong>. Expand a candidate to inspect all twelve comparisons. Use <strong>Copy result line</strong> to save the numbers for later. To check consistency, repeat with a different set and keep the endpoint settings unchanged.</p></article>
 <article id="adaptive"><h2>Run Adaptive Python</h2>
-<p>Adaptive Python makes <strong>5–13 API requests</strong>, including the baseline. It selects each probe using earlier results and stops when the remaining probes cannot change the group decision.</p>
+<p>Adaptive Python makes <strong>5–13 API requests</strong>, including the baseline. It selects each probe using earlier results and can stop early when score bounds prove that the remaining probes cannot change the group decision. The rules can require more probes than the theoretical minimum.</p>
 <ol>
 <li>Select <strong>Generate probe set</strong>, then <strong>Adaptive Python</strong>. Save the script locally as <code>adaptive.py</code>.</li>
 <li>Set <code>BASE_URL</code> to your API base URL ending in <code>/v1</code> and <code>MODEL</code> to a model name your endpoint accepts. Use HTTPS. HTTP requires a literal loopback IP address, such as <code>http://127.0.0.1:8000/v1</code>. The hostname <code>localhost</code> does not qualify.</li>
