@@ -41,3 +41,7 @@ See the [guide](../site/docs/index.html) for the collection workflow and [CONTRI
 [Tokenizer component inventory](tokenizers.md) compares 26 references across 11 groups, including revision-specific metadata and local marker measurements.
 
 [Offline provenance comparisons](model-provenance-kit.md) explains how to test whether weight evidence helps interpret a count tie when both snapshots are available.
+
+## Adaptive identification
+
+[Choosing the next probe](adaptive.md) explains how to prioritize informative measurements and when a partial observation guarantees the same top group as the full set.
