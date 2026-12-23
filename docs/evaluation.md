@@ -52,3 +52,11 @@ Use `compare(cases, split, baseline, candidate, groups)` in [paired.py](../eval/
 Accounting covers every submitted row in each arm. Accuracy and mean request cost use only aliases present in both arms. Read the missing counts and complete checkpoint count first. A missing difficult case can inflate a paired score. An undefined ratio appears as null. When both arms replay the same measurements, their request costs describe separate strategies. Adding those costs would double-count shared requests.
 
 The review flag requires complete blind coverage, known and unknown cases, no invalid or quarantined measurements and no individual top-1 losses. Improvements elsewhere cannot cancel a loss. The flag does not verify the source of a ranking, prove that every intended panel ran, measure member-level resolution or authorize a release.
+
+## Checking three repeats per checkpoint
+
+Use `summarize_classes(cases, split, baseline, candidate, groups)` from [classes.py](../eval/classes.py) with the same inputs as the paired comparison. Each checkpoint in the selected split must have exactly three scheduled aliases with repeat numbers 0, 1 and 2.
+
+Read the known and unknown tables separately. For known checkpoints, a correct decision ranks the labeled group first. For unknown checkpoints, a correct decision abstains. Each repeat records the transition from baseline correctness to candidate correctness. If either observation is absent, the transition is missing. Only complete pairs contribute to correct counts. Only fully paired checkpoints contribute to three-of-three correctness and first-decision consistency. A system can make the same wrong decision three times.
+
+These totals describe the selected checkpoints. Repeats test consistency. They do not add independent examples. See [the synthetic examples](../eval/test_classes.py) for how to represent omitted measurements and abstentions.
