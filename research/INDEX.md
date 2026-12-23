@@ -63,3 +63,5 @@ See the [guide](../site/docs/index.html) for the collection workflow and [CONTRI
 [Attribution evidence](attribution.md) reviews alternatives when models share a tokenizer. The [proposed validation protocol](confidence-protocol.md) describes how to compare partial probability distributions, control for serving conditions and test calibration before reporting confidence.
 
 [Behavior checks](behavior.md) explains the [24 original prompts](../eval/behavior_cases.json), how the scoring rules work and why consistency alone cannot establish identity.
+
+Compare the [failed transfer](../eval/results/2026-12-23-study.md) with the [equal-weight replication](../eval/results/2026-12-23-replication.md). The [paired controls](../eval/results/2026-12-23-robustness.md) examine prompt counts under serving changes separately.

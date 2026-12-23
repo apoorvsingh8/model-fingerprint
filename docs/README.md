@@ -4,6 +4,7 @@
 
 ## Choose a path
 
+- [Release report](report.md) summarizes held-out results, failure cases and next steps.
 - [How it works](how-it-works.md) traces the count comparison and optional follow-up tests.
 - [Limitations](limitations.md) covers shared tokenizers, routing and uncertain results.
 - [Privacy and security](privacy-and-security.md) explains which data leaves your device and what a saved baseline retains.

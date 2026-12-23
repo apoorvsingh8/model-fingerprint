@@ -1,0 +1,1266 @@
+{
+  "rows": [
+    {
+      "case": "pythia-0",
+      "condition": "baseline",
+      "truth": "Pythia",
+      "set": 0,
+      "counts": [
+        7,
+        21,
+        19,
+        17,
+        21,
+        56,
+        10,
+        14,
+        14,
+        14,
+        11,
+        13,
+        11
+      ]
+    },
+    {
+      "case": "pythia-1",
+      "condition": "baseline",
+      "truth": "Pythia",
+      "set": 0,
+      "counts": [
+        7,
+        21,
+        19,
+        17,
+        21,
+        56,
+        10,
+        14,
+        14,
+        14,
+        11,
+        13,
+        11
+      ]
+    },
+    {
+      "case": "pythia-2",
+      "condition": "baseline",
+      "truth": "Pythia",
+      "set": 0,
+      "counts": [
+        7,
+        21,
+        19,
+        17,
+        21,
+        56,
+        10,
+        14,
+        14,
+        14,
+        11,
+        13,
+        11
+      ]
+    },
+    {
+      "case": "pythia-0",
+      "condition": "hidden",
+      "truth": "Pythia",
+      "set": 0,
+      "counts": [
+        19,
+        33,
+        31,
+        29,
+        33,
+        68,
+        22,
+        26,
+        26,
+        26,
+        23,
+        25,
+        23
+      ]
+    },
+    {
+      "case": "pythia-1",
+      "condition": "hidden",
+      "truth": "Pythia",
+      "set": 0,
+      "counts": [
+        19,
+        33,
+        31,
+        29,
+        33,
+        68,
+        22,
+        26,
+        26,
+        26,
+        23,
+        25,
+        23
+      ]
+    },
+    {
+      "case": "pythia-2",
+      "condition": "hidden",
+      "truth": "Pythia",
+      "set": 0,
+      "counts": [
+        19,
+        33,
+        31,
+        29,
+        33,
+        68,
+        22,
+        26,
+        26,
+        26,
+        23,
+        25,
+        23
+      ]
+    },
+    {
+      "case": "pythia-0",
+      "condition": "sampling",
+      "truth": "Pythia",
+      "set": 0,
+      "counts": [
+        7,
+        21,
+        19,
+        17,
+        21,
+        56,
+        10,
+        14,
+        14,
+        14,
+        11,
+        13,
+        11
+      ]
+    },
+    {
+      "case": "pythia-1",
+      "condition": "sampling",
+      "truth": "Pythia",
+      "set": 0,
+      "counts": [
+        7,
+        21,
+        19,
+        17,
+        21,
+        56,
+        10,
+        14,
+        14,
+        14,
+        11,
+        13,
+        11
+      ]
+    },
+    {
+      "case": "pythia-2",
+      "condition": "sampling",
+      "truth": "Pythia",
+      "set": 0,
+      "counts": [
+        7,
+        21,
+        19,
+        17,
+        21,
+        56,
+        10,
+        14,
+        14,
+        14,
+        11,
+        13,
+        11
+      ]
+    },
+    {
+      "case": "pythia-0",
+      "condition": "bracket",
+      "truth": "Pythia",
+      "set": 0,
+      "counts": [
+        15,
+        29,
+        27,
+        25,
+        29,
+        64,
+        18,
+        22,
+        22,
+        22,
+        19,
+        21,
+        19
+      ]
+    },
+    {
+      "case": "pythia-1",
+      "condition": "bracket",
+      "truth": "Pythia",
+      "set": 0,
+      "counts": [
+        15,
+        29,
+        27,
+        25,
+        29,
+        64,
+        18,
+        22,
+        22,
+        22,
+        19,
+        21,
+        19
+      ]
+    },
+    {
+      "case": "pythia-2",
+      "condition": "bracket",
+      "truth": "Pythia",
+      "set": 0,
+      "counts": [
+        15,
+        29,
+        27,
+        25,
+        29,
+        64,
+        18,
+        22,
+        22,
+        22,
+        19,
+        21,
+        19
+      ]
+    },
+    {
+      "case": "salamandra-0",
+      "condition": "baseline",
+      "truth": null,
+      "set": 0,
+      "counts": [
+        7,
+        38,
+        19,
+        37,
+        35,
+        93,
+        14,
+        14,
+        16,
+        15,
+        11,
+        14,
+        11
+      ]
+    },
+    {
+      "case": "salamandra-1",
+      "condition": "baseline",
+      "truth": null,
+      "set": 0,
+      "counts": [
+        7,
+        38,
+        19,
+        37,
+        35,
+        93,
+        14,
+        14,
+        16,
+        15,
+        11,
+        14,
+        11
+      ]
+    },
+    {
+      "case": "salamandra-2",
+      "condition": "baseline",
+      "truth": null,
+      "set": 0,
+      "counts": [
+        7,
+        38,
+        19,
+        37,
+        35,
+        93,
+        14,
+        14,
+        16,
+        15,
+        11,
+        14,
+        11
+      ]
+    },
+    {
+      "case": "salamandra-0",
+      "condition": "hidden",
+      "truth": null,
+      "set": 0,
+      "counts": [
+        20,
+        51,
+        32,
+        50,
+        48,
+        106,
+        27,
+        27,
+        29,
+        28,
+        24,
+        27,
+        24
+      ]
+    },
+    {
+      "case": "salamandra-1",
+      "condition": "hidden",
+      "truth": null,
+      "set": 0,
+      "counts": [
+        20,
+        51,
+        32,
+        50,
+        48,
+        106,
+        27,
+        27,
+        29,
+        28,
+        24,
+        27,
+        24
+      ]
+    },
+    {
+      "case": "salamandra-2",
+      "condition": "hidden",
+      "truth": null,
+      "set": 0,
+      "counts": [
+        20,
+        51,
+        32,
+        50,
+        48,
+        106,
+        27,
+        27,
+        29,
+        28,
+        24,
+        27,
+        24
+      ]
+    },
+    {
+      "case": "salamandra-0",
+      "condition": "sampling",
+      "truth": null,
+      "set": 0,
+      "counts": [
+        7,
+        38,
+        19,
+        37,
+        35,
+        93,
+        14,
+        14,
+        16,
+        15,
+        11,
+        14,
+        11
+      ]
+    },
+    {
+      "case": "salamandra-1",
+      "condition": "sampling",
+      "truth": null,
+      "set": 0,
+      "counts": [
+        7,
+        38,
+        19,
+        37,
+        35,
+        93,
+        14,
+        14,
+        16,
+        15,
+        11,
+        14,
+        11
+      ]
+    },
+    {
+      "case": "salamandra-2",
+      "condition": "sampling",
+      "truth": null,
+      "set": 0,
+      "counts": [
+        7,
+        38,
+        19,
+        37,
+        35,
+        93,
+        14,
+        14,
+        16,
+        15,
+        11,
+        14,
+        11
+      ]
+    },
+    {
+      "case": "salamandra-0",
+      "condition": "bracket",
+      "truth": null,
+      "set": 0,
+      "counts": [
+        16,
+        47,
+        28,
+        46,
+        44,
+        102,
+        23,
+        23,
+        25,
+        24,
+        20,
+        23,
+        20
+      ]
+    },
+    {
+      "case": "salamandra-1",
+      "condition": "bracket",
+      "truth": null,
+      "set": 0,
+      "counts": [
+        16,
+        47,
+        28,
+        46,
+        44,
+        102,
+        23,
+        23,
+        25,
+        24,
+        20,
+        23,
+        20
+      ]
+    },
+    {
+      "case": "salamandra-2",
+      "condition": "bracket",
+      "truth": null,
+      "set": 0,
+      "counts": [
+        16,
+        47,
+        28,
+        46,
+        44,
+        102,
+        23,
+        23,
+        25,
+        24,
+        20,
+        23,
+        20
+      ]
+    },
+    {
+      "case": "qwen-0",
+      "condition": "baseline",
+      "truth": "Qwen 2.5 / 3",
+      "set": 0,
+      "counts": [
+        6,
+        14,
+        13,
+        12,
+        17,
+        35,
+        9,
+        13,
+        15,
+        13,
+        10,
+        11,
+        10
+      ]
+    },
+    {
+      "case": "qwen-1",
+      "condition": "baseline",
+      "truth": "Qwen 2.5 / 3",
+      "set": 0,
+      "counts": [
+        6,
+        14,
+        13,
+        12,
+        17,
+        35,
+        9,
+        13,
+        15,
+        13,
+        10,
+        11,
+        10
+      ]
+    },
+    {
+      "case": "qwen-2",
+      "condition": "baseline",
+      "truth": "Qwen 2.5 / 3",
+      "set": 0,
+      "counts": [
+        6,
+        14,
+        13,
+        12,
+        17,
+        35,
+        9,
+        13,
+        15,
+        13,
+        10,
+        11,
+        10
+      ]
+    },
+    {
+      "case": "qwen-0",
+      "condition": "hidden",
+      "truth": "Qwen 2.5 / 3",
+      "set": 0,
+      "counts": [
+        16,
+        24,
+        23,
+        22,
+        27,
+        45,
+        19,
+        23,
+        25,
+        23,
+        20,
+        21,
+        20
+      ]
+    },
+    {
+      "case": "qwen-1",
+      "condition": "hidden",
+      "truth": "Qwen 2.5 / 3",
+      "set": 0,
+      "counts": [
+        16,
+        24,
+        23,
+        22,
+        27,
+        45,
+        19,
+        23,
+        25,
+        23,
+        20,
+        21,
+        20
+      ]
+    },
+    {
+      "case": "qwen-2",
+      "condition": "hidden",
+      "truth": "Qwen 2.5 / 3",
+      "set": 0,
+      "counts": [
+        16,
+        24,
+        23,
+        22,
+        27,
+        45,
+        19,
+        23,
+        25,
+        23,
+        20,
+        21,
+        20
+      ]
+    },
+    {
+      "case": "qwen-0",
+      "condition": "sampling",
+      "truth": "Qwen 2.5 / 3",
+      "set": 0,
+      "counts": [
+        6,
+        14,
+        13,
+        12,
+        17,
+        35,
+        9,
+        13,
+        15,
+        13,
+        10,
+        11,
+        10
+      ]
+    },
+    {
+      "case": "qwen-1",
+      "condition": "sampling",
+      "truth": "Qwen 2.5 / 3",
+      "set": 0,
+      "counts": [
+        6,
+        14,
+        13,
+        12,
+        17,
+        35,
+        9,
+        13,
+        15,
+        13,
+        10,
+        11,
+        10
+      ]
+    },
+    {
+      "case": "qwen-2",
+      "condition": "sampling",
+      "truth": "Qwen 2.5 / 3",
+      "set": 0,
+      "counts": [
+        6,
+        14,
+        13,
+        12,
+        17,
+        35,
+        9,
+        13,
+        15,
+        13,
+        10,
+        11,
+        10
+      ]
+    },
+    {
+      "case": "qwen-0",
+      "condition": "bracket",
+      "truth": "Qwen 2.5 / 3",
+      "set": 0,
+      "counts": [
+        13,
+        21,
+        20,
+        19,
+        24,
+        42,
+        16,
+        20,
+        22,
+        20,
+        17,
+        18,
+        17
+      ]
+    },
+    {
+      "case": "qwen-1",
+      "condition": "bracket",
+      "truth": "Qwen 2.5 / 3",
+      "set": 0,
+      "counts": [
+        13,
+        21,
+        20,
+        19,
+        24,
+        42,
+        16,
+        20,
+        22,
+        20,
+        17,
+        18,
+        17
+      ]
+    },
+    {
+      "case": "qwen-2",
+      "condition": "bracket",
+      "truth": "Qwen 2.5 / 3",
+      "set": 0,
+      "counts": [
+        13,
+        21,
+        20,
+        19,
+        24,
+        42,
+        16,
+        20,
+        22,
+        20,
+        17,
+        18,
+        17
+      ]
+    },
+    {
+      "case": "qwen-0",
+      "condition": "quantized",
+      "truth": "Qwen 2.5 / 3",
+      "set": 0,
+      "counts": [
+        6,
+        14,
+        13,
+        12,
+        17,
+        35,
+        9,
+        13,
+        15,
+        13,
+        10,
+        11,
+        10
+      ]
+    },
+    {
+      "case": "qwen-1",
+      "condition": "quantized",
+      "truth": "Qwen 2.5 / 3",
+      "set": 0,
+      "counts": [
+        6,
+        14,
+        13,
+        12,
+        17,
+        35,
+        9,
+        13,
+        15,
+        13,
+        10,
+        11,
+        10
+      ]
+    },
+    {
+      "case": "qwen-2",
+      "condition": "quantized",
+      "truth": "Qwen 2.5 / 3",
+      "set": 0,
+      "counts": [
+        6,
+        14,
+        13,
+        12,
+        17,
+        35,
+        9,
+        13,
+        15,
+        13,
+        10,
+        11,
+        10
+      ]
+    },
+    {
+      "case": "qwen-0",
+      "condition": "adapter",
+      "truth": "Qwen 2.5 / 3",
+      "set": 0,
+      "counts": [
+        6,
+        14,
+        13,
+        12,
+        17,
+        35,
+        9,
+        13,
+        15,
+        13,
+        10,
+        11,
+        10
+      ]
+    },
+    {
+      "case": "qwen-1",
+      "condition": "adapter",
+      "truth": "Qwen 2.5 / 3",
+      "set": 0,
+      "counts": [
+        6,
+        14,
+        13,
+        12,
+        17,
+        35,
+        9,
+        13,
+        15,
+        13,
+        10,
+        11,
+        10
+      ]
+    },
+    {
+      "case": "qwen-2",
+      "condition": "adapter",
+      "truth": "Qwen 2.5 / 3",
+      "set": 0,
+      "counts": [
+        6,
+        14,
+        13,
+        12,
+        17,
+        35,
+        9,
+        13,
+        15,
+        13,
+        10,
+        11,
+        10
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "pythia-0",
+      "condition": "baseline",
+      "group": "Pythia",
+      "correct": true,
+      "changed": 0,
+      "offset": 0,
+      "same_group": true
+    },
+    {
+      "case": "pythia-0",
+      "condition": "bracket",
+      "group": "Pythia",
+      "correct": true,
+      "changed": 0,
+      "offset": 8,
+      "same_group": true
+    },
+    {
+      "case": "pythia-0",
+      "condition": "hidden",
+      "group": "Pythia",
+      "correct": true,
+      "changed": 0,
+      "offset": 12,
+      "same_group": true
+    },
+    {
+      "case": "pythia-0",
+      "condition": "sampling",
+      "group": "Pythia",
+      "correct": true,
+      "changed": 0,
+      "offset": 0,
+      "same_group": true
+    },
+    {
+      "case": "pythia-1",
+      "condition": "baseline",
+      "group": "Pythia",
+      "correct": true,
+      "changed": 0,
+      "offset": 0,
+      "same_group": true
+    },
+    {
+      "case": "pythia-1",
+      "condition": "bracket",
+      "group": "Pythia",
+      "correct": true,
+      "changed": 0,
+      "offset": 8,
+      "same_group": true
+    },
+    {
+      "case": "pythia-1",
+      "condition": "hidden",
+      "group": "Pythia",
+      "correct": true,
+      "changed": 0,
+      "offset": 12,
+      "same_group": true
+    },
+    {
+      "case": "pythia-1",
+      "condition": "sampling",
+      "group": "Pythia",
+      "correct": true,
+      "changed": 0,
+      "offset": 0,
+      "same_group": true
+    },
+    {
+      "case": "pythia-2",
+      "condition": "baseline",
+      "group": "Pythia",
+      "correct": true,
+      "changed": 0,
+      "offset": 0,
+      "same_group": true
+    },
+    {
+      "case": "pythia-2",
+      "condition": "bracket",
+      "group": "Pythia",
+      "correct": true,
+      "changed": 0,
+      "offset": 8,
+      "same_group": true
+    },
+    {
+      "case": "pythia-2",
+      "condition": "hidden",
+      "group": "Pythia",
+      "correct": true,
+      "changed": 0,
+      "offset": 12,
+      "same_group": true
+    },
+    {
+      "case": "pythia-2",
+      "condition": "sampling",
+      "group": "Pythia",
+      "correct": true,
+      "changed": 0,
+      "offset": 0,
+      "same_group": true
+    },
+    {
+      "case": "qwen-0",
+      "condition": "adapter",
+      "group": "Qwen 2.5 / 3",
+      "correct": true,
+      "changed": 0,
+      "offset": 0,
+      "same_group": true
+    },
+    {
+      "case": "qwen-0",
+      "condition": "baseline",
+      "group": "Qwen 2.5 / 3",
+      "correct": true,
+      "changed": 0,
+      "offset": 0,
+      "same_group": true
+    },
+    {
+      "case": "qwen-0",
+      "condition": "bracket",
+      "group": "Qwen 2.5 / 3",
+      "correct": true,
+      "changed": 0,
+      "offset": 7,
+      "same_group": true
+    },
+    {
+      "case": "qwen-0",
+      "condition": "hidden",
+      "group": "Qwen 2.5 / 3",
+      "correct": true,
+      "changed": 0,
+      "offset": 10,
+      "same_group": true
+    },
+    {
+      "case": "qwen-0",
+      "condition": "quantized",
+      "group": "Qwen 2.5 / 3",
+      "correct": true,
+      "changed": 0,
+      "offset": 0,
+      "same_group": true
+    },
+    {
+      "case": "qwen-0",
+      "condition": "sampling",
+      "group": "Qwen 2.5 / 3",
+      "correct": true,
+      "changed": 0,
+      "offset": 0,
+      "same_group": true
+    },
+    {
+      "case": "qwen-1",
+      "condition": "adapter",
+      "group": "Qwen 2.5 / 3",
+      "correct": true,
+      "changed": 0,
+      "offset": 0,
+      "same_group": true
+    },
+    {
+      "case": "qwen-1",
+      "condition": "baseline",
+      "group": "Qwen 2.5 / 3",
+      "correct": true,
+      "changed": 0,
+      "offset": 0,
+      "same_group": true
+    },
+    {
+      "case": "qwen-1",
+      "condition": "bracket",
+      "group": "Qwen 2.5 / 3",
+      "correct": true,
+      "changed": 0,
+      "offset": 7,
+      "same_group": true
+    },
+    {
+      "case": "qwen-1",
+      "condition": "hidden",
+      "group": "Qwen 2.5 / 3",
+      "correct": true,
+      "changed": 0,
+      "offset": 10,
+      "same_group": true
+    },
+    {
+      "case": "qwen-1",
+      "condition": "quantized",
+      "group": "Qwen 2.5 / 3",
+      "correct": true,
+      "changed": 0,
+      "offset": 0,
+      "same_group": true
+    },
+    {
+      "case": "qwen-1",
+      "condition": "sampling",
+      "group": "Qwen 2.5 / 3",
+      "correct": true,
+      "changed": 0,
+      "offset": 0,
+      "same_group": true
+    },
+    {
+      "case": "qwen-2",
+      "condition": "adapter",
+      "group": "Qwen 2.5 / 3",
+      "correct": true,
+      "changed": 0,
+      "offset": 0,
+      "same_group": true
+    },
+    {
+      "case": "qwen-2",
+      "condition": "baseline",
+      "group": "Qwen 2.5 / 3",
+      "correct": true,
+      "changed": 0,
+      "offset": 0,
+      "same_group": true
+    },
+    {
+      "case": "qwen-2",
+      "condition": "bracket",
+      "group": "Qwen 2.5 / 3",
+      "correct": true,
+      "changed": 0,
+      "offset": 7,
+      "same_group": true
+    },
+    {
+      "case": "qwen-2",
+      "condition": "hidden",
+      "group": "Qwen 2.5 / 3",
+      "correct": true,
+      "changed": 0,
+      "offset": 10,
+      "same_group": true
+    },
+    {
+      "case": "qwen-2",
+      "condition": "quantized",
+      "group": "Qwen 2.5 / 3",
+      "correct": true,
+      "changed": 0,
+      "offset": 0,
+      "same_group": true
+    },
+    {
+      "case": "qwen-2",
+      "condition": "sampling",
+      "group": "Qwen 2.5 / 3",
+      "correct": true,
+      "changed": 0,
+      "offset": 0,
+      "same_group": true
+    },
+    {
+      "case": "salamandra-0",
+      "condition": "baseline",
+      "group": null,
+      "correct": true,
+      "changed": 0,
+      "offset": 0,
+      "same_group": true
+    },
+    {
+      "case": "salamandra-0",
+      "condition": "bracket",
+      "group": null,
+      "correct": true,
+      "changed": 0,
+      "offset": 9,
+      "same_group": true
+    },
+    {
+      "case": "salamandra-0",
+      "condition": "hidden",
+      "group": null,
+      "correct": true,
+      "changed": 0,
+      "offset": 13,
+      "same_group": true
+    },
+    {
+      "case": "salamandra-0",
+      "condition": "sampling",
+      "group": null,
+      "correct": true,
+      "changed": 0,
+      "offset": 0,
+      "same_group": true
+    },
+    {
+      "case": "salamandra-1",
+      "condition": "baseline",
+      "group": null,
+      "correct": true,
+      "changed": 0,
+      "offset": 0,
+      "same_group": true
+    },
+    {
+      "case": "salamandra-1",
+      "condition": "bracket",
+      "group": null,
+      "correct": true,
+      "changed": 0,
+      "offset": 9,
+      "same_group": true
+    },
+    {
+      "case": "salamandra-1",
+      "condition": "hidden",
+      "group": null,
+      "correct": true,
+      "changed": 0,
+      "offset": 13,
+      "same_group": true
+    },
+    {
+      "case": "salamandra-1",
+      "condition": "sampling",
+      "group": null,
+      "correct": true,
+      "changed": 0,
+      "offset": 0,
+      "same_group": true
+    },
+    {
+      "case": "salamandra-2",
+      "condition": "baseline",
+      "group": null,
+      "correct": true,
+      "changed": 0,
+      "offset": 0,
+      "same_group": true
+    },
+    {
+      "case": "salamandra-2",
+      "condition": "bracket",
+      "group": null,
+      "correct": true,
+      "changed": 0,
+      "offset": 9,
+      "same_group": true
+    },
+    {
+      "case": "salamandra-2",
+      "condition": "hidden",
+      "group": null,
+      "correct": true,
+      "changed": 0,
+      "offset": 13,
+      "same_group": true
+    },
+    {
+      "case": "salamandra-2",
+      "condition": "sampling",
+      "group": null,
+      "correct": true,
+      "changed": 0,
+      "offset": 0,
+      "same_group": true
+    }
+  ]
+}
