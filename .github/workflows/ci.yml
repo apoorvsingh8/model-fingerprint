@@ -1,0 +1,27 @@
+name: CI
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check publication history
+        run: python3 build/check_public.py
+      - name: Install Gitleaks
+        run: |
+          GOBIN="$RUNNER_TEMP/bin" go install github.com/zricethezav/gitleaks/v8@v8.30.1
+      - name: Scan Git history
+        run: |
+          "$RUNNER_TEMP/bin/gitleaks" git --config build/gitleaks.toml --redact --log-opts="HEAD" .
+      - name: Run tests
+        run: node --test tests/*.test.mjs
+      - run: python3 -m unittest discover -s tests
+      - name: Build
+        run: ./build.sh

@@ -1,0 +1,42 @@
+# Model Fingerprint
+
+[Live tool](https://ai.apoorvsingh.com/identify/) · [Guide](https://ai.apoorvsingh.com/identify/docs/) · [Documentation](docs/README.md)
+
+Only test endpoints you have permission to use.
+
+Model Fingerprint is a static web app that compares token counts from a model endpoint with a pinned reference collection. It generates a Bash or Python script for you to run locally. The browser scores the counts you paste back into the app.
+
+## Run a comparison
+
+1. Open the app and generate a Bash or Python script.
+2. Review the script before running it. Set `BASE_URL` to your API base URL ending in `/v1` and `MODEL` to the model identifier accepted by your endpoint.
+3. Set `API_KEY` or leave it unset to enter your key at the hidden prompt.
+4. Run the script locally. It makes 13 API calls, one for the baseline and one for each of 12 probes. Your provider may charge for these calls.
+5. Copy the single output line beginning with `IDENTIFY v1` and paste it into the app.
+
+The browser uses only the counts for scoring. The script sends requests to the endpoint you configure. Keep your API key out of the browser input, issues, and shared logs.
+
+## Interpret the results
+
+A close match means the observed counts resemble a reference pattern. Different models can share a tokenizer, and endpoint behavior can affect reported counts. A match does not establish model identity. This baseline makes no accuracy claim.
+
+The reference collection covers 42 sources, 27 groups, and 50 sets. The baseline retains 120 probe strings. See the [research index](research/INDEX.md) for scope and reproduction instructions.
+
+## Build and test
+
+The site build requires Node.js 24 and Python 3. Run from the repository root.
+
+```sh
+./build.sh
+node --test tests/*.test.mjs
+```
+
+Open [the guide](site/docs/index.html) after building. The generated scripts are the supported way to collect counts. There is no standalone CLI in this release.
+
+## Project information
+
+- [Documentation](docs/README.md)
+- [Contributing](CONTRIBUTING.md)
+- [Security reporting](SECURITY.md)
+- [Code of conduct](CODE_OF_CONDUCT.md)
+- [Changelog](CHANGELOG.md)

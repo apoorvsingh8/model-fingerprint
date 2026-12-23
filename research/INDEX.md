@@ -1,0 +1,37 @@
+# Research index
+
+## Baseline scope
+
+| Measure | Count |
+| --- | ---: |
+| Reference sources | 42 |
+| Groups | 27 |
+| Sets | 50 |
+| Candidates retained | 120 |
+| Baseline calls per run | 1 |
+| Probe calls per run | 12 |
+| Total calls per run | 13 |
+
+## What the comparison measures
+
+The generated script collects token counts for a baseline and 12 probes. The app reads those counts from the `IDENTIFY v1` line and scores them in the browser against the reference collection.
+
+Similar counts can occur across models that share a tokenizer. Endpoint processing can also change the counts reported for a request. Treat a match as evidence of a similar count pattern. The reference totals describe coverage and do not measure identification accuracy.
+
+## Rebuild the pinned reference
+
+Use a Python 3 environment with `pip` and `python` pointing to that environment. From the repository root, run the following commands.
+
+```sh
+pip install -r requirements.txt
+python build/build_reference.py
+```
+
+Review the resulting changes against the baseline totals above. To rebuild the site and run the tests, use Node.js 24 and Python 3.
+
+```sh
+./build.sh
+node --test
+```
+
+See the [guide](../site/docs/index.html) for the collection workflow and [CONTRIBUTING.md](../CONTRIBUTING.md) for review expectations.

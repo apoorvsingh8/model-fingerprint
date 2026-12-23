@@ -1,0 +1,12 @@
+.venv/
+.project-os/
+build/cache/
+build/screenshots/
+dist/
+__pycache__/
+*.log
+
+.DS_Store
+private/
+.models/
+PROJECT-OS.md

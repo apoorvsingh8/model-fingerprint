@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 512 512" role="img" aria-labelledby="a-title">
+  <title id="a-title">Tokenizer fingerprint</title>
+  <defs>
+    <mask id="a-cutout" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <path fill="white" d="M0 0h512v512H0z"/>
+      <path d="M256 156L188 356M256 156l68 200" fill="none" stroke="black" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M216 290h80" fill="none" stroke="black" stroke-width="30" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <g fill="#22C55E" mask="url(#a-cutout)">
+    <rect x="112" y="96" width="288" height="154" rx="24"/>
+    <rect x="112" y="262" width="288" height="154" rx="24"/>
+  </g>
+</svg>

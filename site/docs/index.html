@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokenizer fingerprint guide · Usage, method and limits</title>
+<meta name="description" content="Run a tokenizer fingerprint test, interpret the 12 counts, inspect model coverage and reproduce the scoring method.">
+<link rel="icon" href="../logo.svg"><link rel="stylesheet" href="../keel-theme.css">
+<link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="./guide.css">
+<script type="module" src="./guide.js"></script></head>
+<body>
+<a class="skip" href="#overview">Skip to guide</a>
+<header><nav><img alt="" src="../logo.svg" width="42" height="42">Tokenizer fingerprint<a href="../">← Open tool</a></nav></header>
+<div class="layout">
+<aside><details open id="toc"><summary>In this guide</summary>
+<small>Get started</small>
+<a href="#overview">Overview</a><a href="#quickstart">Run your first test</a>
+<a href="#manual">Use your own client</a><a href="#inputs">Paste or restore results</a>
+<small>Interpret a test</small>
+<a href="#method">How counts work</a><a href="#example">Interactive example</a>
+<a href="#scoring">Scoring and ties</a><a href="#coverage">Model directory</a>
+<a href="#limits">What a match means</a>
+<small>Technical reference</small>
+<a href="#build">Building the reference</a><a href="#audit">Reproduce a score</a>
+<a href="#privacy">Privacy and cost</a><a href="#trouble">Troubleshooting</a>
+</details></aside>
+<main id="overview">
+<div class="eyebrow">Tokenizer fingerprint &nbsp; / &nbsp; Guide</div>
+<h1>Which tokenizer fits?</h1>
+<p class="lead">A model can give any name in a reply. This tool compares how its API counts text. One baseline and twelve short prompts give you a pattern to compare with known tokenizer families.</p>
+<div class="paths"><a href="#quickstart"><strong>Test an endpoint →</strong>Run a local script with your API key.</a><a href="#example"><strong>Try an example →</strong>Explore a sample result without a key.</a></div>
+<h3>What you’ll learn</h3>
+<p>A tokenizer splits text into units called tokens. One tokenizer might keep a number together while another splits it into several pieces. Languages, accents, whitespace and code give us more ways to tell tokenizers apart. We only need the number of input tokens. The generated answer can be empty.</p>
+<p>A match tells you which reference group best explains the counts. Several models can share a group. Even a perfect score cannot establish the exact model, its owner or its training history.</p>
+<article id="quickstart"><h2>Run your first test</h2>
+<p>You need permission to query the endpoint, its OpenAI-compatible base URL, the exact model ID and a key accepted by that endpoint. The chat route must accept a single user message and return <code>usage.prompt_tokens</code> for each request. A chat website alone is insufficient.</p>
+<ol>
+<li><strong>Choose a set.</strong> Open <a href="../">Tokenizer fingerprint</a> and click <strong>Generate probe set</strong>. Keep the displayed set ID. The browser chooses one of 50 precomputed sets and fills in the script.</li>
+<li><strong>Save the script.</strong> Choose Bash or Python and click <strong>Copy script</strong>. Paste it into a plain UTF-8 file. Preserve all characters and spaces. Save the full file before running it so the shell can prompt for your key.</li>
+<li><strong>Set the destination.</strong> Use the commands below in a macOS or Linux terminal in the folder containing the file. Replace both sample values. The script appends <code>/chat/completions</code>. Include the provider’s API version path exactly once.</li>
+</ol>
+<pre><code>export BASE_URL='https://example.com/v1'
+export MODEL='your-model-id'
+unset API_KEY</code></pre>
+<p>The last command clears any inherited key in this shell so you can enter the intended key at the hidden prompt. Check the destination first. Run <strong>one</strong> of these commands.</p>
+<h3>Python 3</h3><p>Save as <code>identify.py</code>. The generated script uses the Python standard library. On Windows, set the same environment variables in PowerShell with <code>$env:BASE_URL</code> and <code>$env:MODEL</code>, then use <code>py identify.py</code>.</p>
+<pre><code>python3 identify.py</code></pre>
+<h3>Bash</h3><p>Save as <code>identify.sh</code>. Use Bash 3.2 or later with curl supporting <code>-H @-</code> and either Python 3 or jq. Bash prefers Python if both are installed.</p>
+<pre><code>bash identify.sh</code></pre>
+<p>Enter your key when prompted. Expect at least 42 seconds of pauses plus network and generation time. A quiet terminal is normal. Success produces a single line starting with <code>IDENTIFY v1</code>.</p>
+<p>Copy the whole line into <strong>Compare counts</strong> and click <strong>Identify tokenizer</strong>. Expand a candidate to inspect all twelve comparisons. Use <strong>Copy result line</strong> to save the numbers for later. To check consistency, repeat with a different set and keep the endpoint settings unchanged.</p></article>
+<article id="manual"><h2>Use your own client</h2>
+<p>Generate or restore a set, then expand <strong>Use your own client</strong>. The tool lists 13 JSON strings in request order. Decode each once. The surrounding JSON quotes delimit the string and are excluded from the message. Preserve newlines, combining accents and leading or trailing spaces.</p>
+<h3>1. Establish the baseline</h3>
+<p>Send a fresh <code>POST /v1/chat/completions</code> with <code>Content-Type: application/json</code> and your provider’s authorization header. The standard scripts use Bearer authentication. Here is the complete baseline body.</p>
+<pre><code>{
+  "model": "your-model-id",
+  "messages": [
+    {"role": "user", "content": "Repeat after me: «»"}
+  ],
+  "temperature": 0,
+  "max_tokens": 1,
+  "stream": false
+}</code></pre>
+<h3>2. Change only the content</h3>
+<p>For each remaining request replace the entire content value with the next decoded string. For set <code>4aeade0033-0</code>, the first probe message is shown below.</p>
+<pre dir="ltr"><code>{"role":"user","content":"Repeat after me: «لغة البرمجة بايثون»"}</code></pre>
+<p>Never append previous turns. Keep the same model, route, options and account throughout. Omit tools, attachments and system instructions. Wait 3.5 seconds between requests. If collecting in parallel with your own client, restore request order before pasting.</p>
+<h3>3. Record the input count</h3>
+<pre><code>{"usage":{"prompt_tokens":108,"completion_tokens":1,"total_tokens":109}}</code></pre>
+<p>Record <strong>108</strong> for this illustrative response. Ignore output, totals, cached-token subfields and reasoning details. A length stop is fine if the input count is present. Count zero is valid. A missing value must never be replaced with zero.</p>
+<h3>Raw completions</h3>
+<p>If your endpoint supports <code>POST /v1/completions</code>, replace <code>messages</code> with a single <code>prompt</code> field containing exactly the same wrapped text. Keep the other settings. Run all 13 calls in this mode. Avoid combining chat and raw responses because their overhead can differ.</p>
+<pre><code>{"model":"your-model-id","prompt":"Repeat after me: «»",
+ "temperature":0,"max_tokens":1,"stream":false}</code></pre></article>
+<article id="inputs"><h2>Paste or restore results</h2>
+<h3>One result line</h3>
+<p>The line below is a working synthetic example. It uses the first set with an invented baseline of 100 and real reference differences. Paste it directly into the tool to reproduce a strong Qwen4 match.</p>
+<pre id="sample"><code>IDENTIFY v1 set=4aeade0033-0 base=100 p01=108 p02=107 p03=103 p04=107 p05=127 p06=104 p07=107 p08=109 p09=107 p10=103 p11=107 p12=105</code></pre>
+<button id="copy">Copy sample line</button> <span id="notice" role="status"></span>
+<p><code>v1</code> describes the line format. The set ID combines the reference version and a zero-based index. The line selects its own set even after a reload. Keep the labels in order from <code>base</code> through <code>p12</code> and supply whole, nonnegative counts. These are raw counts before subtraction.</p>
+<h3>JSON responses</h3>
+<p>First select the original ID in <strong>Restore a set by ID</strong>. Paste a JSON array of 13 objects or consecutive response objects in the same order. An object containing only <code>{"usage":{"prompt_tokens":108}}</code> is enough for one entry. The field must be an integer, not a quoted string. Omit HTTP headers, log prefixes and streaming events.</p>
+<p>JSON contains no reliable set identifier. Choosing the wrong set can produce a plausible but meaningless ranking. The tool can restore IDs from the currently loaded reference only. Archive the <a href="../reference.json">reference JSON</a> with old results for independent replay.</p></article>
+<article id="method"><h2>How counts work</h2>
+<p>An endpoint can wrap a message in a chat template, add role labels or insert a fixed instruction. Comparing raw totals directly would mix those additions into the fingerprint. Instead, measure the change from an empty wrapper.</p>
+<pre><code>prefix = "Repeat after me: «"
+suffix = "»"
+baseline = count(prefix + suffix)
+delta[i] = count(prefix + probe[i] + suffix) − baseline</code></pre>
+<p>Suppose the endpoint reports 100 for the baseline and 108 for the first probe. The difference is eight. A second server adding 30 fixed tokens reports 130 and 138, again a difference of eight. If those 30 tokens appear only on the probe request, the result jumps to 38 and the cancellation fails.</p>
+<p>The reference builder uses exactly the same subtraction with each tokenizer’s plain-text encoder. A tokenizer can merge the edge of a probe with nearby punctuation or spaces. Counting the probe alone would miss those boundary effects. A difference may even be negative if an insertion causes enough neighboring pieces to merge.</p>
+<p>Every measurement is a length. Two tokenizers can use different token IDs or different text fragments and still produce identical lengths. The tool has no access to those IDs.</p></article>
+<article id="example"><h2>Interactive example</h2>
+<p>Set 0 separates Qwen4 from Qwen 3.5 / 3.6 on just three strings. The accents in those strings are separate Unicode combining characters. Preserving how a character is encoded can matter even when the printed word looks identical.</p>
+<section class="lab"><label for="scenario">Change the measurement</label>
+<select id="scenario"><option>Original sample</option><option>Change probe 6 to the runner-up’s count</option><option>Increase only the baseline by one</option><option>Add 30 tokens to every request</option></select>
+<div id="verdict" aria-live="polite">Loading comparison…</div>
+<p id="explain"></p>
+<table><thead><tr><th scope="col">Probe</th><th scope="col">Measured Δ</th><th scope="col">Qwen4</th><th scope="col">3.5 / 3.6</th></tr></thead><tbody id="deltas"></tbody></table>
+<p>Highlighted rows separate these two groups. The verdict uses the full directory. The controls change local sample data only.</p></section>
+<noscript>The first sample matches Qwen4 on 12 probes and Qwen 3.5 / 3.6 on nine. Enable JavaScript to explore changes.</noscript></article>
+<article id="scoring"><h2>Scoring and ties</h2>
+<p>For each group, the matcher compares the twelve measured differences with that group’s twelve expected differences. Each exact match earns one point. An error of one token and an error of ten both lose one point.</p>
+<pre><code>score = number of positions where measured = expected
+error = sum of |measured − expected| over all positions
+lead  = best score − second-best score</code></pre>
+<p>Higher score wins. Lower total error breaks an equal score. A 10/12 with error 3 ranks above a 10/12 with error 6. Both still have a zero-point lead over each other. If both numbers tie, the evidence cannot separate the candidates. The tool shows the five highest-ranked groups.</p>
+<table><thead><tr><th>Verdict</th><th>Rule</th><th>Example</th></tr></thead><tbody>
+<tr><td>Strong match</td><td>At least 11 exact and a lead of at least 3</td><td>11 vs 8</td></tr>
+<tr><td>Likely</td><td>At least 9 exact without meeting both strong criteria</td><td>11 vs 9</td></tr>
+<tr><td>No good match</td><td>8 or fewer exact</td><td>8 vs 3</td></tr></tbody></table>
+<p>These thresholds are decision rules. They provide no calibrated probability. A perfectly matching pattern from an unlisted tokenizer will still score 12/12 against the matching group. If a result is close, inspect the differing rows and repeat with a second set before drawing conclusions.</p></article>
+<article id="coverage"><h2>Model directory</h2>
+<p>Search by model, author or group. Each entry names the repository actually used, including mirrors. The vocabulary figure is the encoder’s reported size or base rank count. Different encoders count special tokens differently. Vocabulary size contributes no points.</p>
+<label for="filter">Find a model or family</label><input id="filter" type="search" placeholder="Try Llama, DeepSeek or Command">
+<p id="total" role="status"></p><div id="directory"></div>
+<p>Inspect the <a href="../reference.json">complete reference</a> for probe strings, group values and set membership. The <a href="./sources.json">source manifest</a> records repository revisions and SHA-256 file hashes. A mirror’s hash verifies the downloaded file, without establishing equivalence to an inaccessible upstream copy.</p></article>
+<article id="limits"><h2>What a match means</h2>
+<h3>Shared tokenizers</h3><p>Muse Glimmer, Muse Spark and Llama 4 Scout produce the same differences across this comparison pool. More sets drawn from that pool cannot distinguish them. The same constraint applies to other grouped entries, including DeepSeek V3, R1 and V4 Flash. Report the entire group.</p>
+<h3>Derived models</h3><p>A renamed, quantized, distilled, fine-tuned or adapter-equipped model can retain a familiar tokenizer. A match is compatible with that possibility. It cannot prove the relationship. A separately trained model can reuse a tokenizer, and a derivative can change its vocabulary or normalization.</p>
+<h3>Unlisted models and intermediaries</h3><p>You can measure any endpoint that supports the request and usage format. Only the listed references can win. GPT-OSS is represented here. Closed GPT models, Claude, Gemini and Grok have no dedicated entries in this release. An intermediary might report its own estimate, switch models between calls or rewrite prompts. The test measures the counts it receives.</p>
+<h3>What to report</h3><p>Record the reference version, set IDs, date, endpoint configuration, winning group, exact score, lead and any inconsistent runs. Keep secrets out of reports. Use deployment records, model provenance or the actual tokenizer files for stronger identification. Speed, style, context limits and apparent knowledge can offer clues, but cannot establish the checkpoint, parameter count, safety behavior or training data.</p></article>
+<article id="build"><h2>Building the reference</h2>
+<p>The application has two parts. A Python build computes the reference offline once the tokenizer files are downloaded. A static HTML, CSS and JavaScript client reads the resulting JSON and ranks counts in the browser. No model weights or inference server are required for comparison.</p>
+<h3>1. Pin the tokenizer files</h3>
+<p>The inventory uses Hugging Face repository metadata. The downloader records each revision, retrieves the relevant files and hashes their bytes. Rebuilds check these hashes before encoding. For JSON tokenizers the builder also hashes the normalizer, pre-tokenizer, vocabulary and merge model, and added tokens. These describe text cleanup, initial splitting, how pieces combine and explicit extra entries.</p>
+<p>The build uses tokenizers 0.22.2 with padding and truncation off and no automatically added special tokens. Qwen4 uses its repository’s compatibility JSON. InternLM uses SentencePiece 0.2.3. Kimi and the GLM-4 chat reference use tiktoken 0.14.0 with decoded rank files and literal splitting patterns read from source syntax without executing the downloaded Python modules.</p>
+<h3>2. Measure and group</h3>
+<p>The pool starts with 238 strings, including numbers, indentation, code, multiple scripts, emoji, punctuation and decomposed accents. Five chat markers are excluded from the final comparison because endpoints can interpret them as control tokens. Equal difference vectors on all 233 remaining candidates form one group, even where file hashes differ.</p>
+<h3>3. Select useful probes</h3>
+<p>With 27 groups there are 351 distinct group pairs. For each pair, count how many candidates separate it. Call that count <code>f</code>. A probe earns <code>1/f³</code> for every pair it distinguishes, giving rare differences more weight. Discard uniform probes and duplicate count vectors. Keep the top 120 remaining candidates.</p>
+<p>Each set starts with a target of three differences per pair. At each step the builder favors probes that help pairs still below target, using a weight of <code>1 + 10,000,000/f³</code> per such pair and seeded random variation. It selects twelve distinct probes, rejects repeated sets and rejects any set missing the three-difference minimum. Fifty sets passed. Sets may overlap, so repeated tests are correlated.</p>
+<h3>4. Package and test</h3>
+<p>The reference contains the wrapper, groups, vocabulary sizes, expected vectors, probes and zero-based set indices. A ten-character prefix of a SHA-256 digest of the serialized payload identifies this release. The browser chooses a set, generates a script and parses its output. The same <a href="../matcher.js">scoring module</a> powers the tool and this guide.</p>
+<p>Node tests replayed all 27 groups across all 50 sets, checked the scoring thresholds and parser, and checked script syntax. Those 1,350 comparisons use simulated counts derived from the reference. These checks verify scoring against the reference. They do not measure accuracy on real-world traffic.</p>
+<h3>Source checkout workflow</h3>
+<p>In a project checkout, <code>build/probes.py</code> defines the pool, <code>build/build_reference.py</code> verifies files and measures deltas, and <code>build/select_sets.py</code> builds the set list. To reproduce the packaged reference with the pinned dependencies, use the project root.</p>
+<pre><code>python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python build/build_reference.py
+./build.sh</code></pre>
+<p>The last command runs the tests and assembles the static files. It can run on its own with the existing reference. When extending the catalog, review the group labels, regenerate sets, recheck pair separation, refresh the sample and verify the version before publishing.</p></article>
+<article id="audit"><h2>Reproduce a score</h2>
+<p>Save <a href="../reference.json" download>reference.json</a> beside a new Python file. This example uses the same 13 synthetic counts as the sample above. Each set entry indexes the full probe array and the corresponding position in each group’s values. Using the first twelve values directly would compare the wrong strings.</p>
+<pre id="replay"><code>import json
+from pathlib import Path
+
+ref = json.loads(Path("reference.json").read_text(encoding="utf-8"))
+assert ref["version"] == "4aeade0033"
+indices = ref["sets"][0]
+counts = [100, 108, 107, 103, 107, 127, 104,
+          107, 109, 107, 103, 107, 105]
+observed = [n - counts[0] for n in counts[1:]]
+rows = []
+for group in ref["groups"]:
+    expected = [group["values"][i] for i in indices]
+    errors = [abs(a - b) for a, b in zip(observed, expected)]
+    rows.append((errors.count(0), sum(errors), group["name"]))
+rows.sort(key=lambda row: (-row[0], row[1]))
+for row in rows[:5]:
+    print(row)
+print("Lead", rows[0][0] - rows[1][0])</code></pre>
+<p>Run it with Python 3. Expect Qwen4 first with 12 exact and zero error. Qwen 3.5 / 3.6 has nine exact and eight total error. The lead is three. To replay a different run, check the version, change the index and replace the full list of counts.</p></article>
+<article id="privacy"><h2>Privacy and cost</h2>
+<p>The page loads static files from this site. It does not submit your model ID, key or pasted results to a matching service. Selecting a set or running the example makes no model requests. A normal page visit can still appear in web access logs.</p>
+<p>Only the script you run contacts the configured model endpoint. That provider receives the authorization header, model ID and prompts and may retain request metadata. Use a trusted endpoint and a limited key. Never paste keys, shell history, authorization headers or full diagnostic logs into the tool. Prefer the counts-only result line over raw responses containing private metadata.</p>
+<p>A successful run normally makes 13 billable requests if your provider charges per use. Each requests at most one output token. Input accounting includes repeated wrapper and template tokens. Sum the 13 raw prompt counts for reported input volume. Actual prices and caching policies depend on the provider. Retries add attempts. Browser history restoration and the system clipboard may retain pasted text, so handle it accordingly.</p></article>
+<article id="trouble"><h2>Troubleshooting</h2>
+<h3>401, 403 or model access denied</h3><p>Check the host, account, key validity and exact model ID against the provider’s instructions. Clear stale environment variables. Confirm that the key allows the requested route. Avoid printing the key while debugging.</p>
+<h3>404, 400 or unsupported parameter</h3><p>Check for a repeated version path or an extra chat suffix. Some providers reject temperature, require a different output-limit field or use a different response format. Use a custom client with equivalent settings throughout. If prompt counts are unavailable, the test cannot run reliably.</p>
+<h3>429, timeout or partial results</h3><p>The scripts wait 3.5 seconds between calls, retry an HTTP 429 once after five seconds and use a 120-second timeout per attempt. If the provider requires a longer wait, follow its limit. Save the ID, slow down the client and rerun the full set. Never fill gaps with estimates.</p>
+<h3>Missing usage or malformed data</h3><p>Disable streaming. Check one successful response for <code>usage.prompt_tokens</code>. Verify that the baseline is first and all twelve probes are present. Use the input count even if the model returned an empty answer. Avoid total token counts and strings containing numbers.</p>
+<h3>Unknown set or unexpected ranking</h3><p>Verify the ID, reference version and order. Check whether the editor changed Unicode accents or whitespace. If every difference appears shifted by the same amount, repeat the baseline. If the baseline varies, investigate prompt injection by middleware, routing and template changes before trusting the result.</p>
+<h3>Script or copy button fails</h3><p>Save the script as plain text and run it in a terminal with the selected interpreter. Check that required programs are installed. If clipboard permission is unavailable, select the code and copy it manually. If the reference fails to load, reload the page and check that the reference link opens.</p>
+</article><footer><a href="../">← Open Tokenizer fingerprint</a><a href="#overview">Back to top ↑</a></footer>
+</main></div></body></html>

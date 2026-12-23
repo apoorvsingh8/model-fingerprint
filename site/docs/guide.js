@@ -1,0 +1,84 @@
+import {parse,rank} from '../matcher.js'
+const $=id=>document.getElementById(id)
+const light=matchMedia('(prefers-color-scheme: light)')
+const narrow=matchMedia('(max-width: 850px)')
+function adapt(){
+ document.documentElement.dataset.theme=light.matches?'light':'dark'
+ $('toc').open=!narrow.matches
+}
+adapt()
+for(const query of [light,narrow])query.addEventListener('change',adapt)
+const links=[...document.querySelectorAll('aside a')]
+function highlight(){
+ const active=links.filter(a=>$(a.hash.slice(1)).getBoundingClientRect().top<=105).pop()||links[0]
+ for(const a of links)if(a===active)a.setAttribute('aria-current','location')
+ else a.removeAttribute('aria-current')
+}
+addEventListener('scroll',highlight,{passive:true})
+highlight()
+$('toc').addEventListener('click',event=>{
+ if(narrow.matches && event.target.closest('a'))$('toc').open=false
+})
+$('copy').onclick=async()=>{
+ try{
+  await navigator.clipboard.writeText($('sample').textContent)
+  $('notice').textContent='Copied'
+ }catch{$('notice').textContent='Select the line and copy manually.'}
+}
+function el(tag,text){
+ const node=document.createElement(tag)
+ node.textContent=text
+ return node
+}
+function directory(ref){
+ const q=$('filter').value.toLowerCase().trim()
+ const groups=ref.groups.filter(g=>[g.name,...g.models.map(m=>m.repo)].some(s=>s.toLowerCase().includes(q)))
+ $('total').textContent=groups.length+' groups · '+groups.flatMap(g=>g.models).length+' models in matching groups · '+ref.version
+ $('directory').replaceChildren()
+ for(const g of groups){
+  const d=el('details','')
+  d.open=!!q
+  const summary=el('summary',g.name+' ')
+  summary.append(el('span',g.models.length+' model'+(g.models.length===1?'':'s')))
+  d.append(summary)
+  for(const m of g.models)d.append(el('p',m.repo+' · '+m.vocab.toLocaleString('en-US')+' tokens'))
+  $('directory').append(d)
+ }
+ if(!groups.length)$('directory').append(el('p','No entries found. Try a shorter name or clear the search.'))
+}
+function demo(ref){
+ const {index,counts}=parse($('sample').textContent,ref)
+ const mode=$('scenario').selectedIndex
+ const [a,b]=['Qwen4','Qwen 3.5 / 3.6'].map(name=>ref.groups.find(g=>g.name===name))
+ const probes=ref.sets[index]
+ if(mode===1)counts[6]=counts[0]+b.values[probes[5]]
+ if(mode===2)counts[0]++
+ if(mode===3)counts.forEach((n,i)=>counts[i]=n+30)
+ const {rows,measured,verdict}=rank(ref,index,counts)
+ $('verdict').textContent=verdict+' · '+rows[0].score+'/12 exact'
+ $('explain').textContent=[
+  'Qwen4 leads 12 to 9. Probes 6, 11 and 12 account for the entire gap.',
+  'Qwen4 still leads, 11 to 10. One changed count costs it a point and gives the other group a point. The lead falls below three.',
+  'One incorrect baseline shifts all twelve differences. Even the highest-ranked group is a poor fit.',
+  'The baseline and all probe counts rise together. The differences and the three-point lead stay the same.'
+ ][mode]
+ $('deltas').replaceChildren()
+ probes.forEach((j,i)=>{
+  const row=el('tr','')
+  if(a.values[j]!==b.values[j])row.className='distinct'
+  const label=el('td',String(i+1)+'. ')
+  label.append(el('bdi',ref.probes[j]))
+  row.append(label,el('td',measured[i]),el('td',a.values[j]),el('td',b.values[j]))
+  $('deltas').append(row)
+ })
+}
+try{
+ const ref=await (await fetch('../reference.json')).json()
+ directory(ref)
+ $('filter').oninput=()=>directory(ref)
+ demo(ref)
+ $('scenario').onchange=()=>demo(ref)
+}catch{
+ $('verdict').textContent='Sample unavailable. Reload the guide and check the reference version.'
+ if(!$('total').textContent)$('total').textContent='Reference unavailable. Reload the guide.'
+}

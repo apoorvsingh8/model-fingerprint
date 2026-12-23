@@ -1,0 +1,383 @@
+[
+  {
+    "repo": "Qwen/Qwen4-35B-A3B",
+    "revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+    "files": {
+      "tokenizer_config.json": "905ca410d792e6ac350c8b3047f49ea51ab5e9a2e83f054226a68cf458112d15",
+      "tiktoken.model": "0962a705e31bbe4a227efd28017240ad97378a5aeb16ea0fa0b818048dda7315",
+      "tokenizer-compat/tokenizer.json": "acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e"
+    },
+    "structure": "33a8cc452cf2820600a2753a68e06950a6fdb531cfa735f909828ecd6075b37f"
+  },
+  {
+    "repo": "meta-models/Muse-Glimmer-1.5-30B",
+    "revision": "4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa",
+    "files": {
+      "tokenizer.json": "c9dbee66967b58f31a7c27f723c3760da3526ccd0427578e8905b0abb0031c4d",
+      "tokenizer_config.json": "69a5398d64dd4b539c8dda2cd66a36397950241d6846acd3e24c75ef3586137f"
+    },
+    "structure": "28c50a9b2d531bea7181fd9f5003fc8830f68a8d0b690f7792369484ccd84592"
+  },
+  {
+    "repo": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "files": {
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583"
+    },
+    "structure": "4972ba6c34060fa3f7889bcbb48eb4362c4db46e384a9eddbaf4be7709f556c5"
+  },
+  {
+    "repo": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "files": {
+      "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+    },
+    "structure": "ab127521a0bd469cde83c877a562bc8fcceec0de2569cd9e0b58444f60a29d04"
+  },
+  {
+    "repo": "Qwen/Qwen3.5-9B",
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "files": {
+      "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8"
+    },
+    "structure": "2718ff694d56d6a0aedae94c2e08d8e034bf763ae24a19c895fd75dda65e75aa"
+  },
+  {
+    "repo": "Qwen/Qwen3.6-35B-A3B",
+    "revision": "345d467b117d1fd5eda9b879a5988de9ae5f47a7",
+    "files": {
+      "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "tokenizer_config.json": "a39230de929388c748904265340616449f3bdeeb324d99385c6243d0577f98ed"
+    },
+    "structure": "2718ff694d56d6a0aedae94c2e08d8e034bf763ae24a19c895fd75dda65e75aa"
+  },
+  {
+    "repo": "NousResearch/Llama-2-7b-hf",
+    "revision": "8efe6c9b93655b934e27bd9981e3ec13e55aee9d",
+    "files": {
+      "tokenizer.json": "f7b50bcf6d6672eade5e43514d48e9c1e4e63a56aef7b14acdaca94ce93436f7",
+      "tokenizer_config.json": "37951d5a1e0c6a77f88c61f79972f17e889b62258aadff4c61eacd3fb567fe72"
+    },
+    "structure": "059068a02452d9a5a800d32e5628392bc7e003d2fd92265f41ac647c64acc5c5"
+  },
+  {
+    "repo": "unsloth/Meta-Llama-3.1-8B-Instruct",
+    "revision": "a2856192dd7c25b842431f39c179a6c2c2f627d1",
+    "files": {
+      "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+      "tokenizer_config.json": "4d18eae3017839b17cb3598f589b62ec212652d183582ee0fc33a4f1e8b3da67"
+    },
+    "structure": "95040ede1bf78d08a071602d04def4304aa12f22b21ee2b9a51e544196468dad"
+  },
+  {
+    "repo": "unsloth/Llama-3.2-3B-Instruct",
+    "revision": "006f5dcd1393c3add266de40994ba96225e9689d",
+    "files": {
+      "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+      "tokenizer_config.json": "9ddd255c19fe319c8d4e891163540382e9fbda99f394674f2a929efc47d57458"
+    },
+    "structure": "95040ede1bf78d08a071602d04def4304aa12f22b21ee2b9a51e544196468dad"
+  },
+  {
+    "repo": "unsloth/Llama-4-Scout-17B-16E-Instruct",
+    "revision": "afd8e498c87bda51c7ea8ec68ea2f7c066e6340b",
+    "files": {
+      "tokenizer.json": "172c9eb4beafc72601690da3ccfcede5c2e6806a8d5ec1fca33e22acea8023a4",
+      "tokenizer_config.json": "102f782a8bf57e53ad563d6327106df106016fc52c13c2fa62f34ad5acfb77ff"
+    },
+    "structure": "758f8880d64e309631c677c126e78285c537a126b3943328a7fa8d2cf5dbcfdc"
+  },
+  {
+    "repo": "mistralai/Mistral-7B-Instruct-v0.3",
+    "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+    "files": {
+      "tokenizer.json": "e553af6fff7d7ad76e830608b218c5c0b0822998d5a1a96099a74cd3c1cb1a49",
+      "tokenizer_config.json": "0533dec9cfe319163801b6618d0f3ec9cfa126b6288e3df5deca6e32acb09cd2"
+    },
+    "structure": "68a24e76906fc7a5dc418b4c4cb076e555583be645daf69968f89325938db2cf"
+  },
+  {
+    "repo": "mistralai/Mistral-Nemo-Instruct-2407",
+    "revision": "04d8a90549d23fc6bd7f642064003592df51e9b3",
+    "files": {
+      "tokenizer.json": "e11c71726323d33da7b8d6f6f269f1988931c0a52b7122bcdd8c05042974e0db",
+      "tokenizer_config.json": "67f3aeef765b7d78012a081dba98efd4900cd2bac24eac182296841c7e2aef2a"
+    },
+    "structure": "f020a015a30919cbbdab8b896ee7e1a3baa42ed7af82314ce0663d1087ea8484"
+  },
+  {
+    "repo": "mistralai/Mistral-Small-3.1-24B-Instruct-2503",
+    "revision": "6422280d08bb8453a133c022ef110d6fdef41559",
+    "files": {
+      "tokenizer.json": "b76085f9923309d873994d444989f7eb6ec074b06f25b58f1e8d7b7741070949",
+      "tokenizer_config.json": "ecb7e794c04fa31aa6d8e0756457f5dc084b5443a30fad0d5abfb0ad770d8e91"
+    },
+    "structure": "0ced07d3491e81bcfa25e5840d47ab5c68027ab96ffdc72bb55f3b4884f79766"
+  },
+  {
+    "repo": "mistralai/Mistral-Large-Instruct-2411",
+    "revision": "d1490ce9ce24d80866a4d7269f1b67fc0c07829f",
+    "files": {
+      "tokenizer.json": "2482d54bc351bc5f9ccc899ffd51b8d6cbe0fc1987e8a81a2d7c3670c0b666fc",
+      "tokenizer_config.json": "f722a8744e4c6769f7a80354a196ccee774a1f6e43bad15a9d9f948bdaa77c96"
+    },
+    "structure": "cc4c6a62a7e8c07c57eccbe919c276fe0d60239fd6c71716e922d2c4608b6aae"
+  },
+  {
+    "repo": "mistralai/Mixtral-8x7B-Instruct-v0.1",
+    "revision": "602298b38fe326f77cfaa480a57cd0494aaf3bfb",
+    "files": {
+      "tokenizer.json": "11c08db21487c885d8c792180f0be237f6a261b89a46f128a6a80a3aa4bd1720",
+      "tokenizer_config.json": "9adb75efada72e6fc4cb654e2935fdd4e19a3b4968b15c305dc5a0f72e713d9e"
+    },
+    "structure": "1a08536dbfe85930752ed52c4b1ae9c4bd78f31a783450fd8de0e61402af0d13"
+  },
+  {
+    "repo": "unsloth/gemma-2-9b-it",
+    "revision": "fc7d4737cda11c3a19af2b722319e846670b4d89",
+    "files": {
+      "tokenizer.json": "3f289bc05132635a8bc7aca7aa21255efd5e18f3710f43e3cdb96bcd41be4922",
+      "tokenizer_config.json": "e5ac0f1cfb5f450763d368edacbb2448a3c02c8d8f7f98d963a820751fb0ddc3"
+    },
+    "structure": "658dac22d8db56c3bb2e581919d704086b7b4f6cd8716a52ddec82b23a0d60ad"
+  },
+  {
+    "repo": "unsloth/gemma-3-4b-it",
+    "revision": "bf46152c47f5dd20b896357cb51abc4c03b8ee8c",
+    "files": {
+      "tokenizer.json": "4667f2089529e8e7657cfb6d1c19910ae71ff5f28aa7ab2ff2763330affad795",
+      "tokenizer_config.json": "8925eabb556c1897ca1bed405f0612e735a56afcd4d77e76eb90fd771e706f9c"
+    },
+    "structure": "3d63a2978fb3f9944fb9b205aada86604fd1d81983c5bb7f322d9539403dac58"
+  },
+  {
+    "repo": "unsloth/gemma-4-E4B-it",
+    "revision": "4e22d7e59e078e63a14f351efdc5232ed366b621",
+    "files": {
+      "tokenizer.json": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+      "tokenizer_config.json": "950772223ebcf6247759538794ee2909b7335733c04a3466d25f0e4fc808a467"
+    },
+    "structure": "8439480189dce25e9d36b07651b0d3c7022685d57d29e21353c51cbbf91fe954"
+  },
+  {
+    "repo": "microsoft/Phi-3-mini-4k-instruct",
+    "revision": "f39ac1d28e925b323eae81227eaba4464caced4e",
+    "files": {
+      "tokenizer.json": "072ab882d6c7192a42f78790945d16c064691321a73251a4b18f6a380f0fbe39",
+      "tokenizer_config.json": "32f66c2bab499baaa8341819ad9a13342f957501ce1e989bcb90853a01336cc0"
+    },
+    "structure": "5fba6a55c2d1faf3de6ddbfbf01bf8d057e8d7f61c060abcc09db25882bea1af"
+  },
+  {
+    "repo": "microsoft/phi-4",
+    "revision": "2db69c1c3e91a05d2c64a3185acfbaf36f744e25",
+    "files": {
+      "tokenizer.json": "9f38d05d9d25756bb2f181ab5a0cebcd59e638df10336fc7ed1010f7296d0298",
+      "tokenizer_config.json": "2b707658c7c2b41580155a45503d7d3b42dc2f530bef678f67a39bf5d10b0510"
+    },
+    "structure": "33200cf0b321c0ec386b89ca7888f3fbfbe2733f8083638a34bc83c5815ef115"
+  },
+  {
+    "repo": "deepseek-ai/DeepSeek-V2",
+    "revision": "4461458f186c35188585855f28f77af5661ad489",
+    "files": {
+      "tokenizer.json": "41f3bf64213da8c012d8bd0871a58a1fdf70463e8f08f110ddbb1082f529f669",
+      "tokenizer_config.json": "31181eaf79394ea26728d95ecb54fe7c8413e6f56085dbabc8b0818134380ec8"
+    },
+    "structure": "0bd60dbad640ee2314310ab0131785cd876247cff5260b95f1b2025e19afe68a"
+  },
+  {
+    "repo": "deepseek-ai/DeepSeek-V3",
+    "revision": "e815299b0bcbac849fa540c768ef21845365c9eb",
+    "files": {
+      "tokenizer.json": "621ac2e32d0dba658404412318818aaa8ce8cda492e59830109d8da6b517fb41",
+      "tokenizer_config.json": "637bcd1a08cf7c772ce6a383196b22930921c79c3c73223c5afc0c7f41545546"
+    },
+    "structure": "8bd4bf4d5a8aa7ed95200dff869d509531bc5b5786db1dbd3b25711c33313bec"
+  },
+  {
+    "repo": "deepseek-ai/DeepSeek-R1",
+    "revision": "56d4cbbb4d29f4355bab4b9a39ccb717a14ad5ad",
+    "files": {
+      "tokenizer.json": "ecb6f9fc369894346f0511f4074ca75cee5cd5f3b06d02f1ba35fcd39f8e121d",
+      "tokenizer_config.json": "99e80c96269ca4430f1e67f67b5766cb096cbac96fed7a7c611c6ee088b3a039"
+    },
+    "structure": "679d5a8d70c639685ba1e988e935265ccc7c0740eea47acf5911df4fa6ab5c56"
+  },
+  {
+    "repo": "deepseek-ai/DeepSeek-V4-Flash",
+    "revision": "60d8d70770c6776ff598c94bb586a859a38244f1",
+    "files": {
+      "tokenizer.json": "8f9f37ca37fdc4f5fd36d5cf4d3b0e8392edb4e894fd10cc0d70b4957c8633cf",
+      "tokenizer_config.json": "6ac8c8dc065ed118161d02dd532749ae3f52c243deac27872134fae2f50d8547"
+    },
+    "structure": "52914ad922fcc1ded5fcfcd1e436c7d3bc23b45520f0142151e2245feca20e43"
+  },
+  {
+    "repo": "THUDM/glm-4-9b-chat",
+    "revision": "bd8234fe5e0c09c48637a92abb0c797cb5fa0e73",
+    "files": {
+      "tokenizer_config.json": "f891e4d4ebb4009b6996dea97befb77a60c0cef0e88ac1edd6c741b1367f9c62",
+      "tokenizer.model": "5a493598071550244b2ee7f26118f3edec2150b9dfa967929a99052ac83fe716",
+      "tokenization_chatglm.py": "90a9a1b739f834cdf7a2f40959f9eeff2a705b80acefb2cea9c19ff3958a9279"
+    },
+    "structure": "5741e8133e0eabd8f45bac39948b43e6de0a6e55f69044edffbfc998e897c65f"
+  },
+  {
+    "repo": "zai-org/GLM-4.5",
+    "revision": "cbb2c7cfb52fa128a9660cb1a7a78e017899e115",
+    "files": {
+      "tokenizer.json": "9340665016419c825c4bdabbcc9acc43b7ca2c68ce142724afa829abb1be5efd",
+      "tokenizer_config.json": "27d01309c0ae7b5edb6511daabfcbf772b60e21c65cbb74d059acc76796f7897"
+    },
+    "structure": "27ac27475ef2a5ed489ae8ea3bef9e44c7b9c3fa191fbe44b243d1bc04685815"
+  },
+  {
+    "repo": "01-ai/Yi-1.5-9B-Chat",
+    "revision": "1a0fc698cf883c4f5c325f026ca79f0ebd9955a5",
+    "files": {
+      "tokenizer.json": "4c5b294ae0af51894980134a59f4e39ca824471acecd6996d50935876ed73cdf",
+      "tokenizer_config.json": "a877a66153e25d07e7ac73fa33f4d4003cb8bdd93bab1a32fc0b4578554ccba4"
+    },
+    "structure": "86495be176a88e1ebdc5e3f805f10d6bd172df42d9194d42f7664f866309c75f"
+  },
+  {
+    "repo": "allenai/OLMo-2-1124-7B",
+    "revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "files": {
+      "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+      "tokenizer_config.json": "91c69c665697785ace4ec7dbd159e1839bc9bb5033ab05a56bb0547521dc9ab0"
+    },
+    "structure": "fe5033f3b7bfc070e5c648a0777d44e0bafcf7a4d66ebaca35211cbeabad7106"
+  },
+  {
+    "repo": "ibm-granite/granite-3.3-8b-instruct",
+    "revision": "51dd4bc2ade4059a6bd87649d68aa11e4fb2529b",
+    "files": {
+      "tokenizer.json": "91168e938f05796aa6dcca7e485e4b30ab52785320c7a6391ecef86e6c84681e",
+      "tokenizer_config.json": "f65a6a5a911424c85f157c40cfbdf06e025814c755480ba2e998d7fba1178664"
+    },
+    "structure": "f5d993935f956a66bfa1b9a74ebfed84f87840795d2264fa7f54edc52f7c8731"
+  },
+  {
+    "repo": "tiiuae/falcon-7b",
+    "revision": "ec89142b67d748a1865ea4451372db8313ada0d8",
+    "files": {
+      "tokenizer.json": "d6c5cdac1421ea998722aa88ea1cb630b2a9ec63bf8a85331bb3d9d321507186",
+      "tokenizer_config.json": "956d99c7b9a195e5c3eea5074cb3571b761282f2e621d804817b86dbcf6e2385"
+    },
+    "structure": "d26e2fd7227e3f746515b3b4fcfcf30da57b04812fcaf9a2da8db447a07c00f2"
+  },
+  {
+    "repo": "internlm/internlm2_5-7b-chat",
+    "revision": "eb72b541689b0432dade0435feb339b89fdd39ff",
+    "files": {
+      "tokenizer_config.json": "3ad60a8ee8a0a63a1f1d51884787d557eb6a312e5689148b4d599639ac42801b",
+      "tokenizer.model": "f868398fc4e05ee1e8aeba95ddf18ddcc45b8bce55d5093bead5bbf80429b48b"
+    },
+    "structure": "b45983b4d6c7f7a6263f63b38836336c7a52fc9e8dbdcc6144f1d0da72a8cd9a"
+  },
+  {
+    "repo": "nvidia/Llama-3.1-Nemotron-70B-Instruct-HF",
+    "revision": "031d4042f36adc1a52cca51b331d25cbe3cf1022",
+    "files": {
+      "tokenizer.json": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4",
+      "tokenizer_config.json": "7d9e72de122ffa940711710f4e31d70b680d4015409c744856086bed53c43779"
+    },
+    "structure": "92ce8d577d8f282992946c4fcfd74a748806c763bec105ebaa8be9dc354e6dd4"
+  },
+  {
+    "repo": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16",
+    "revision": "bf77c3174f68ad409e1c2aa60daeb46e32d1c606",
+    "files": {
+      "tokenizer.json": "c6021eb6847e682f89aa52d5eb6e8c7d902a23acfc8137e25211cf84828f1592",
+      "tokenizer_config.json": "3d568e506d0905285ae90a3fdd1482be7b6d0bf0b8ca9514d75dad4257b0827a"
+    },
+    "structure": "338e1bd0b90cb4a3a2cd9592aadb74c11b602b20955338e09adf98df6496e51b"
+  },
+  {
+    "repo": "moonshotai/Kimi-K2-Instruct",
+    "revision": "fd1984e2b7a3350dbf7305fe73a4ede25c14de50",
+    "files": {
+      "tokenizer_config.json": "5ba77d5822137ac3cb9337d2b84561d10425562cf8b8f2c74c91a832516a778d",
+      "tiktoken.model": "b6c497a7469b33ced9c38afb1ad6e47f03f5e5dc05f15930799210ec050c5103",
+      "tokenization_kimi.py": "b52cbff687ee5b32c8c0551da9974c678d39be0f3c890d53727888557b850c1f"
+    },
+    "structure": "ebd7a474e64df4c9806466711c24e5630d0349f26eb7c847e7405555e67caa0e"
+  },
+  {
+    "repo": "MiniMaxAI/MiniMax-M2",
+    "revision": "2a6104622dd83ee7e424e7d218736021a56745bd",
+    "files": {
+      "tokenizer.json": "757622126525aeeb131756849d93298070ff3f0319c455ec8c5bb0f6b1cebbe8",
+      "tokenizer_config.json": "60e392fea8d47660584deb3c6a716aab7b9f11fed24bc494baf5eb7ba809e882"
+    },
+    "structure": "4eff45e87551dbcfca3caf28f1105a4c4175416e70554eb0327c871ad5cf0389"
+  },
+  {
+    "repo": "openai/gpt-oss-20b",
+    "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+    "files": {
+      "tokenizer.json": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+      "tokenizer_config.json": "9279e942392b742d633c7adbb89ebe002c98399db8926a7af5125c726f404070"
+    },
+    "structure": "fa1cbbd08211d9badc9b21f709efaaf2b003f6a2c450ac87a282e6e062a88074"
+  },
+  {
+    "repo": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+    "revision": "31b70e2e869a7173562077fd711b654946d38674",
+    "files": {
+      "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+      "tokenizer_config.json": "4ec77d44f62efeb38d7e044a1db318f6a939438425312dfa333b8382dbad98df"
+    },
+    "structure": "992f8e4d671bdebd36566635325ada4f39eea072b1e2c4fd4a80f2e597dcf96f"
+  },
+  {
+    "repo": "bigcode/starcoder2-3b",
+    "revision": "733247c55e3f73af49ce8e9c7949bf14af205928",
+    "files": {
+      "tokenizer.json": "6190a6649d90a7fe35bfed8bff990c3e7aafc3cfa5beea185045f03f0890402b",
+      "tokenizer_config.json": "8149d8e6b21275ad2cc346885ad92c0e9b5aa3e28a78bb5d39b7febc7e52545d"
+    },
+    "structure": "35e7ad5e6f5c485a6f2e2d071cae377adcf0f26d4df3ab9db39b307e7009806d"
+  },
+  {
+    "repo": "EleutherAI/pythia-1b",
+    "revision": "f73d7dcc545c8bd326d8559c8ef84ffe92fea6b2",
+    "files": {
+      "tokenizer.json": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624",
+      "tokenizer_config.json": "70e38394e494931c6f773ba41e19460dd4436526b852207367f04341b4066d3f"
+    },
+    "structure": "1a3d57f3344a8e66549417171fbb0b7e98381816274ee1f2373b505b84e11f51"
+  },
+  {
+    "repo": "mlx-community/c4ai-command-r-v01-4bit",
+    "revision": "ffa5be21a2cb3fbcd0f3cedc0a60ada8fae98c73",
+    "files": {
+      "tokenizer.json": "0cc8a79eafcf1043fbfad77df083de446a61424b222284d602c4edee497ce1e4",
+      "tokenizer_config.json": "bb315216857b421c49db8877b9b74f62b3144b87a1d951b29d9e24c222164f41"
+    },
+    "structure": "1e7099895caf1efe5bd94ec67724ce19debf7a96855b70abfdda42dbb23c959c"
+  },
+  {
+    "repo": "mlx-community/c4ai-command-a-03-2025-4bit",
+    "revision": "a4c0a1f6fd2a921bdb5f3a77f855ee9f44850fb5",
+    "files": {
+      "tokenizer.json": "953b2730d23ca19e7dca96f75f3e10b497bb679290b06d8981190bff2039fc72",
+      "tokenizer_config.json": "a00294ac9f4f8d45c8aecce1d1932ffe80fcf41c711f6732fb2f84b4494590fb"
+    },
+    "structure": "bde6be37907e855b9ff82985a557e044dbf24f3bbdf3e5b12ef8886dc90e7bfb"
+  },
+  {
+    "repo": "mlx-community/Muse-Spark-Open-816B-A42B-oQ3e",
+    "revision": "b4ce3d89d009b5a76ee8466717f708b327e3de75",
+    "files": {
+      "tokenizer.json": "ac2f41ef2444dec82fdc90e334f80543f298535005fe78aec7e8311ef86f84d0",
+      "tokenizer_config.json": "3d02f9e7f11d7d2e053811c35c725f975e36243c18784d91efb9952d189d0250"
+    },
+    "structure": "9525f0b57c5c2011dc17a031beb95b3b34f88b807f3757ba97c85b2e6d8468df"
+  }
+]
