@@ -60,3 +60,13 @@ Use `summarize_classes(cases, split, baseline, candidate, groups)` from [classes
 Read the known and unknown tables separately. For known checkpoints, a correct decision ranks the labeled group first. For unknown checkpoints, a correct decision abstains. Each repeat records the transition from baseline correctness to candidate correctness. If either observation is absent, the transition is missing. Only complete pairs contribute to correct counts. Only fully paired checkpoints contribute to three-of-three correctness and first-decision consistency. A system can make the same wrong decision three times.
 
 These totals describe the selected checkpoints. Repeats test consistency. They do not add independent examples. See [the synthetic examples](../eval/test_classes.py) for how to represent omitted measurements and abstentions.
+
+## Validating a local chat response
+
+The standalone [MLX response validator](../eval/mlx_schema.py) checks a single nonstreaming JSON response body for an isolated lab adapter. It does not make requests. The existing collector and browser keep their original behavior.
+
+Call `validate(body)` with UTF-8 bytes after independently checking transport success, headers and body completeness. It returns the prompt token count and either `text` or `empty`. The default rejects a null response. A new study can preregister `validate(body, mode="count-v1")` for every request if its pinned adapter serializes missing generated text as explicit JSON null. The additional result category `null` means that text was unavailable. It provides no evidence of successful text generation.
+
+The validator expects the local model alias `default_model`, one assistant choice, a finish reason of `stop` or `length`, at most one completion token and internally consistent usage totals. It rejects absent content, tool or refusal fields, log probabilities, unknown fields and malformed JSON. See [the schema tests](../eval/test_mlx_schema.py) for the exact envelope and boundaries.
+
+Choose the mode before collecting any observations. Record nulls and rejected attempts separately. Keep incomplete vectors out of scoring and retain their scheduled counts in coverage reports. Never switch modes to rescue a failed run.
