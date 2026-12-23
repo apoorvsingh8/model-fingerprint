@@ -36,3 +36,37 @@ The offline `classify(group, observations)` function in `site/extended.mjs` expe
 - **Inconclusive** covers missing, unstable, mixed and unrecognized observations.
 
 Only observable rows narrow candidates. Conflicting rows can yield no match. An unavailable encoder prevents a unique decision. A unique result requires a witness against each alternative on both carriers. It identifies a compatible reference within this group only. These controls do not establish which model weights a service uses.
+
+### Check a local fixture
+
+Use a local server you control with an OpenAI-compatible API. This workflow requires Node.js 24, Python 3 on macOS or Linux and the pinned tokenizer cache. Run it from the repository root after building the controlled report. The report and cache must be trusted local inputs. The resolver rejects symlink paths and parent traversal.
+
+```bash
+node build/fixture.mjs controlled.json list
+```
+
+Choose a zero-based group index with a nonzero marker count. For example, the following uses group zero. Replace the port and model with the values for your own local fixture. Both generated scripts use plain HTTP on numeric loopback addresses only. They do not send credentials or follow redirects.
+
+```bash
+GROUP=0
+export LOCAL_HOST="$(python3 -c 'import ipaddress; print(ipaddress.IPv4Address(2130706433))')"
+export LOCAL_PORT=8080
+export LOCAL_MODEL=fixture
+node build/fixture.mjs controlled.json generate "$GROUP" chat > chat.py
+node build/fixture.mjs controlled.json generate "$GROUP" raw > raw.py
+```
+
+Use new file names to avoid overwriting existing scripts. Review each generated script before running it. The resolver reads and verifies the pinned tokenizer files, then passes the ordered literals directly to the script. Keep that pipe intact to avoid printing or saving the literals.
+
+```bash
+set -eo pipefail
+for route in chat raw; do
+  python3 -m build.resolve_markers --report controlled.json --group "$GROUP" --sources data/sources.json --cache build/cache |
+    python3 "$route.py" |
+    node build/fixture.mjs controlled.json score "$GROUP"
+done
+```
+
+Each route sends 12 serial requests per marker. Two carriers, two repeats and three inputs per repeat give 24 requests per marker across both routes. Each request allows one generated token. Chat uses a single user message. Raw completions use the prompt directly. A rate limit, unexpected HTTP error, timeout or malformed response stops the script without retrying. Check the local server and route support before rerunning. A missing usage count or filtered output supplies no measurement.
+
+Read the reports separately. The first covers chat and the second covers raw completions. A difference between routes can reflect template processing. A tie, conflict or inconclusive result does not identify a model. A unique result only applies to this reference group under the tested conditions.
