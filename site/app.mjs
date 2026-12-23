@@ -1,3 +1,4 @@
+import {setupComparison} from './compare-panel.mjs'
 import {mountTemplates} from './template-panel.mjs'
 import {parse, rank} from './matcher.mjs'
 import {generate} from './scripts.mjs'
@@ -207,6 +208,7 @@ try {
   const response = await fetch('./reference.json')
   if (!response.ok) throw Error()
   ref = await response.json()
+  setupComparison(ref)
   $('stats').textContent = ref.groups.length + ' groups · ' + ref.groups.flatMap(g => g.models).length + ' models'
   ref.groups.forEach(g => {
     $('families').append(element('strong', g.name),

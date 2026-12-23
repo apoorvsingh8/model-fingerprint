@@ -3,6 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tokenizer fingerprint</title><link rel="icon" href="./logo.svg">
 <link rel="stylesheet" href="./keel-theme.css"><link rel="stylesheet" href="./site.css">
+<link rel="stylesheet" href="./print.css">
 <script type="module" src="./app.mjs"></script></head>
 <body><header><nav><img src="./logo.svg" alt="" width="42" height="42"><span class="brand">Tokenizer fingerprint</span><a href="./docs/">Guide</a><a class="api" href="../docs/">API docs ↗</a><a class="api" href="https://github.com/apoorvsingh8/model-fingerprint" rel="noreferrer">GitHub ↗</a></nav></header>
 <main>
@@ -40,6 +41,54 @@
 <div role="alert" id="template-error"></div>
 <section hidden id="template-results" tabindex="-1"></section>
 </details></section>
+<section class="template-card" id="cli-panel" aria-labelledby="cli-panel-title">
+  <details>
+    <summary id="cli-panel-title">Compare CLI results <span>Local files</span></summary>
+    <p>Choose A to view one report. Add B to check for changes. Counts describe observed tokenizer and template behavior and cannot establish model identity.</p>
+
+    <fieldset>
+      <legend>Local result files</legend>
+      <p id="cli-file-help">Use individual JSON files from <code>identify run</code>, up to 64 KiB each. Files are processed in this browser.</p>
+      <div class="row">
+        <label>A · Baseline
+          <input type="file" data-file="a" accept=".json,application/json" aria-describedby="cli-file-help">
+        </label>
+        <button type="button" data-clear="a" disabled>Clear A</button>
+      </div>
+      <div class="row">
+        <label>B · Current
+          <input type="file" data-file="b" accept=".json,application/json" aria-describedby="cli-file-help">
+        </label>
+        <button type="button" data-clear="b" disabled>Clear B</button>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Saved baseline</legend>
+      <p>Save A to keep a copy in this browser. Other pages on this origin can read it. Saving replaces the previous copy. Clearing a file leaves the saved copy available.</p>
+      <div class="row">
+        <button type="button" data-action="save" disabled>Save A</button>
+        <button type="button" data-action="load">Load saved A</button>
+        <button type="button" data-action="delete">Delete saved A</button>
+      </div>
+    </fieldset>
+
+    <p role="status" aria-live="polite" aria-atomic="true" data-notice></p>
+    <article id="cli-evidence" aria-labelledby="cli-report-title" hidden>
+      <h2 id="cli-report-title">CLI evidence report</h2>
+      <div data-report></div>
+      <p>A reference group requires at least nine exact baseline-adjusted counts. A group match describes the measured evidence only.</p>
+    </article>
+
+    <div class="row" role="group" aria-label="Report actions">
+      <button type="button" data-action="csv" disabled>Download CSV</button>
+      <button type="button" data-action="bundle" disabled>Download JSON bundle</button>
+      <button type="button" data-action="a" disabled>Download A JSON</button>
+      <button type="button" data-action="b" disabled>Download B JSON</button>
+      <button type="button" data-action="print" disabled>Print report</button>
+    </div>
+  </details>
+</section>
 <details class="help"><summary>How does matching work?</summary><p>We subtract the baseline from each prompt count to cancel fixed template overhead. Each exact difference earns one point. Smaller total absolute error breaks ties.</p><p>In the full 13-request test, a strong match needs 11 of 12 points and a lead of at least three. Nine or more points otherwise means likely. A lower score can indicate a missing family or variable prompt formatting. Adaptive Python stops when no group can reach nine points, when a group has at least nine and no rival can catch it, or after all probes. All comparisons run in this browser.</p></details>
 <details class="help"><summary>Reference families and vocabulary sizes</summary><div id="families"></div></details>
 </main></body></html>

@@ -1,0 +1,89 @@
+#cli-panel {
+  color: var(--ink);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#cli-panel fieldset {
+  min-inline-size: 0;
+  border: 1px solid var(--line);
+  margin: 1rem 0;
+}
+
+#cli-panel .row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .5rem;
+  margin-block: .5rem;
+}
+
+#cli-panel label,
+#cli-panel button,
+#cli-panel input {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+
+#cli-panel input[type="file"] {
+  display: block;
+  width: 100%;
+  color: transparent;
+}
+
+#cli-panel input::file-selector-button {
+  color: var(--ink);
+  background: var(--base);
+  border: 1px solid var(--line);
+  padding: .45rem .7rem;
+}
+
+#cli-panel :focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+#cli-panel table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-block: 1rem;
+}
+
+#cli-panel th,
+#cli-panel td {
+  text-align: start;
+  padding: .25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+#cli-panel caption {
+  text-align: start;
+  font-weight: bold;
+}
+
+#cli-panel summary { font-size:18px; letter-spacing:-.02em }
+#cli-panel fieldset { border-radius: 10px; padding: 12px }
+#cli-panel legend { font-weight: 600 }
+#cli-panel input::file-selector-button { border-radius: 8px; cursor:pointer; font:inherit; margin-top:.35rem }
+#cli-panel [data-verdict] { font-size:1.3rem; font-weight:650; margin:0 }
+#cli-panel [data-verdict]::first-letter { text-transform:uppercase }
+#cli-panel [data-notice]:empty { display:none }
+#cli-panel table { table-layout:fixed; font-variant-numeric:tabular-nums }
+#cli-panel button:disabled { opacity:.55; cursor:default }
+@media print {
+  body:has(#cli-panel details[open] #cli-evidence:not([hidden])) {
+    background:white; color:black;
+  }
+  body:has(#cli-panel details[open] #cli-evidence:not([hidden])) > header,
+  main:has(#cli-panel details[open] #cli-evidence:not([hidden])) > :not(#cli-panel),
+  #cli-panel details[open]:has(#cli-evidence:not([hidden])) > :not(#cli-evidence) {
+    display:none !important;
+  }
+  #cli-panel:has(details[open] #cli-evidence:not([hidden])) {
+    background:white; border:0; box-shadow:none; padding:0;
+  }
+  #cli-evidence, #cli-evidence * { color:black !important; background:white; }
+  #cli-panel tr { break-inside:avoid }
+  #cli-panel caption, #cli-panel h3 { break-after:avoid }
+}
