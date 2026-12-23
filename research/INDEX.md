@@ -57,3 +57,7 @@ See the [guide](../site/docs/index.html) for the collection workflow and [CONTRI
 ## Differential counts in the wild
 
 [Ox Alpha and the limits of a perfect count match](ox-alpha.md) compares the original measurements, the updated candidate set and the later provider disclosure.
+
+## Attribution and confidence
+
+[Attribution evidence](attribution.md) reviews alternatives when models share a tokenizer. The [proposed validation protocol](confidence-protocol.md) describes how to compare partial probability distributions, control for serving conditions and test calibration before reporting confidence.
