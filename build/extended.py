@@ -198,7 +198,7 @@ def compare_group(repos, sources, cache, tokenizer_class):
     }
 
 
-def build(reference_path, sources_path, cache_path, runtime_version="0.22.2"):
+def build(reference_path, sources_path, cache_path, runtime_version="0.22.2", *, compare=compare_group):
     try:
         import tokenizers
     except ImportError:
@@ -227,13 +227,13 @@ def build(reference_path, sources_path, cache_path, runtime_version="0.22.2"):
         "runtime_revision": actual_version,
         "carrier_hashes": [fingerprint(carrier) for carrier in CARRIERS],
         "groups": [
-            compare_group(repos, sources, Path(cache_path), tokenizer_class)
+            compare(repos, sources, Path(cache_path), tokenizer_class)
             for repos in sorted(groups)
         ],
     }
 
 
-def main(argv=None):
+def main(argv=None, *, compare=compare_group):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--reference", type=Path, default=Path("data/reference.json"))
     parser.add_argument("--sources", type=Path, default=Path("data/sources.json"))
@@ -241,7 +241,7 @@ def main(argv=None):
     parser.add_argument("--tokenizers-version", default="0.22.2")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args(argv)
-    result = build(args.reference, args.sources, args.cache, args.tokenizers_version)
+    result = build(args.reference, args.sources, args.cache, args.tokenizers_version, compare=compare)
     serialized = json.dumps(result, sort_keys=True, indent=2) + "\n"
     if args.output is None:
         sys.stdout.write(serialized)

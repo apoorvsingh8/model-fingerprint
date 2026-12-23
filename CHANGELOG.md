@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added an optional matched-control panel and offline classifier. Only repeatable, observable markers can narrow the candidate list.
+
 - Added a local reference builder that selects a minimum set of added-token markers for each group and records unresolved comparisons. The hosted matcher is unchanged.
 
 ## Public baseline
