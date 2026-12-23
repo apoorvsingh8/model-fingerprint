@@ -22,6 +22,12 @@ A close match means the observed counts resemble a reference pattern. Different 
 
 The reference collection covers 42 sources, 27 groups, and 50 sets. The baseline retains 120 probe strings. See the [research index](research/INDEX.md) for scope and reproduction instructions.
 
+## Compare chat templates
+
+Open **Compare chat templates** to run a separate [Python check](docs/chat-templates.md) with 8–12 requests. It measures how conversation structure affects the reported token count. The same tokenizer can produce different counts when a server changes its chat template. Conversely, two models can use the same format.
+
+In a [four-checkpoint comparison](eval/results/2026-12-23-templates.md), the public catalog matched one of four known configurations. The other three lacked sufficient evidence.
+
 ## Compare tied references locally
 
 For an authorized local server, the [extended comparison](docs/extended.md) tests whether a marker and a spaced control produce different token counts. It requires Node.js 24, Python 3 on macOS or Linux, tokenizers 0.22.2 and the pinned tokenizer cache. From the project root, choose a fresh output path and run the following commands.

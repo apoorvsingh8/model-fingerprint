@@ -4,6 +4,8 @@ Open the [Model Fingerprint guide](../site/docs/index.html) for the end-to-end w
 
 See [Adaptive Python](adaptive.md) for early stopping, report replay and the measured cost comparison.
 
+See [Compare chat templates](chat-templates.md) for a separate test of conversation formatting, tool definitions and assistant continuations. The [paired evaluation](../eval/results/2026-12-23-templates.md) compares controlled and public results.
+
 See [Extended tokenizer references](extended.md) for the offline marker comparison and its limits. The [four-checkpoint study](paired-study.md) shows what the extra calls resolved in a held-out comparison.
 
 ## Script settings

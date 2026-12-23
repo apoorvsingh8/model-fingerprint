@@ -1,0 +1,587 @@
+{
+  "date": "2026-12-23",
+  "scope": "Paired chat-template counts with a known tokenizer per checkpoint",
+  "launches": 8,
+  "collections": 24,
+  "requests": 192,
+  "rows": [
+    {
+      "split": "development",
+      "checkpoint": "EleutherAI/pythia-410m",
+      "configured": "plain",
+      "collections": 3,
+      "requests": 24,
+      "observed": [
+        {
+          "user": 13,
+          "system": 22,
+          "multi": 29,
+          "prefill": null,
+          "tools": null,
+          "repeat": 13
+        },
+        {
+          "user": 15,
+          "system": 24,
+          "multi": 34,
+          "prefill": null,
+          "tools": null,
+          "repeat": 15
+        }
+      ],
+      "controlled": {
+        "plain": [
+          [
+            13,
+            22,
+            29
+          ],
+          [
+            15,
+            24,
+            34
+          ]
+        ],
+        "bracket": [
+          [
+            18,
+            31,
+            42
+          ],
+          [
+            20,
+            33,
+            47
+          ]
+        ],
+        "record": [
+          [
+            28,
+            50,
+            72
+          ],
+          [
+            31,
+            53,
+            77
+          ]
+        ]
+      },
+      "controlledStatus": "unique",
+      "publicStatus": "insufficient",
+      "publicMatches": []
+    },
+    {
+      "split": "development",
+      "checkpoint": "EleutherAI/pythia-410m",
+      "configured": "other",
+      "collections": 3,
+      "requests": 24,
+      "observed": [
+        {
+          "user": 30,
+          "system": 55,
+          "multi": 80,
+          "prefill": null,
+          "tools": null,
+          "repeat": 30
+        },
+        {
+          "user": 32,
+          "system": 57,
+          "multi": 85,
+          "prefill": null,
+          "tools": null,
+          "repeat": 32
+        }
+      ],
+      "controlled": {
+        "plain": [
+          [
+            13,
+            22,
+            29
+          ],
+          [
+            15,
+            24,
+            34
+          ]
+        ],
+        "bracket": [
+          [
+            18,
+            31,
+            42
+          ],
+          [
+            20,
+            33,
+            47
+          ]
+        ],
+        "record": [
+          [
+            28,
+            50,
+            72
+          ],
+          [
+            31,
+            53,
+            77
+          ]
+        ]
+      },
+      "controlledStatus": "none",
+      "publicStatus": "insufficient",
+      "publicMatches": []
+    },
+    {
+      "split": "development",
+      "checkpoint": "BSC-LT/salamandra-2b-instruct",
+      "configured": "native",
+      "collections": 3,
+      "requests": 24,
+      "observed": [
+        {
+          "user": 173,
+          "system": 21,
+          "multi": 189,
+          "prefill": null,
+          "tools": null,
+          "repeat": 173
+        },
+        {
+          "user": 176,
+          "system": 25,
+          "multi": 198,
+          "prefill": null,
+          "tools": null,
+          "repeat": 176
+        }
+      ],
+      "controlled": {
+        "plain": [
+          [
+            14,
+            23,
+            31
+          ],
+          [
+            17,
+            27,
+            39
+          ]
+        ],
+        "bracket": [
+          [
+            19,
+            32,
+            44
+          ],
+          [
+            22,
+            36,
+            52
+          ]
+        ],
+        "record": [
+          [
+            29,
+            51,
+            72
+          ],
+          [
+            33,
+            56,
+            81
+          ]
+        ],
+        "native": [
+          [
+            173,
+            21,
+            189
+          ],
+          [
+            176,
+            25,
+            198
+          ]
+        ]
+      },
+      "controlledStatus": "unique",
+      "publicStatus": "insufficient",
+      "publicMatches": []
+    },
+    {
+      "split": "development",
+      "checkpoint": "BSC-LT/salamandra-2b-instruct",
+      "configured": "other",
+      "collections": 3,
+      "requests": 24,
+      "observed": [
+        {
+          "user": 31,
+          "system": 56,
+          "multi": 80,
+          "prefill": null,
+          "tools": null,
+          "repeat": 31
+        },
+        {
+          "user": 34,
+          "system": 60,
+          "multi": 89,
+          "prefill": null,
+          "tools": null,
+          "repeat": 34
+        }
+      ],
+      "controlled": {
+        "plain": [
+          [
+            14,
+            23,
+            31
+          ],
+          [
+            17,
+            27,
+            39
+          ]
+        ],
+        "bracket": [
+          [
+            19,
+            32,
+            44
+          ],
+          [
+            22,
+            36,
+            52
+          ]
+        ],
+        "record": [
+          [
+            29,
+            51,
+            72
+          ],
+          [
+            33,
+            56,
+            81
+          ]
+        ],
+        "native": [
+          [
+            173,
+            21,
+            189
+          ],
+          [
+            176,
+            25,
+            198
+          ]
+        ]
+      },
+      "controlledStatus": "none",
+      "publicStatus": "insufficient",
+      "publicMatches": []
+    },
+    {
+      "split": "evaluation",
+      "checkpoint": "Qwen/Qwen2.5-1.5B-Instruct",
+      "configured": "native",
+      "collections": 3,
+      "requests": 24,
+      "observed": [
+        {
+          "user": 32,
+          "system": 18,
+          "multi": 47,
+          "prefill": null,
+          "tools": null,
+          "repeat": 32
+        },
+        {
+          "user": 32,
+          "system": 18,
+          "multi": 47,
+          "prefill": null,
+          "tools": null,
+          "repeat": 32
+        }
+      ],
+      "controlled": {
+        "plain": [
+          [
+            11,
+            19,
+            26
+          ],
+          [
+            11,
+            19,
+            26
+          ]
+        ],
+        "bracket": [
+          [
+            15,
+            27,
+            37
+          ],
+          [
+            15,
+            27,
+            37
+          ]
+        ],
+        "record": [
+          [
+            26,
+            46,
+            67
+          ],
+          [
+            27,
+            47,
+            67
+          ]
+        ],
+        "native": [
+          [
+            32,
+            18,
+            47
+          ],
+          [
+            32,
+            18,
+            47
+          ]
+        ]
+      },
+      "controlledStatus": "unique",
+      "publicStatus": "unique",
+      "publicMatches": [
+        "Qwen/Qwen2.5-7B-Instruct"
+      ]
+    },
+    {
+      "split": "evaluation",
+      "checkpoint": "Qwen/Qwen2.5-1.5B-Instruct",
+      "configured": "other",
+      "collections": 3,
+      "requests": 24,
+      "observed": [
+        {
+          "user": 25,
+          "system": 47,
+          "multi": 69,
+          "prefill": null,
+          "tools": null,
+          "repeat": 25
+        },
+        {
+          "user": 25,
+          "system": 47,
+          "multi": 69,
+          "prefill": null,
+          "tools": null,
+          "repeat": 25
+        }
+      ],
+      "controlled": {
+        "plain": [
+          [
+            11,
+            19,
+            26
+          ],
+          [
+            11,
+            19,
+            26
+          ]
+        ],
+        "bracket": [
+          [
+            15,
+            27,
+            37
+          ],
+          [
+            15,
+            27,
+            37
+          ]
+        ],
+        "record": [
+          [
+            26,
+            46,
+            67
+          ],
+          [
+            27,
+            47,
+            67
+          ]
+        ],
+        "native": [
+          [
+            32,
+            18,
+            47
+          ],
+          [
+            32,
+            18,
+            47
+          ]
+        ]
+      },
+      "controlledStatus": "none",
+      "publicStatus": "insufficient",
+      "publicMatches": []
+    },
+    {
+      "split": "evaluation",
+      "checkpoint": "microsoft/phi-1_5",
+      "configured": "bracket",
+      "collections": 3,
+      "requests": 24,
+      "observed": [
+        {
+          "user": 18,
+          "system": 31,
+          "multi": 42,
+          "prefill": null,
+          "tools": null,
+          "repeat": 18
+        },
+        {
+          "user": 20,
+          "system": 33,
+          "multi": 48,
+          "prefill": null,
+          "tools": null,
+          "repeat": 20
+        }
+      ],
+      "controlled": {
+        "plain": [
+          [
+            13,
+            22,
+            29
+          ],
+          [
+            15,
+            24,
+            35
+          ]
+        ],
+        "bracket": [
+          [
+            18,
+            31,
+            42
+          ],
+          [
+            20,
+            33,
+            48
+          ]
+        ],
+        "record": [
+          [
+            28,
+            50,
+            72
+          ],
+          [
+            31,
+            53,
+            77
+          ]
+        ]
+      },
+      "controlledStatus": "unique",
+      "publicStatus": "insufficient",
+      "publicMatches": []
+    },
+    {
+      "split": "evaluation",
+      "checkpoint": "microsoft/phi-1_5",
+      "configured": "other",
+      "collections": 3,
+      "requests": 24,
+      "observed": [
+        {
+          "user": 30,
+          "system": 55,
+          "multi": 80,
+          "prefill": null,
+          "tools": null,
+          "repeat": 30
+        },
+        {
+          "user": 32,
+          "system": 57,
+          "multi": 85,
+          "prefill": null,
+          "tools": null,
+          "repeat": 32
+        }
+      ],
+      "controlled": {
+        "plain": [
+          [
+            13,
+            22,
+            29
+          ],
+          [
+            15,
+            24,
+            35
+          ]
+        ],
+        "bracket": [
+          [
+            18,
+            31,
+            42
+          ],
+          [
+            20,
+            33,
+            48
+          ]
+        ],
+        "record": [
+          [
+            28,
+            50,
+            72
+          ],
+          [
+            31,
+            53,
+            77
+          ]
+        ]
+      },
+      "controlledStatus": "none",
+      "publicStatus": "insufficient",
+      "publicMatches": []
+    }
+  ]
+}

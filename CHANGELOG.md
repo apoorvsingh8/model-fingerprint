@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.3.0
+
+- Added an optional chat template comparison with a local Python script. It checks both message structure and repeatability. Tool definitions and assistant continuations are opt-in.
+- Added a browser report with matching references, conflicting counts and missing evidence. It checks whether one fixed offset explains both sets of measurements.
+- Added 17 template file digests while preserving the existing tokenizer counts. Of 42 source entries, 33 have usable user controls.
+- Published a controlled study of four checkpoints. The public catalog matched one known configuration. The other three known configurations and all four negative controls had insufficient evidence.
+
 ## v0.2.0
 
 - Added [Adaptive Python](docs/adaptive.md). It chooses probes from the current set and can stop early when score bounds settle the tokenizer group decision.

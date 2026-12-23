@@ -18,7 +18,8 @@
 <small>Interpret a test</small>
 <a href="#method">How counts work</a><a href="#example">Interactive example</a>
 <a href="#scoring">Scoring and ties</a><a href="#coverage">Model directory</a>
-<a href="#limits">What a match means</a><a href="#extended">When several models tie</a>
+<a href="#limits">What a match means</a><a href="#templates">Compare chat templates</a>
+<a href="#extended">When several models tie</a>
 <small>Technical reference</small>
 <a href="#build">Building the reference</a><a href="#audit">Reproduce a score</a>
 <a href="#privacy">Privacy and cost</a><a href="#trouble">Troubleshooting</a>
@@ -139,6 +140,26 @@ lead  = best score − second-best score</code></pre>
 <h3>Derived models</h3><p>A renamed, quantized, distilled, fine-tuned or adapter-equipped model can retain a familiar tokenizer. A match is compatible with that possibility. It cannot prove the relationship. A separately trained model can reuse a tokenizer, and a derivative can change its vocabulary or normalization.</p>
 <h3>Unlisted models and intermediaries</h3><p>You can measure any endpoint that supports the request and usage format. Only the listed references can win. GPT-OSS is represented here. Closed GPT models, Claude, Gemini and Grok have no dedicated entries in this release. An intermediary might report its own estimate, switch models between calls or rewrite prompts. The test measures the counts it receives.</p>
 <h3>What to report</h3><p>Record the reference version, set IDs, date, endpoint configuration, winning group, exact score, lead and any inconsistent runs. Keep secrets out of reports. Use deployment records, model provenance or the actual tokenizer files for stronger identification. Speed, style, context limits and apparent knowledge can offer clues, but cannot establish the checkpoint, parameter count, safety behavior or training data.</p></article>
+<article id="templates"><h2>Compare chat templates</h2>
+<p>This optional panel compares prompt token counts with a public chat template catalog. It works independently of the tokenizer workflow and uses a separate reference.</p>
+<h3>Run the probe</h3>
+<p>Open <strong>Compare chat templates</strong> below the tokenizer results. Download <a href="../template_probe.py" download>template_probe.py</a> and run it locally with Python 3.11 or later. Use only endpoints you’re authorized to test. Set <code>BASE_URL</code> to an HTTPS URL ending in <code>/v1</code>. HTTP is allowed only for literal loopback addresses. Set <code>MODEL</code> to the server’s model name. Set <code>API_KEY</code> or enter it at the hidden prompt.</p>
+<pre><code>export BASE_URL=https://example.org/v1
+export MODEL=your-model-name
+python3 template_probe.py</code></pre>
+<p>The default run sends eight requests. For each of two text variants, it tests a single user message, a system and user pair, a multi-turn conversation, and a repeat of the single user message. It requests one completion token, reads <code>usage.prompt_tokens</code> from JSON, waits 3.5 seconds between calls, and never retries.</p>
+<p>Use optional flags only if the server honors them.</p>
+<ul>
+<li><code>--tools</code> adds two requests with inert tool definitions. No tools run.</li>
+<li><code>--prefill</code> adds two assistant continuation requests with <code>continue_final_message=true</code> and <code>add_generation_prompt=false</code>.</li>
+</ul>
+<p>Paste the exact compact <code>TEMPLATE v1</code> line into the panel and select <strong>Compare templates</strong>.</p>
+<h3>Read the results</h3>
+<p>Inconsistent repeated user counts invalidate the comparison. A compatible reference must match every measured count after adding the same offset across both variants and all measured cases. Missing reference counts mean insufficient coverage. Disagreements mean a conflict. A constant offset alone cannot establish that a hidden system prompt exists. A server can swap templates. A match cannot identify model weights.</p>
+<p>Of 42 pinned catalog entries, 33 have usable repeated user controls, six lack templates, and three are unsupported. Some templates ignore optional features or lack results for them. The public catalog contains reference identifiers, status labels and derived counts.</p>
+<h3>What testing showed</h3>
+<p>Offline, Muse Glimmer and Muse Spark tied without tools. The same tool schema added 491 tokens for Glimmer, 461 for Spark, and 572 for Llama 4 Scout on both variants. An independent check reproduced this result. These measurements used local template files, so they do not establish how a provider serves those models.</p>
+<p>In a separate local experiment with known tokenizers, a small lab catalog uniquely matched all four configured formats and rejected an unlisted format on all four checkpoints. The public catalog matched only Qwen2.5 1.5B Instruct’s native format to the 7B Instruct reference. The other seven had insufficient coverage.</p></article>
 <article id="extended"><h2>When several models tie</h2>
 <p>Suppose the browser lists Muse Glimmer, Muse Spark and Llama 4 Scout together. The ordinary probes give the same counts for all three. To investigate a server you run locally, the repository includes a separate comparison that tests how each tokenizer handles added tokens. The browser does not run this comparison.</p>
 <h3>Compare a marker with a control</h3>
@@ -199,7 +220,7 @@ print("Lead", rows[0][0] - rows[1][0])</code></pre>
 <article id="privacy"><h2>Privacy and cost</h2>
 <p>The page loads static files from this site. It does not submit your model ID, key or pasted results to a matching service. Selecting a set or running the example makes no model requests. A normal page visit can still appear in web access logs.</p>
 <p>Only the script you run contacts the configured model endpoint. That provider receives the authorization header, model ID and prompts and may retain request metadata. Use a trusted endpoint and a limited key. Never paste keys, shell history, authorization headers or full diagnostic logs into the tool. Prefer the counts-only result line over raw responses containing private metadata.</p>
-<p>A fixed run uses 13 requests and Adaptive Python uses 5–13. Your provider may bill each request. Each asks for at most one output token. Input accounting includes repeated wrapper and template tokens. Sum the measured raw prompt counts for reported input volume. Actual prices and caching policies depend on the provider. Retries add attempts. Browser history restoration and the system clipboard may retain pasted text, so handle it accordingly.</p></article>
+<p>A fixed run uses 13 requests and Adaptive Python uses 5–13. The optional template comparison uses 8–12 additional requests. Your provider may bill each request. Each asks for at most one output token. Input accounting includes repeated wrapper and template tokens. Sum the measured raw prompt counts for reported input volume. Actual prices and caching policies depend on the provider. Retries add attempts. Browser history restoration and the system clipboard may retain pasted text, so handle it accordingly.</p></article>
 <article id="trouble"><h2>Troubleshooting</h2>
 <h3>401, 403 or model access denied</h3><p>Check the host, account, key validity and exact model ID against the provider’s instructions. Clear stale environment variables. Confirm that the key allows the requested route. Avoid printing the key while debugging.</p>
 <h3>404, 400 or unsupported parameter</h3><p>Check for a repeated version path or an extra chat suffix. Some providers reject temperature, require a different output-limit field or use a different response format. Use a custom client with equivalent settings throughout. If prompt counts are unavailable, the test cannot run reliably.</p>
