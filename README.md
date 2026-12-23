@@ -22,6 +22,17 @@ A close match means the observed counts resemble a reference pattern. Different 
 
 The reference collection covers 42 sources, 27 groups, and 50 sets. The baseline retains 120 probe strings. See the [research index](research/INDEX.md) for scope and reproduction instructions.
 
+## Compare tied references locally
+
+For an authorized local server, the [extended comparison](docs/extended.md) tests whether a marker and a spaced control produce different token counts. It requires Node.js 24, Python 3 on macOS or Linux, tokenizers 0.22.2 and the pinned tokenizer cache. From the project root, choose a fresh output path and run the following commands.
+
+```sh
+python3 -m build.controlled --output controlled.json
+node build/fixture.mjs controlled.json list
+```
+
+Check the encoder statuses in the report. Choose a group with markers, then follow the guide to generate and review the scripts. They use local loopback HTTP without credentials. Running both routes takes 24 requests per marker. Compare the two reports separately. A unique result applies only to the tested reference group.
+
 ## Build and test
 
 The site build requires Node.js 24 and Python 3. Run from the repository root.
@@ -31,7 +42,7 @@ The site build requires Node.js 24 and Python 3. Run from the repository root.
 node --test tests/*.test.mjs
 ```
 
-Open [the guide](site/docs/index.html) after building. The generated scripts are the supported way to collect counts. There is no standalone CLI in this release.
+Open [the guide](site/docs/index.html) after building. The generated scripts are the supported way to collect counts. The local fixture commands are separate from the browser workflow.
 
 ## Project information
 

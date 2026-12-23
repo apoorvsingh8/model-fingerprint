@@ -17,7 +17,7 @@
 <small>Interpret a test</small>
 <a href="#method">How counts work</a><a href="#example">Interactive example</a>
 <a href="#scoring">Scoring and ties</a><a href="#coverage">Model directory</a>
-<a href="#limits">What a match means</a>
+<a href="#limits">What a match means</a><a href="#extended">When several models tie</a>
 <small>Technical reference</small>
 <a href="#build">Building the reference</a><a href="#audit">Reproduce a score</a>
 <a href="#privacy">Privacy and cost</a><a href="#trouble">Troubleshooting</a>
@@ -119,6 +119,22 @@ lead  = best score − second-best score</code></pre>
 <h3>Derived models</h3><p>A renamed, quantized, distilled, fine-tuned or adapter-equipped model can retain a familiar tokenizer. A match is compatible with that possibility. It cannot prove the relationship. A separately trained model can reuse a tokenizer, and a derivative can change its vocabulary or normalization.</p>
 <h3>Unlisted models and intermediaries</h3><p>You can measure any endpoint that supports the request and usage format. Only the listed references can win. GPT-OSS is represented here. Closed GPT models, Claude, Gemini and Grok have no dedicated entries in this release. An intermediary might report its own estimate, switch models between calls or rewrite prompts. The test measures the counts it receives.</p>
 <h3>What to report</h3><p>Record the reference version, set IDs, date, endpoint configuration, winning group, exact score, lead and any inconsistent runs. Keep secrets out of reports. Use deployment records, model provenance or the actual tokenizer files for stronger identification. Speed, style, context limits and apparent knowledge can offer clues, but cannot establish the checkpoint, parameter count, safety behavior or training data.</p></article>
+<article id="extended"><h2>When several models tie</h2>
+<p>Suppose the browser lists Muse Glimmer, Muse Spark and Llama 4 Scout together. The ordinary probes give the same counts for all three. To investigate a server you run locally, the repository includes a separate comparison that tests how each tokenizer handles added tokens. The browser does not run this comparison.</p>
+<h3>Compare a marker with a control</h3>
+<p>Imagine a tokenizer recognizes <code>&lt;tag&gt;</code> as a single token. Adding a space after the first character gives <code>&lt; tag&gt;</code>, which may split differently. This example illustrates the idea. Actual markers come from pinned tokenizer files.</p>
+<p>The script inserts each version into a quoted phrase and then between two newlines. For each context it subtracts the token count of the empty insertion. It repeats the measurements to check that the counts are stable.</p>
+<ul>
+<li><strong>Observable.</strong> The marker differs from the spaced control in both contexts, and its two count differences match an available reference.</li>
+<li><strong>Neutralized.</strong> Both counts agree with their controls. This alone cannot tell you whether a template escaped the marker.</li>
+<li><strong>Rejected.</strong> The server repeatedly returns an explicit input rejection (<code>content_filter</code> or <code>content_policy_violation</code>) in both contexts while baseline and control counts stay stable. Filtered output alone supplies no measurement.</li>
+<li><strong>Inconclusive.</strong> Counts are missing, unstable, inconsistent across contexts or outside the reference patterns.</li>
+</ul>
+<h3>Run the local comparison</h3>
+<p>Follow <code>docs/extended.md</code> in the repository. Build the controlled report, select a group with markers and review both generated scripts. Use only an authorized local server that accepts HTTP on a numeric loopback address without credentials. The scripts do not follow redirects. Pipe the verified markers directly into each script.</p>
+<p>Budget 12 serial requests per marker per route, or 24 for both. Each request allows one generated token. Chat sends one user message. Raw completions send the prompt directly. Keep the reports separate because a chat template can change the input. Timeouts, redirects, rate limits and malformed JSON stop the run without retries or a partial report. A missing or invalid prompt count makes that measurement inconclusive.</p>
+<h3>Read the result</h3>
+<p>Only observable measurements narrow the group. To exclude an alternative conclusively, one marker must disagree with that alternative in both contexts. With all encoders available and every exclusion supported, one remaining candidate gives a unique result and a tie gives an ambiguous result. Otherwise even a single candidate can be inconclusive. A conflict means no available reference matches all the evidence. Unavailable references remain on the list. Even a unique result identifies only a compatible reference within this group. It cannot prove which weights are running.</p></article>
 <article id="build"><h2>Building the reference</h2>
 <p>The application has two parts. A Python build computes the reference offline once the tokenizer files are downloaded. A static HTML, CSS and JavaScript client reads the resulting JSON and ranks counts in the browser. No model weights or inference server are required for comparison.</p>
 <h3>1. Pin the tokenizer files</h3>

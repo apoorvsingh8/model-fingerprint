@@ -35,7 +35,7 @@ The offline `classify(group, observations)` function in `site/extended.mjs` expe
 - **Observable** requires stable counts, a difference from the control on both carriers, and an exact match to an available reference's two deltas.
 - **Inconclusive** covers missing, unstable, mixed and unrecognized observations.
 
-Only observable rows narrow candidates. Conflicting rows can yield no match. An unavailable encoder prevents a unique decision. A unique result requires a witness against each alternative on both carriers. It identifies a compatible reference within this group only. These controls do not establish which model weights a service uses.
+Only observable rows narrow candidates. Conflicting rows can yield no match. An unavailable encoder prevents a unique decision. Both unique and ambiguous decisions require observable evidence and all encoders available. Each excluded alternative needs one marker that disagrees on both carriers. Two markers that each disagree on only one carrier do not satisfy this rule. Even a single remaining candidate can therefore be inconclusive. It identifies a compatible reference within this group only. These controls do not establish which model weights a service uses.
 
 ### Check a local fixture
 
@@ -67,6 +67,6 @@ for route in chat raw; do
 done
 ```
 
-Each route sends 12 serial requests per marker. Two carriers, two repeats and three inputs per repeat give 24 requests per marker across both routes. Each request allows one generated token. Chat uses a single user message. Raw completions use the prompt directly. A rate limit, unexpected HTTP error, timeout or malformed response stops the script without retrying. Check the local server and route support before rerunning. A missing usage count or filtered output supplies no measurement.
+Each route sends 12 serial requests per marker. Two carriers, two repeats and three inputs per repeat give 24 requests per marker across both routes. Each request allows one generated token. Chat uses a single user message. Raw completions use the prompt directly. A rate limit, unexpected HTTP error, timeout or malformed response stops the script without retrying. Check the local server and route support before rerunning. Only explicit input errors coded `content_filter` or `content_policy_violation` count as rejections. A missing usage count or filtered output supplies no measurement.
 
 Read the reports separately. The first covers chat and the second covers raw completions. A difference between routes can reflect template processing. A tie, conflict or inconclusive result does not identify a model. A unique result only applies to this reference group under the tested conditions.

@@ -2,11 +2,8 @@
 
 ## Unreleased
 
-- Added a local fixture workflow for chat and raw completion counts, with verified marker input and separate route reports. See [Extended references](docs/extended.md).
-
-- Added an optional matched-control panel and offline classifier. Only repeatable, observable markers can narrow the candidate list.
-
-- Added a local reference builder that selects a minimum set of added-token markers for each group and records unresolved comparisons. The hosted matcher is unchanged.
+- Added a local workflow for comparing references that tie on ordinary token counts. The builder selects markers and spaced controls from pinned files. Separate chat and raw completion reports classify each measurement as observable, neutralized, rejected or inconclusive. Only observable measurements narrow the group. See [Extended references](docs/extended.md) for setup and limits.
+- Added a guide to interpreting ties. The browser still compares groups using one baseline and 12 probes.
 
 ## Public baseline
 
