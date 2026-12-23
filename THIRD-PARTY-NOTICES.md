@@ -6,7 +6,7 @@
 
 ## Tokenizer references
 
-The comparison catalog contains derived measurements, identifiers and source hashes. The source manifest records configuration, model card and available license hashes separately from tokenizer hashes. No source model cards, configurations or weight files are bundled. We exclude every underlying tokenizer, template and model weight from redistribution. Consult each upstream repository for its own terms before downloading or redistributing files.
+The comparison catalog contains derived measurements, identifiers and source hashes. The source manifest records configuration, model card and available license hashes separately from tokenizer hashes. No source model cards, configurations or weight files are bundled. Only the three explicitly listed playground profiles below are packaged. All other tokenizer files and all chat templates are excluded from redistribution. Consult each upstream repository for its own terms before downloading or redistributing files.
 
 - [Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B/tree/c93e56b88723044caa5fb44d752795e41f7a0cc8)
 - [meta-models/Muse-Glimmer-1.5-30B](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/tree/4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa)
@@ -50,3 +50,15 @@ The comparison catalog contains derived measurements, identifiers and source has
 - [mlx-community/c4ai-command-r-v01-4bit](https://huggingface.co/mlx-community/c4ai-command-r-v01-4bit/tree/ffa5be21a2cb3fbcd0f3cedc0a60ada8fae98c73)
 - [mlx-community/c4ai-command-a-03-2025-4bit](https://huggingface.co/mlx-community/c4ai-command-a-03-2025-4bit/tree/a4c0a1f6fd2a921bdb5f3a77f855ee9f44850fb5)
 - [mlx-community/Muse-Spark-Open-816B-A42B-oQ3e](https://huggingface.co/mlx-community/Muse-Spark-Open-816B-A42B-oQ3e/tree/b4ce3d89d009b5a76ee8466717f708b327e3de75)
+
+## Playground data
+
+The optional playground build repacks each listed tokenizer.json as an ordered vocabulary, integer merge triples and added-token rules in gzip-compressed JSON. The tokenizer data is modified for this project. Its terms remain those of the corresponding upstream source. The build copies the original license text verbatim alongside each output. No upstream implementation code is used in the browser encoder.
+
+| Source tokenizer | Modified output | License and local notice |
+| --- | --- | --- |
+| [meta-models/Muse-Glimmer-1.5-30B](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/blob/4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa/tokenizer.json) | `encoders/glimmer.json.gz` | [Apache-2.0](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/blob/4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa/LICENSE) · `encoders/glimmer.txt` |
+| [Qwen/Qwen2.5-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/blob/a09a35458c702b33eeacc393d103063234e8bc28/tokenizer.json) | `encoders/qwen.json.gz` | [Apache-2.0](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/blob/a09a35458c702b33eeacc393d103063234e8bc28/LICENSE) · `encoders/qwen.txt` |
+| [microsoft/phi-4](https://huggingface.co/microsoft/phi-4/blob/2db69c1c3e91a05d2c64a3185acfbaf36f744e25/tokenizer.json) | `encoders/phi.json.gz` | [MIT](https://huggingface.co/microsoft/phi-4/blob/2db69c1c3e91a05d2c64a3185acfbaf36f744e25/LICENSE) · `encoders/phi.txt` |
+
+The Phi-4 distribution includes the Microsoft Corporation copyright notice. The [source manifest](data/sources.json) records the input and license hashes. The generated `encoders/index.json` records the size, checksum and source revision of each compressed profile.
