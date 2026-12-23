@@ -5,6 +5,10 @@ import {generate} from './scripts.mjs'
 import {generateAdaptive} from './adaptive-script.mjs'
 import {parseAdaptive, evidence} from './report.mjs'
 
+import {createRegistry} from './custom.mjs'
+import {setupCustom} from './custom-panel.mjs'
+import {renderLocal} from './local-report.mjs'
+
 mountTemplates()
 
 const $ = id => document.getElementById(id)
@@ -28,7 +32,18 @@ function theme() {
 theme()
 media.addEventListener('change', theme)
 
+let refreshLocal
+function attachLocal(panel, index, counts) {
+  const container = element('div')
+  container.className = 'local-results'
+  panel.append(container)
+  refreshLocal = () => renderLocal(container, ref, index, counts, registry.list())
+  refreshLocal()
+}
+
 function clear() {
+  refreshLocal = undefined
+  $('results').replaceChildren()
   $('error').textContent = ''
   $('results').hidden = $('line').hidden = true
   line = ''
@@ -120,6 +135,7 @@ function renderClassic(input, panel) {
     d.append(summary, element('p', g.models.map(m => m.repo).join(' · ')), table)
     panel.append(d)
   }
+  attachLocal(panel, index, counts)
 }
 
 function candidateTable(rows, observed) {
@@ -186,6 +202,9 @@ function renderAdaptive(input, panel) {
     models.append(element('dt', row.name), element('dd', row.models.join(' · ')))
   }
   panel.append(element('h3', 'Reference models by candidate group'), models)
+  const counts = [parsed.base, ...Array(12).fill(null)]
+  for (const {slot, count} of parsed.observations) counts[slot + 1] = count
+  attachLocal(panel, parsed.index, counts)
 }
 
 const status = $('referenceStatus')
@@ -232,14 +251,22 @@ function ensureReference() {
   return loading
 }
 
-setupComparison(async () => {
+async function getRef() {
   if (!await ensureReference()) throw Error('Reference unavailable')
   return ref
-})
+}
 
-for (const panel of [$('cli-panel').querySelector('details'), families.closest('details')]) {
+const registry = createRegistry(getRef)
+setupCustom($('custom-panel'), registry)
+registry.subscribe(() => refreshLocal?.())
+setupComparison(getRef, registry)
+
+for (const panel of [$('custom-card').querySelector('details'), $('cli-panel').querySelector('details'), families.closest('details')]) {
   panel.addEventListener('toggle', () => {
-    if (panel.open) void ensureReference()
+    if (panel.open) {
+      void ensureReference()
+      if (panel.closest('#custom-card')) registry.prepareWorker()
+    }
   })
 }
 

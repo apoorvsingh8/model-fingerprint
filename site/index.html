@@ -4,6 +4,7 @@
 <title>Tokenizer fingerprint</title><link rel="icon" href="./logo.svg">
 <link rel="stylesheet" href="./keel-theme.css"><link rel="stylesheet" href="./site.css">
 <link rel="stylesheet" href="./print.css">
+<link rel="stylesheet" href="./custom.css">
 <script type="module" src="./app.mjs"></script></head>
 <body><header><nav><img src="./logo.svg" alt="" width="42" height="42"><span class="brand">Tokenizer fingerprint</span><a href="./docs/">Guide</a><a class="api" href="../docs/">API docs ↗</a><a class="api" href="https://github.com/apoorvsingh8/model-fingerprint" rel="noreferrer">GitHub ↗</a></nav></header>
 <main>
@@ -42,6 +43,15 @@
 <div role="alert" id="template-error"></div>
 <section hidden id="template-results" tabindex="-1"></section>
 </details></section>
+<section class="template-card" id="custom-card" aria-labelledby="custom-title">
+  <details>
+    <summary id="custom-title">Custom references <span>This tab only</span></summary>
+    <p>Compare your own token counts alongside built-in results. Files stay in this tab. Import up to 16 profiles. Reusing a name replaces its profile. Export profiles before reloading.</p>
+    <p>Use a CLI result or saved profile up to 64 KiB, or a supported tokenizer.json up to 32 MiB. For Hugging Face, download the file yourself. Repository details are unverified. CSV, bundle and printed reports include profile names and scores.</p>
+    <div id="custom-panel"></div>
+  </details>
+</section>
+
 <section class="template-card" id="cli-panel" aria-labelledby="cli-panel-title">
   <details>
     <summary id="cli-panel-title">Compare CLI results <span>Local files</span></summary>

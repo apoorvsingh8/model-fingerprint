@@ -1,6 +1,8 @@
 import { parseEvidence, summarize, compareEvidence } from './compare.mjs';
 import { toCSV, bundle } from './exports.mjs';
 
+import { renderLocal } from './local-report.mjs';
+
 const limit = 65536;
 const storageKey = 'model-fingerprint.cli-panel.saved-baseline.v1';
 const fields = ['user', 'system', 'multi', 'repeat', 'prefill', 'tools'];
@@ -43,7 +45,8 @@ function download(contents, filename, type) {
   }
 }
 
-export function setupComparison(reference) {
+export function setupComparison(reference, registry) {
+  const profiles = () => registry?.list() ?? [];
   let ref = typeof reference === 'function' ? null : reference;
   async function ready() {
     if (!ref) ref = await reference();
@@ -93,6 +96,10 @@ export function setupComparison(reference) {
         element('p', `Reference ${row.reference} · Set ${row.set} · ${row.adaptive ? 'Adaptive' : 'Full'} collection`),
         element('p', `Reference group: ${s.group ?? 'No qualifying match'}. Exact matches: ${s.exact} of ${s.observed} observed. Absolute error sum: ${s.error}. Repeat stability: ${row.templates ? (s.stable ? 'stable' : 'unstable') : 'unmeasured'}.`)
       );
+      const local = element('div');
+      local.className = 'local-results';
+      renderLocal(local, ref, row.set, row.counts, profiles());
+      fragment.append(local);
     }
     if (ids.length) {
       fragment.append(table('Raw counts', ['Slot', ...ids.map(id => id.toUpperCase())],
@@ -188,8 +195,8 @@ export function setupComparison(reference) {
       } else {
         const first = rows.a;
         const second = rows.b;
-        if (name === 'csv') download(toCSV(first, second, ref), 'cli-evidence.csv', 'text/csv;charset=utf-8');
-        else if (name === 'bundle') download(bundle(first, second, ref), 'cli-bundle.json', 'application/json');
+        if (name === 'csv') download(toCSV(first, second, ref, profiles()), 'cli-evidence.csv', 'text/csv;charset=utf-8');
+        else if (name === 'bundle') download(bundle(first, second, ref, profiles()), 'cli-bundle.json', 'application/json');
         else download(JSON.stringify(rows[name]), `cli-result-${name}.json`, 'application/json');
         tell('Download requested.');
       }
@@ -201,5 +208,6 @@ export function setupComparison(reference) {
       }[name] ?? 'Report action unavailable.');
     }
   });
+  registry?.subscribe(render);
   render();
 }
