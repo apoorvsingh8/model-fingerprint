@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added a local reference builder that selects a minimum set of added-token markers for each group and records unresolved comparisons. The hosted matcher is unchanged.
+
 ## Public baseline
 
 - Introduced a static web app that generates Bash and Python scripts for local use.
