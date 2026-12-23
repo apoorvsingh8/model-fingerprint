@@ -2,7 +2,7 @@
 
 Open the [Model Fingerprint guide](../site/docs/index.html) for the end-to-end workflow. If the guide is unavailable in your checkout, run `./build.sh` from the repository root with Node.js 24 and Python 3 installed.
 
-See [Extended tokenizer references](extended.md) for the offline marker comparison and its limits.
+See [Extended tokenizer references](extended.md) for the offline marker comparison and its limits. The [four-checkpoint study](paired-study.md) shows what the extra calls resolved in a held-out comparison.
 
 ## Script settings
 

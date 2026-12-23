@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## v0.1.0
 
+- Published a [paired evaluation](docs/paired-study.md) of the ordinary and extended checks on four open checkpoints.
 - Added an [offline evaluation harness](docs/evaluation.md) for freezing test plans, checking collection coverage and replaying complete splits.
 - Added a local workflow for comparing references that tie on ordinary token counts. The builder selects markers and spaced controls from pinned files. Separate chat and raw completion reports classify each measurement as observable, neutralized, rejected or inconclusive. Only observable measurements narrow the group. See [Extended references](docs/extended.md) for setup and limits.
 - Added a guide to interpreting ties. The browser still compares groups using one baseline and 12 probes.
