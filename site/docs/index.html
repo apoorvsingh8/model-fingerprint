@@ -19,7 +19,7 @@
 <a href="#method">How counts work</a><a href="#example">Interactive example</a>
 <a href="#scoring">Scoring and ties</a><a href="#coverage">Model directory</a>
 <a href="#limits">What a match means</a><a href="#playground">Tokenizer playground</a><a href="#models">Compare models</a><a href="#templates">Compare chat templates</a>
-<a href="#extended">When several models tie</a>
+<a href="#extended">When several models tie</a><a href="#signals">Compare model signals</a>
 <small>Technical reference</small>
 <a href="#build">Building the reference</a><a href="#audit">Reproduce a score</a>
 <a href="#privacy">Privacy and cost</a><a href="#trouble">Troubleshooting</a>
@@ -118,7 +118,7 @@ identify compare a.json b.json</code></pre>
   <pre><code>identify report a.json</code></pre>
   <p>To collect a fresh run and compare it with the saved baseline in one step, run</p>
   <pre><code>identify drift a.json</code></pre>
-  <p>Only <code>run</code> and <code>drift</code> contact the model service. <code>compare</code> and <code>report</code> read local files. The JSON printed by <code>drift</code> is a wrapper. Its <code>current</code> field contains the new result row. For the browser, use individual run files such as <code>a.json</code> and <code>b.json</code>, or save the <code>current</code> object by itself.</p>
+  <p><code>run</code>, <code>drift</code> and <a href="#signals"><code>signals</code></a> contact the model service. <code>compare</code>, <code>report</code> and <code>match</code> read local files. The JSON printed by <code>drift</code> is a wrapper. Its <code>current</code> field contains the new result row. For the browser, use individual run files such as <code>a.json</code> and <code>b.json</code>, or save the <code>current</code> object by itself.</p>
 
   <h3>Choose a set and estimate requests</h3>
   <p>Set numbers are zero-based, from <code>0</code> through <code>49</code>. The default is <code>4</code>.</p>
@@ -307,6 +307,107 @@ python3 template_probe.py</code></pre>
 <p>Budget 12 serial requests per marker per route, or 24 for both. Each request allows one generated token. Chat sends one user message. Raw completions send the prompt directly. Keep the reports separate because a chat template can change the input. Timeouts, redirects, rate limits and malformed JSON stop the run without retries or a partial report. A missing or invalid prompt count makes that measurement inconclusive.</p>
 <h3>Read the result</h3>
 <p>Only observable measurements narrow the group. To exclude an alternative conclusively, one marker must disagree with that alternative in both contexts. With all encoders available and every exclusion supported, one remaining candidate gives a unique result and a tie gives an ambiguous result. Otherwise even a single candidate can be inconclusive. A conflict means no available reference matches all the evidence. Unavailable references remain on the list. Even a unique result identifies only a compatible reference within this group. It cannot prove which weights are running.</p></article>
+<article id="signals"><h2>Compare model signals</h2>
+<p>If two checkpoints use the same tokenizer, their token counts can tie. The CLI lets you compare the next tokens they predict and how they answer short questions. You need a target and two known references. Only test endpoints you have permission to use.</p>
+<h3>Collect three profiles</h3>
+<p>Follow the <a href="#cli">CLI setup</a>. Set the environment for the target, including its own credential if needed. In a new directory, restrict access to new files and run the following in a POSIX shell.</p>
+<pre><code>umask 077
+identify signals &gt; target.json</code></pre>
+<p>Switch to reference A’s configuration and run <code>identify signals &gt; a.json</code>. Then configure reference B and run <code>identify signals &gt; b.json</code>. Check each command succeeded. Each profile costs 76 logical chat requests before retries, or 228 for all three. A single profile takes at least four minutes. Providers may bill or log each call.</p>
+<p><strong>Keep profiles private.</strong> Token alternatives are encoded as reversible hexadecimal bytes. The output excludes full messages, keys, endpoint URLs and model names, but candidate tokens can still reveal text. The endpoint must return next-token log probabilities with exact bytes. If collection fails, check support for <code>logprobs</code>, <code>top_logprobs</code> and byte arrays. Discard incomplete files.</p>
+<h3>Compare and read the result</h3>
+<p>Confirm identical token vocabulary, byte boundaries, chat formatting, system prompts and sampling settings. If hidden transformations make that impossible, leave the tie unresolved. The compatibility flag is your assertion. The CLI cannot verify these conditions.</p>
+<pre><code>identify match target.json a.json b.json --compatible &gt; comparison.json</code></pre>
+<p>This step works offline. Open <a href="../#signal-panel">Compare model signals</a> and select only <code>comparison.json</code>. The viewer validates the summary in memory. It does not upload or save the file. The result names A or B only for a strict lead supported by at least six of eight blocks. Otherwise it shows no stable preference or insufficient shared evidence.</p>
+<p>For example, A might be closer than B even if both are poor matches. The chat comparison has no unknown-model cutoff. It cannot authenticate a checkpoint or estimate the probability that an endpoint is running it.</p>
+<h3>How distances are calculated</h3>
+<p>For each of 64 one-token requests, the CLI requests five alternatives and aligns identical byte sequences across all three responses. It pools all remaining probability into one other category. This hides differences between omitted tokens. Each distribution must retain at least 1% shared mass. At least 32 prefixes must qualify overall and four per voting block.</p>
+<p>The probability column averages Jensen–Shannon divergence in bits. Zero means agreement on the pooled distributions. The behavior column gives the fraction of twelve binary answer checks that differ. A truncated or empty answer earns zero. The CLI averages the two distances with equal weights. Lower is closer. The eight consecutive blocks reuse the behavior scores, so their votes test sensitivity to the prefixes.</p>
+<h3>What the local studies measured</h3>
+<p>Each study used 220 completed development requests and 380 held-out requests. The experiments used raw completions on one runtime. They fitted thresholds on Qwen development data and compared two known checkpoints with one unknown. The tokenizer baseline broke uniform ties by always choosing the first candidate, including for the unknown.</p>
+<p>Expected calibration error (ECE) is the weighted gap between the average top score and observed correctness within score ranges. We counted the unknown as incorrect before rejection and used five bins, with ten as a sensitivity check. With just three targets these figures cannot establish confidence for a remote endpoint.</p>
+<h3>First study</h3>
+<p>Training selected behavior alone for the combined rule. The Pythia 160M and 410M references tied on all behavior checks. The combined method abstained on both and rejected the 70M unknown.</p>
+<table>
+    <caption>First study results. Correct matches count only accepted known models. ECE includes all three cases before rejection.</caption>
+    <thead>
+      <tr>
+        <th scope="col">Mode</th>
+        <th scope="col">Correct / 2</th>
+        <th scope="col">ECE</th>
+        <th scope="col">Unknown</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Tokenizer</th>
+        <td>1</td>
+        <td>0.1667</td>
+        <td>Accepted</td>
+      </tr>
+      <tr>
+        <th scope="row">Probability</th>
+        <td>2</td>
+        <td>0.3333</td>
+        <td>Rejected</td>
+      </tr>
+      <tr>
+        <th scope="row">Behavior</th>
+        <td>0</td>
+        <td>0.1667</td>
+        <td>Rejected</td>
+      </tr>
+      <tr>
+        <th scope="row">Combined</th>
+        <td>0</td>
+        <td>0.1667</td>
+        <td>Rejected</td>
+      </tr>
+    </tbody>
+  </table>
+<p>Inspect the <a href="https://github.com/apoorvsingh8/model-fingerprint/blob/main/eval/results/2026-12-23-study.md" rel="noreferrer">first study</a> and <a href="https://github.com/apoorvsingh8/model-fingerprint/blob/main/eval/results/2026-12-23-study.json" rel="noreferrer">calibration bins</a>.</p>
+<h3>Separate equal-weight replication</h3>
+<p>With fresh prompts, the replication fixed equal weights on probability and behavior and required six of eight supporting blocks. SmolLM2 135M Instruct and 360M base were known, with 1.7B Instruct held out as unknown. Both probability alone and the combined rule required zero distance after training. Behavior alone rejected all three targets.</p>
+<table>
+    <caption>Replication results. Correct matches count only accepted known models. ECE includes all three cases before rejection.</caption>
+    <thead>
+      <tr>
+        <th scope="col">Mode</th>
+        <th scope="col">Correct / 2</th>
+        <th scope="col">ECE</th>
+        <th scope="col">Unknown</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Tokenizer</th>
+        <td>1</td>
+        <td>0.1667</td>
+        <td>Accepted</td>
+      </tr>
+      <tr>
+        <th scope="row">Probability</th>
+        <td>2</td>
+        <td>0.1781</td>
+        <td>Rejected</td>
+      </tr>
+      <tr>
+        <th scope="row">Behavior</th>
+        <td>0</td>
+        <td>0.1116</td>
+        <td>Rejected</td>
+      </tr>
+      <tr>
+        <th scope="row">Combined</th>
+        <td>2</td>
+        <td>0.1724</td>
+        <td>Rejected</td>
+      </tr>
+    </tbody>
+  </table>
+<p>Both known models exactly repeated every comparable probability row. Adding behavior did not improve the result over probability alone. Timing had zero weight after <a href="https://github.com/apoorvsingh8/model-fingerprint/blob/main/eval/results/2026-12-23-timing.md" rel="noreferrer">repeatability checks</a>. The chat command uses different rendering and does not apply these lab cutoffs.</p>
+<p>See the <a href="https://github.com/apoorvsingh8/model-fingerprint/blob/main/eval/results/2026-12-23-replication.md" rel="noreferrer">replication report</a>, <a href="https://github.com/apoorvsingh8/model-fingerprint/blob/main/eval/results/2026-12-23-replication.json" rel="noreferrer">calibration bins</a> and <a href="https://github.com/apoorvsingh8/model-fingerprint/blob/main/research/confidence-protocol.md" rel="noreferrer">method references</a>.</p>
+</article>
 <article id="build"><h2>Building the reference</h2>
 <p>The application has two parts. A Python build computes the reference offline once the tokenizer files are downloaded. A static HTML, CSS and JavaScript client reads the resulting JSON and ranks counts in the browser. No model weights or inference server are required for comparison.</p>
 <h3>1. Pin the tokenizer files</h3>
@@ -350,8 +451,8 @@ print("Lead", rows[0][0] - rows[1][0])</code></pre>
 <p>Run it with Python 3. Expect Qwen4 first with 12 exact and zero error. Qwen 3.5 / 3.6 has nine exact and eight total error. The lead is three. To replay a different run, check the version, change the index and replace the full list of counts.</p></article>
 <article id="privacy"><h2>Privacy and cost</h2>
 <p>The page loads static files from this site. It does not submit your model ID, key or pasted results to a matching service. Selecting a set or running the example makes no model requests. A normal page visit can still appear in web access logs.</p>
-<p>Only local scripts and the CLI’s run and drift commands contact the configured model endpoint. That provider receives the authorization header, model ID and prompts and may retain request metadata. Use a trusted endpoint and a limited key. Never paste keys, shell history, authorization headers or full diagnostic logs into the tool. Prefer the counts-only result line over raw responses containing private metadata.</p>
-<p>A fixed run uses 13 requests and Adaptive Python uses 5–13. The optional template comparison uses 8–12 additional requests. Your provider may bill each request. Each asks for at most one output token. Input accounting includes repeated wrapper and template tokens. Sum the measured raw prompt counts for reported input volume. Actual prices and caching policies depend on the provider. Retries add attempts. Browser history restoration and the system clipboard may retain pasted text, so handle it accordingly.</p></article>
+<p>Only local scripts and the CLI’s run, drift and signals commands contact the configured model endpoint. That provider receives the authorization header, model ID and prompts and may retain request metadata. Use a trusted endpoint and a limited key. Never paste keys, shell history, authorization headers or full diagnostic logs into the tool. Prefer the counts-only result line over raw responses containing private metadata.</p>
+<p>A fixed run uses 13 requests and Adaptive Python uses 5–13. The optional template comparison uses 8–12 additional requests. Your provider may bill each request. These count checks ask for at most one output token. Signal collection separately uses 64 one-token requests and 12 requests allowing up to 64 output tokens each. Input accounting includes repeated wrapper and template tokens. Sum the measured raw prompt counts for reported input volume. Actual prices and caching policies depend on the provider. Retries add attempts. Browser history restoration and the system clipboard may retain pasted text, so handle it accordingly.</p></article>
 <article id="trouble"><h2>Troubleshooting</h2>
 <h3>401, 403 or model access denied</h3><p>Check the host, account, key validity and exact model ID against the provider’s instructions. Clear stale environment variables. Confirm that the key allows the requested route. Avoid printing the key while debugging.</p>
 <h3>404, 400 or unsupported parameter</h3><p>Check for a repeated version path or an extra chat suffix. Some providers reject temperature, require a different output-limit field or use a different response format. Use a custom client with equivalent settings throughout. If prompt counts are unavailable, the test cannot run reliably.</p>

@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.7.0
+
+- Added optional `identify signals` collection and offline `identify match` comparison for two compatible reference profiles and a target.
+- Added a local comparison viewer and [usage and privacy guidance](docs/cli.md#compare-signal-profiles).
+- Published the [failed first transfer](eval/results/2026-12-23-study.md) and [separate equal-weight replication](eval/results/2026-12-23-replication.md). The chat comparison reports relative distances without identity probabilities.
+
 ## v0.6.0
 
 - Added [custom references](docs/custom-references.md) from local tokenizer files, user-downloaded Hub snapshots and individual CLI results. Profiles can be exported and reimported.

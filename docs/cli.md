@@ -192,3 +192,7 @@ Saving the baseline is opt-in. Choose **Save A** to keep it in browser storage, 
 For later reimport, export an individual result as a **Download A JSON** or **Download B JSON** file. Use **CSV** for spreadsheet analysis, a **bundle** to keep the comparison together, or **Print** for a readable copy. Bundles are not valid result inputs for the browser or CLI.
 
 See the [paired replay results and limitations](../eval/results/2026-12-23-cli.md) for measured and synthetic comparisons.
+
+## View a signal comparison
+
+Open **Compare model signals** in the web app and select the JSON output of `identify match` (up to 16 KiB). The viewer validates the summary fields and checks the mean distances and vote decision. It cannot verify the original profiles or rerun their comparison. It never needs your three input profiles. Clear the comparison to remove the displayed result.

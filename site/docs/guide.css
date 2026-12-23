@@ -38,3 +38,8 @@ footer{display:flex;justify-content:space-between;gap:16px;margin-top:40px;borde
 #cli dt{font-weight:600}
 #cli caption{text-align:left;font-weight:600;margin:16px 0 6px}
 #cli table{table-layout:fixed;overflow-wrap:anywhere}
+
+#signals table{width:100%;table-layout:fixed;font-variant-numeric:tabular-nums}
+#signals caption{font-weight:600;text-align:left;margin:14px 0 8px}
+#signals tr>:first-child{width:29%}
+#signals tr>:not(:first-child){text-align:center}

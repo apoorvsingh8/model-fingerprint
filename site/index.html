@@ -52,6 +52,20 @@
   </details>
 </section>
 
+<section class="template-card" id="signal-panel" aria-labelledby="signal-title">
+  <details>
+    <summary id="signal-title">Compare model signals <span>Local report</span></summary>
+    <p>When models share a tokenizer, compare their predicted tokens and answers. <a href="./docs/#signals">Create a comparison with the CLI</a> before opening it here.</p>
+    <p id="signal-help">Choose the JSON output of <code>identify match</code> up to 16 KiB. Keep individual signal profiles private. This viewer reads the summary in this tab and cannot verify the source files.</p>
+    <div class="row">
+      <label>Comparison file <input type="file" id="signal-file" accept=".json,application/json" aria-describedby="signal-help"></label>
+      <button type="button" id="signal-clear">Clear comparison</button>
+    </div>
+    <p id="signal-status" role="status" aria-live="polite"></p>
+    <div id="signal-output" hidden></div>
+  </details>
+</section>
+
 <section class="template-card" id="cli-panel" aria-labelledby="cli-panel-title">
   <details>
     <summary id="cli-panel-title">Compare CLI results <span>Local files</span></summary>

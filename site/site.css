@@ -48,3 +48,14 @@ nav .brand{font:inherit;color:inherit}
 #template-results>.comparison table{min-width:0}
 #template-results details table{min-width:690px}
 @media(max-width:600px){#template-results td,#template-results th{padding:7px 3px}}
+
+#signal-panel label,#signal-file{display:block;min-width:0;max-width:100%}
+#signal-file{margin-top:6px;color:var(--ink)}
+#signal-status:empty{margin:0}
+#signal-output{border-top:1px solid var(--line);overflow-wrap:anywhere}
+#signal-output table{width:100%;table-layout:fixed;font-variant-numeric:tabular-nums}
+#signal-output caption{text-align:left;color:var(--muted);margin-bottom:10px}
+#signal-output th,#signal-output td{padding:10px 6px;text-align:right}
+#signal-output tr>:first-child{text-align:left;width:38%}
+#signal-output thead{background:var(--elevated)}
+@media(max-width:480px){#signal-output :is(th,td){font-size:12px;padding:8px 2px}}

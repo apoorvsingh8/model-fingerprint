@@ -1,3 +1,4 @@
+import {setupSignalView} from './signal-view.mjs'
 import {setupComparison} from './compare-panel.mjs'
 import {mountTemplates} from './template-panel.mjs'
 import {parse, rank} from './matcher.mjs'
@@ -260,6 +261,7 @@ const registry = createRegistry(getRef)
 setupCustom($('custom-panel'), registry)
 registry.subscribe(() => refreshLocal?.())
 setupComparison(getRef, registry)
+setupSignalView($('signal-panel'))
 
 for (const panel of [$('custom-card').querySelector('details'), $('cli-panel').querySelector('details'), families.closest('details')]) {
   panel.addEventListener('toggle', () => {

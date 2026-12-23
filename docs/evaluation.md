@@ -70,3 +70,16 @@ Call `validate(body)` with UTF-8 bytes after independently checking transport su
 The validator expects the local model alias `default_model`, one assistant choice, a finish reason of `stop` or `length`, at most one completion token and internally consistent usage totals. It rejects absent content, tool or refusal fields, log probabilities, unknown fields and malformed JSON. See [the schema tests](../eval/test_mlx_schema.py) for the exact envelope and boundaries.
 
 Choose the mode before collecting any observations. Record nulls and rejected attempts separately. Keep incomplete vectors out of scoring and retain their scheduled counts in coverage reports. Never switch modes to rescue a failed run.
+
+## Reproduce the shared-tokenizer studies
+
+Run these commands from the repository root with Python 3.11 or later.
+
+```sh
+python3 eval/run.py paired-study
+python3 eval/run.py replication-study
+```
+
+These commands regenerate dated reports from measured distances, not fresh inference. The [first transfer](../eval/results/2026-12-23-study.md) selected a behavior-only model and failed on the held-out family. The [separate replication](../eval/results/2026-12-23-replication.md) froze equal weights before measurement and applied a block vote. It matched both known checkpoints and rejected one unknown, tying probability alone. See the [first calibration bins](../eval/results/2026-12-23-study.json), [replication bins](../eval/results/2026-12-23-replication.json), [timing study](../eval/results/2026-12-23-timing.md), [probability methodology](../research/confidence-protocol.md) and [behavioral methods](../research/behavior.md).
+
+The [chat command](cli.md#compare-signal-profiles) measures similarity under a different protocol. The laboratory results do not calibrate it.
