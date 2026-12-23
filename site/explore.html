@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="./logo.svg">
+  <title>Tokenizer playground | Tokenizer fingerprint</title>
+  <link rel="stylesheet" href="./keel-theme.css">
+  <link rel="stylesheet" href="./site.css">
+  <link rel="stylesheet" href="./explore.css">
+  <script type="module" src="./explore.mjs"></script>
+</head>
+<body>
+  <header>
+    <nav aria-label="Main navigation">
+      <img src="./logo.svg" width="42" height="42" alt="">
+      <span class="brand">Tokenizer fingerprint</span>
+      <a href="./">Identify</a>
+      <a href="./docs/">Guide</a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <h1>Tokenizer playground</h1>
+        <p>Compare token counts side by side and see exactly where two tokenizers split the same text.</p>
+      </div>
+    </div>
+    <section>
+      <h2>Compare tokenizers</h2>
+      <p>Choose a tokenizer for the left and right sides. Select <strong>Show tokenizer details</strong> to inspect the pair, then <strong>Load tokenizers</strong>. Enter up to 4,096 UTF-16 code units and select <strong>Compare text</strong>.</p>
+      <p>This page processes your text locally without saving it. Once the tokenizers load, you can compare text offline while the page stays open.</p>
+      <div id="playground"></div>
+    </section>
+    <section>
+      <h2>Read the comparison</h2>
+      <p>A token can contain only part of a UTF-8 character. Hex shows those bytes, and escapes such as <code>\n</code> and <code>\t</code> make whitespace visible. Added literals are strings a tokenizer can match as a single token.</p>
+      <p>The comparison encodes your input without chat framing. Qwen applies NFC normalization, so a letter and a combining accent can become one character before tokenization.</p>
+      <p>Muse Glimmer, Muse Spark and Llama 4 Scout share all 200,000 base token IDs in the published study. Their added tokens differ, so an added literal can reveal a difference even when ordinary prose produces identical IDs. A match alone cannot identify the model serving a response or establish how its weights were trained.</p>
+      <p><a href="https://github.com/apoorvsingh8/model-fingerprint/blob/main/research/lineage.md" rel="noreferrer">Tokenizer similarity and training lineage</a></p>
+    </section>
+    <footer>
+    <a href="https://github.com/apoorvsingh8/model-fingerprint/blob/main/THIRD-PARTY-NOTICES.md" rel="noreferrer">Third-party notices</a>
+    </footer>
+  </main>
+</body>
+</html>

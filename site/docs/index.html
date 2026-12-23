@@ -18,7 +18,7 @@
 <small>Interpret a test</small>
 <a href="#method">How counts work</a><a href="#example">Interactive example</a>
 <a href="#scoring">Scoring and ties</a><a href="#coverage">Model directory</a>
-<a href="#limits">What a match means</a><a href="#templates">Compare chat templates</a>
+<a href="#limits">What a match means</a><a href="#playground">Tokenizer playground</a><a href="#templates">Compare chat templates</a>
 <a href="#extended">When several models tie</a>
 <small>Technical reference</small>
 <a href="#build">Building the reference</a><a href="#audit">Reproduce a score</a>
@@ -237,6 +237,10 @@ lead  = best score − second-best score</code></pre>
 <h3>Derived models</h3><p>A renamed, quantized, distilled, fine-tuned or adapter-equipped model can retain a familiar tokenizer. A match is compatible with that possibility. It cannot prove the relationship. A separately trained model can reuse a tokenizer, and a derivative can change its vocabulary or normalization.</p>
 <h3>Unlisted models and intermediaries</h3><p>You can measure any endpoint that supports the request and usage format. Only the listed references can win. GPT-OSS is represented here. Closed GPT models, Claude, Gemini and Grok have no dedicated entries in this release. An intermediary might report its own estimate, switch models between calls or rewrite prompts. The test measures the counts it receives.</p>
 <h3>What to report</h3><p>Record the reference version, set IDs, date, endpoint configuration, winning group, exact score, lead and any inconsistent runs. Keep secrets out of reports. Use deployment records, model provenance or the actual tokenizer files for stronger identification. Speed, style, context limits and apparent knowledge can offer clues, but cannot establish the checkpoint, parameter count, safety behavior or training data.</p></article>
+<article id="playground"><h2>Tokenizer playground</h2>
+<p>In builds with the playground enabled, follow the playground link on the identification page. Choose two tokenizers, review the download sizes and licenses, then load them. Enter text and select <strong>Compare text</strong>. Your text stays in the browser and comparisons work offline while the tab remains open.</p>
+<p>Each chip shows the token ID and its bytes. Whitespace uses escapes. Hex bytes mark partial UTF-8 characters. Qwen normalizes ordinary text to NFC. Counts exclude chat formatting. Shared IDs alone cannot identify model weights.</p>
+</article>
 <article id="templates"><h2>Compare chat templates</h2>
 <p>This optional panel compares prompt token counts with a public chat template catalog. It works independently of the tokenizer workflow and uses a separate reference.</p>
 <h3>Run the probe</h3>

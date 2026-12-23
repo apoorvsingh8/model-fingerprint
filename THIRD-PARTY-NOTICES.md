@@ -53,7 +53,7 @@ The comparison catalog contains derived measurements, identifiers and source has
 
 ## Playground data
 
-The optional playground build repacks each listed tokenizer.json as an ordered vocabulary, integer merge triples and added-token rules in gzip-compressed JSON. The tokenizer data is modified for this project. Its terms remain those of the corresponding upstream source. The build copies the original license text verbatim alongside each output. No upstream implementation code is used in the browser encoder.
+The optional playground build repacks each listed tokenizer.json as a vocabulary size, seed entries for reconstructing the vocabulary, integer merge triples and added-token rules in gzip-compressed JSON. The tokenizer data is modified for this project. Its terms remain those of the corresponding upstream source. The build copies the original license text verbatim alongside each output. No upstream implementation code is used in the browser encoder.
 
 | Source tokenizer | Modified output | License and local notice |
 | --- | --- | --- |

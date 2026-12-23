@@ -60,6 +60,8 @@ The site build requires Node.js 24 and Python 3. Run from the repository root.
 node --test tests/*.test.mjs
 ```
 
+To include the [offline tokenizer playground](docs/playground.md), prepare the pinned caches and run `WITH_PLAYGROUND=1 ./build.sh`. Start with an empty output directory when switching back to the default build.
+
 Open [the guide](site/docs/index.html) after building. Use generated scripts or the CLI to collect counts. The local fixture commands are separate from the browser workflow.
 
 ## Project information

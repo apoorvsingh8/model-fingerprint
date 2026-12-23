@@ -23,6 +23,7 @@ ADDED_SAMPLES = 64
 SEED = 0xB5E2026
 
 NODE = r"""
+import {expandProfile} from './site/expand.mjs';
 import {compile} from './site/bpe.mjs';
 import {readFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
@@ -193,10 +194,10 @@ function independentChecks() {
 function compare() {
     if (!['qwen', 'phi', 'glimmer'].includes(input.profile))
         throw new Error();
-    const model = JSON.parse(gunzipSync(
+    const model = expandProfile(JSON.parse(gunzipSync(
         readFileSync(`dist/encoders/${input.profile}.json.gz`),
         {maxOutputLength: 256 * 1024 * 1024},
-    ).toString('utf8'));
+    ).toString('utf8')));
     if (model.version !== 1 || model.profile !== input.profile ||
         !Array.isArray(model.vocab) || !Array.isArray(model.added) ||
         !Array.isArray(model.merges) || model.merges.length % 3 !== 0)

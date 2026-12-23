@@ -5,6 +5,8 @@ import json
 import re
 from pathlib import Path
 
+from compact_profile import compact_profile
+
 ROOT = Path(__file__).resolve().parents[1]
 PROFILES = (
     ("qwen", "Qwen/Qwen2.5-7B-Instruct", "apache-2.0"),
@@ -68,7 +70,7 @@ def pack(profile, tokenizer):
                 and type(left) is bool and type(right) is bool, "Invalid added token")
         seen.add(literal)
         added.append([literal, ident, left, right])
-    return dict(version=1, profile=profile, vocab=vocab, merges=merges, added=added)
+    return compact_profile(profile, vocab, merges, added)
 
 
 def compact(obj):

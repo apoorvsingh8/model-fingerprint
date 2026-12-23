@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Added an optional browser playground for side-by-side token IDs, boundaries and counts across three pinned tokenizers.
+- Compared 741 pairs of base vocabularies and documented the difference between shared token IDs and model ancestry.
+
 ## v0.4.0
 
 - Added a local Python CLI for fixed and adaptive measurements, paired chat templates, offline reports, comparisons and fresh drift checks.

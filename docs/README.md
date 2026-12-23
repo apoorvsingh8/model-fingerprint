@@ -10,6 +10,8 @@ See [Compare chat templates](chat-templates.md) for a separate test of conversat
 
 See [Extended tokenizer references](extended.md) for the offline marker comparison and its limits. The [four-checkpoint study](paired-study.md) shows what the extra calls resolved in a held-out comparison.
 
+See [Tokenizer playground](playground.md) to compare three tokenizers locally without a model endpoint.
+
 ## Script settings
 
 | Setting | What to provide |
