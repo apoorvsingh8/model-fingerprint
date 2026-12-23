@@ -1,9 +1,10 @@
 # Changelog
 
-## Unreleased
+## v0.6.0
 
 - Added [custom references](docs/custom-references.md) from local tokenizer files, user-downloaded Hub snapshots and individual CLI results. Profiles can be exported and reimported.
 - Added shared probe coverage and scores to fixed and adaptive matches, CLI comparisons, print and CSV. Bundles use version 2 when custom profiles are present.
+- Verified [profile round trips and ranking](eval/results/2026-12-23-profiles.md) for all 27 groups across 50 sets.
 
 ## v0.5.0
 
