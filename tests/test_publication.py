@@ -373,6 +373,24 @@ class PublicationTests(unittest.TestCase):
         self.commit("Change one font byte")
         self.assertRejected()
 
+    def test_exact_example_png_is_accepted(self):
+        content = (PROJECT / "docs/example.png").read_bytes()
+        self.write("docs/example.png", content)
+        self.commit()
+        self.assertAccepted()
+
+    def test_changed_example_png_is_rejected(self):
+        content = (PROJECT / "docs/example.png").read_bytes()
+        self.write("docs/example.png", content + b"\x00")
+        self.commit()
+        self.assertRejected()
+
+    def test_renamed_example_png_is_rejected(self):
+        content = (PROJECT / "docs/example.png").read_bytes()
+        self.write("docs/renamed.png", content)
+        self.commit()
+        self.assertRejected()
+
     def test_binary_text_file_is_rejected(self):
         self.write("docs/guide.md", b"ordinary text\x00more text")
         self.commit()

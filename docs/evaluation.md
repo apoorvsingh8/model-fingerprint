@@ -2,6 +2,33 @@
 
 Use this harness to measure group identification on labeled examples. The browser does not load the harness or its results. Run the synthetic suite from the repository root with `python3 -B -m unittest discover -s eval`. It uses local fixtures and requires no model downloads.
 
+## Reproduce both studies in one command
+
+From the repository root with Python 3.11 or later, run
+
+```sh
+python3 eval/replay_reports.py
+```
+
+The [replay checker](../eval/replay_reports.py) copies the lab code and the two measured input files into a temporary directory, rebuilds both reports and checks their Markdown and JSON bytes against the originals. This verifies the analysis without downloading models, calling endpoints or overwriting reports.
+
+### Held-out results
+
+Each study tested two known checkpoints and one unseen checkpoint. The middle columns count correct accepted matches among the two known checkpoints and show what happened to the unseen checkpoint. Expected calibration error (ECE) uses the top prediction before rejection on all three cases. The unknown counts as an incorrect prediction. A lower ECE can coexist with more abstentions.
+
+| Study | Signal | Correct known / 2 | Unknown | ECE |
+| --- | --- | ---: | --- | ---: |
+| [First transfer](../eval/results/2026-12-23-study.md) | Probability | 2 | Rejected | 0.3333 |
+| [First transfer](../eval/results/2026-12-23-study.md) | Behavior | 0 | Rejected | 0.1667 |
+| [First transfer](../eval/results/2026-12-23-study.md) | Combined | 0 | Rejected | 0.1667 |
+| [First transfer](../eval/results/2026-12-23-study.md) | Tokenizer | 1 | Accepted | 0.1667 |
+| [Replication](../eval/results/2026-12-23-replication.md) | Tokenizer | 1 | Accepted | 0.1667 |
+| [Replication](../eval/results/2026-12-23-replication.md) | Probability | 2 | Rejected | 0.1781 |
+| [Replication](../eval/results/2026-12-23-replication.md) | Behavior | 0 | Rejected | 0.1116 |
+| [Replication](../eval/results/2026-12-23-replication.md) | Combined | 2 | Rejected | 0.1724 |
+
+The [first combined rule](../eval/results/2026-12-23-study.md) relied on behavior alone after fitting. It rejected both known targets. The [follow-up](../eval/results/2026-12-23-replication.md) fixed equal weights before testing on a different family. Its two known targets repeated every comparable probability row exactly. The fitted threshold required zero distance. Neither study estimates reliability on a changing remote service. [Timing](../eval/results/2026-12-23-timing.md) was tested separately for repeatability and received zero weight.
+
 ## Freeze a plan before collecting counts
 
 Choose a tuning split for development and a separate blind split for final evaluation. Include known groups and unknown controls in each. Keep related checkpoints together. Verify lineage and group membership independently, including whether an unknown control could share a known tokenizer. Keep the answer key with the evaluator.

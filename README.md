@@ -6,6 +6,10 @@ Only test endpoints you have permission to use.
 
 Model Fingerprint is a static web app that compares token counts from a model endpoint with a pinned reference collection. It generates a Bash or Python script for you to run locally. The browser scores the counts you paste back into the app.
 
+![The set 4 replay gives Muse Glimmer, Spark and Llama 4 a shared 12 out of 12 match](docs/example.png)
+
+[Try this example offline](docs/getting-started.md#offline-replay). The screenshot uses a synthetic baseline and stored counts. It shows why a perfect score can still leave several models tied.
+
 ## Run a comparison
 
 1. Open the app and select **Generate probe set**. Choose Bash or Python for a full comparison, or [Adaptive Python](docs/adaptive.md) to stop early when possible.
@@ -36,9 +40,11 @@ When you control two compatible references, [collect and compare their signal pr
 
 ## Interpret the results
 
-A close match means the observed counts resemble a reference pattern. Different models can share a tokenizer, and endpoint behavior can affect reported counts. A match does not establish model identity. This baseline makes no accuracy claim.
+A close match means the observed counts resemble a reference pattern. Different models can share a tokenizer, and endpoint behavior can affect reported counts. A match does not establish model identity. There is no validated accuracy percentage for an arbitrary remote endpoint.
 
 The reference collection covers 42 sources, 27 groups, and 50 sets. The baseline retains 120 probe strings. See the [research index](research/INDEX.md) for scope and reproduction instructions.
+
+How well can extra signals help? The [first local study](eval/results/2026-12-23-study.md) abstained on all three targets with the combined rule. A [separate replication](eval/results/2026-12-23-replication.md) matched two known checkpoints and rejected one unknown. Probability alone did just as well. The known runs repeated exactly on comparable rows, so small changes in serving conditions may change the outcome.
 
 ## Compare chat templates
 
@@ -68,7 +74,7 @@ node --test tests/*.test.mjs
 
 To include the [offline tokenizer playground](docs/playground.md) and [model comparison](docs/model-comparison.md), prepare the pinned caches and run `WITH_PLAYGROUND=1 ./build.sh`. Start with an empty output directory when switching back to the default build.
 
-Open [the guide](site/docs/index.html) after building. Use generated scripts or the CLI to collect counts. The local fixture commands are separate from the browser workflow.
+Serve `dist/` over HTTP and open the `docs/` page after building. Use generated scripts or the CLI to collect counts. The local fixture commands are separate from the browser workflow.
 
 ## Project information
 

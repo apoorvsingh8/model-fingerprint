@@ -62,7 +62,7 @@ def scan(text):
 
 
 def allowed(name):
-    if name in {"site/inter-latin.woff2","site/LICENSE"}: return True
+    if name in {"site/inter-latin.woff2","site/LICENSE","docs/example.png"}: return True
     parts = name.split("/")
     if BLOCK.search(name) or any(not re.fullmatch(r"[\w.-]+", p, re.ASCII) for p in parts):
         return False
@@ -145,6 +145,11 @@ def tree(oid):
         scan(name)
         files[name] = obj
     for name, obj in files.items():
+        if name == "docs/example.png":
+            import hashlib
+            if hashlib.sha256(git("cat-file", "blob", obj)).hexdigest() != "134f42d916ba05db8b33904609983913327a052fc2d0d5ab10f92305862b32dc":
+                fail("unreviewed example screenshot")
+            continue
         if name == "site/inter-latin.woff2":
             import hashlib
             if hashlib.sha256(git("cat-file","blob",obj)).hexdigest() != "b7d69bafd0704aab5f420a560e89d7d1d9794670d298c0f9c643313cc15fbe38":
