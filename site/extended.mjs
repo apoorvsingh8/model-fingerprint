@@ -20,8 +20,8 @@ function validMember(member, markerCount) {
       listOf(pair, 2, Number.isSafeInteger)
     );
   }
-  return typeof member.encoder_status === "string" &&
-    member.encoder_status.trim().length > 0 &&
+  return ["asset_missing", "asset_unlisted", "runtime_unavailable", "encoder_load_failed",
+    "measurement_failed"].includes(member.encoder_status) &&
     (member.selected_deltas == null ||
       listOf(member.selected_deltas, markerCount, value => value === null));
 }
@@ -66,13 +66,18 @@ function matches(member, index, deltas) {
   return expected[0] === deltas[0] && expected[1] === deltas[1];
 }
 
+export function validPanel(group, allowEmpty = false) {
+  if (!isRecord(group)) return false;
+  const { selected_count: count, selected_marker_hashes: hashes } = group;
+  return isCount(count) && count <= 8 && (allowEmpty || count > 0) &&
+    listOf(hashes, count, isHash) && new Set(hashes).size === count;
+}
+
 export function classify(group, observations) {
   const invalid = { rows: [], candidates: [], decision: "inconclusive" };
-  if (!isRecord(group)) return invalid;
+  if (!validPanel(group, true)) return invalid;
   const { members, selected_count: count, selected_marker_hashes: hashes } = group;
-  if (!isCount(count) || !listOf(hashes, count, isHash) ||
-      new Set(hashes).size !== count ||
-      !Array.isArray(members) || members.length < 2 ||
+  if (!Array.isArray(members) || members.length < 2 ||
       !listOf(members, members.length, member => validMember(member, count))) {
     return invalid;
   }

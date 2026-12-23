@@ -93,6 +93,7 @@ const malformed = [
   ['null member', f => { f.group.members[1] = null; }],
   ['array member', f => { f.group.members[1] = []; }],
   ['missing encoder status', f => { delete f.group.members[0].encoder_status; }],
+  ['unknown encoder status', f => { f.group.members[0] = {encoder_status: 'availble', selected_deltas: null}; }],
   ['blank encoder status', f => { f.group.members[0] = { encoder_status: ' \t' }; }],
   ['non-string encoder status', f => { f.group.members[0] = { encoder_status: 1 }; }],
   ['missing available deltas', f => { delete f.group.members[0].selected_deltas; }],
@@ -362,7 +363,7 @@ test('unmeasured candidates survive a conflict among measured members', () => {
 test('missing encoders preclude unique even with complete measured coverage', () => {
   const { group, observations } = fixture();
   group.members.unshift({ encoder_status: 'asset_unlisted' });
-  group.members.push(missing(2), { encoder_status: 'unmeasured', selected_deltas: null });
+  group.members.push(missing(2), { encoder_status: 'measurement_failed', selected_deltas: null });
   check(group, observations, [
     row(0, 'observable', [1, 2]),
     row(1, 'observable', [3, 4]),

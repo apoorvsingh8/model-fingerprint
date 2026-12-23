@@ -1,22 +1,12 @@
+import { validPanel } from "./extended.mjs";
+
 export function generateExtended(group, route) {
   if (route !== "chat" && route !== "raw") {
     throw new TypeError("Unknown completion route");
   }
 
-  const selected = group?.selected_marker_hashes;
-  if (!Array.isArray(selected) || selected.length < 1 || selected.length > 8) {
-    throw new TypeError("Expected 1 to 8 selected marker hashes");
-  }
-
-  const hashes = [];
-  for (let i = 0; i < selected.length; i++) {
-    const hash = selected[i];
-    if (!Object.hasOwn(selected, i) || typeof hash !== "string" ||
-        hash.length !== 64 || /[^0-9a-f]/.test(hash) || hashes.includes(hash)) {
-      throw new TypeError("Invalid or duplicate selected marker hash");
-    }
-    hashes.push(hash);
-  }
+  if (!validPanel(group)) throw new TypeError("Invalid marker panel");
+  const hashes = [...group.selected_marker_hashes];
 
   return String.raw`#!/usr/bin/env python3
 import hashlib
@@ -65,6 +55,17 @@ def read_markers():
     return markers
 
 
+def unique_fields(pairs):
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise FixtureError()
+    return obj
+
+
+def invalid_number(_):
+    raise FixtureError()
+
+
 def measure(target, prompt, is_probe):
     host, port, model = target
     payload = {"model": model, "max_tokens": 1, "stream": False}
@@ -86,10 +87,13 @@ def measure(target, prompt, is_probe):
     finally:
         conn.close()
 
-    data = json.loads(body.decode("utf-8"))
+    data = json.loads(body.decode("utf-8"), object_pairs_hook=unique_fields,
+                      parse_constant=invalid_number)
     if not isinstance(data, dict):
         raise FixtureError()
     if status >= 400 or "error" in data:
+        if "choices" in data or "usage" in data:
+            raise FixtureError()
         error = data.get("error")
         if isinstance(error, dict) and error.get("code") in (
             "content_filter", "content_policy_violation"
@@ -98,10 +102,18 @@ def measure(target, prompt, is_probe):
         raise FixtureError()
 
     choices = data.get("choices")
-    if (isinstance(choices, list) and len(choices) == 1
-            and isinstance(choices[0], dict)
-            and choices[0].get("finish_reason") == "content_filter"):
-        return None  # Output filtering does not prove input rejection.
+    if not isinstance(choices, list) or len(choices) != 1:
+        return None
+    choice = choices[0]
+    if not isinstance(choice, dict) or choice.get("finish_reason") not in ("length", "stop"):
+        return None
+    if PATH == "/v1/chat/completions":
+        message = choice.get("message")
+        if (not isinstance(message, dict) or message.get("role") != "assistant"
+                or not isinstance(message.get("content"), str)):
+            return None
+    elif not isinstance(choice.get("text"), str):
+        return None
 
     usage = data.get("usage")
     count = usage.get("prompt_tokens") if isinstance(usage, dict) else None

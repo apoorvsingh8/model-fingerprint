@@ -6,7 +6,7 @@ import { generateExtended } from '../site/extended-scripts.mjs';
 
 const digest = value => createHash('sha256').update(value, 'utf8').digest('hex');
 const markers = ['🧪alpha', 'β"\\\n終'];
-const groupFor = values => ({ selected_marker_hashes: values.map(digest) });
+const groupFor = values => ({ selected_count: values.length, selected_marker_hashes: values.map(digest) });
 const model = 'synthetic-model';
 const loopback = [127, 0, 0, 1].join('.');
 const ipv6Any = ':'.repeat(2);
@@ -54,6 +54,10 @@ class Response:
             body = fixture["raw"].encode("utf-8")
         else:
             data = fixture.get("data", {"usage": {"prompt_tokens": self.index + 1}})
+            if isinstance(data, dict) and "usage" in data and "choices" not in data and "error" not in data:
+                output = ({"message": {"role": "assistant", "content": "x"}}
+                          if "messages" in events[-3][4] else {"text": "x"})
+                data = {**data, "choices": [{"finish_reason": "length", **output}]}
             body = json.dumps(data).encode("utf-8")
         if "size" in fixture:
             body = body.ljust(fixture["size"], b" ")
@@ -215,7 +219,7 @@ test('generator rejects malformed, duplicate, sparse and inherited hashes', () =
     [hash.slice(1) + '\n'], [' ' + hash.slice(1)], [hash, hash],
     [hash, digest('other'), hash], new Array(1), [hash, , digest('other')], inherited,
   ]) {
-    assert.throws(() => generateExtended({ selected_marker_hashes: selected }, 'raw'),
+    assert.throws(() => generateExtended({ selected_count: selected.length, selected_marker_hashes: selected }, 'raw'),
       TypeError);
   }
 });
@@ -391,4 +395,79 @@ test('transport failures stop immediately and close every constructed connection
     if (i > 0) expected.push(['close', 4]);
     failure(result, expected, stages[i]);
   });
+});
+
+for (const route of ['chat', 'raw']) {
+  const values = ['🧪alpha', 'β"\\\n終'];
+  const choice = route === 'chat'
+    ? { message: { role: 'assistant', content: 'ok' }, finish_reason: 'stop' }
+    : { text: 'ok', finish_reason: 'stop' };
+  const encodedChoice = JSON.stringify(choice);
+
+  for (const [name, raw] of [
+    ['duplicate top-level keys', `{"choices":[],"choices":[${encodedChoice}]}`],
+    ['duplicate nested keys', `{"choices":[{"finish_reason":"length",${encodedChoice.slice(1)}]}`],
+    ['duplicate count', `{"choices":[${encodedChoice}],"usage":{"prompt_tokens":999,"prompt_tokens":12}}`],
+    ['NaN', `{"choices":[${encodedChoice}],"extra":NaN}`],
+    ['error alongside a valid choice', JSON.stringify({
+      error: { message: 'failed' },
+      choices: [choice],
+    })],
+  ]) {
+    test(`${route} rejects ${name} without partial stdout`, () => {
+      const [result] = run(route, values, [{ responses: { 2: { raw } } }]);
+      failure(result, expectedEvents(route, values).slice(0, 15));
+    });
+  }
+
+  const { finish_reason, ...unfinished } = choice;
+  const invalidShapes = route === 'chat'
+    ? [
+        ['raw text instead of a message', { text: 'ok' }],
+        ['missing assistant role', { message: { content: 'ok' } }],
+        ['non-assistant role', { message: { role: 'user', content: 'ok' } }],
+        ['missing message content', { message: { role: 'assistant' } }],
+        ['null message content', { message: { role: 'assistant', content: null } }],
+        ['array message content', { message: { role: 'assistant', content: [] } }],
+      ]
+    : [
+        ['chat message instead of text', { message: { role: 'assistant', content: 'ok' } }],
+        ['missing text', {}],
+        ['null text', { text: null }],
+        ['numeric text', { text: 0 }],
+      ];
+
+  for (const [name, body] of [
+    ['absent choices', {}],
+    ['zero choices', { choices: [] }],
+    ['multiple choices', { choices: [choice, choice] }],
+    ['missing finish_reason', { choices: [unfinished] }],
+    ['unsupported finish reason', { choices: [{ ...choice, finish_reason: 'unknown' }] }],
+    ['filtered output', { choices: [{ ...choice, finish_reason: 'content_filter' }] }],
+    ...invalidShapes.map(([name, shape]) => [name, { choices: [{ ...shape, finish_reason }] }]),
+  ]) {
+    test(`${route} records a null probe count for ${name}`, () => {
+      const [result] = run(route, values, [
+        { responses: { 2: { raw: JSON.stringify({...body, usage: {prompt_tokens: 12}}) } } },
+      ]);
+      const rows = expectedRows(values);
+      rows[0].carriers[0][0].probe = null;
+      success(result, rows);
+    });
+  }
+}
+
+test('generateExtended rejects missing selected_count', () => {
+  const values = ['alpha', 'beta'];
+  const group = groupFor(values);
+  delete group.selected_count;
+  assert.throws(() => generateExtended(group, 'chat'), TypeError);
+});
+
+test('generateExtended rejects selected_count inconsistent with marker hashes', () => {
+  const values = ['alpha', 'beta'];
+  for (const selected_count of [values.length - 1, values.length + 1]) {
+    const group = { ...groupFor(values), selected_count };
+    assert.throws(() => generateExtended(group, 'chat'), TypeError);
+  }
 });
