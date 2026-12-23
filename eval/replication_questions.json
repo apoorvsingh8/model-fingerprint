@@ -1,0 +1,184 @@
+[
+  {
+    "id": "fraction-order",
+    "category": "reasoning",
+    "prompt": "Which fraction is larger, 5/8 or 7/12? Output only the larger fraction as written on one line.",
+    "rule": "exact",
+    "expected": "5/8"
+  },
+  {
+    "id": "binary-xor",
+    "category": "reasoning",
+    "prompt": "What is the bitwise XOR of 1010 and 1100? Output only four binary digits on one line, including any leading zeros.",
+    "rule": "exact",
+    "expected": "0110"
+  },
+  {
+    "id": "ratio-tiles",
+    "category": "reasoning",
+    "prompt": "The ratio of blue tiles to white tiles is 3:4. There are 12 blue tiles. How many white tiles are there? Output only the integer on one line.",
+    "rule": "exact",
+    "expected": "16"
+  },
+  {
+    "id": "replace-spaces",
+    "category": "code",
+    "prompt": "Given a Python string s, replace every space with a hyphen using str.replace. Output only one Python expression on one line.",
+    "rule": "python",
+    "expected": "s.replace(' ', '-')"
+  },
+  {
+    "id": "membership-test",
+    "category": "code",
+    "prompt": "Given a Python list items, test whether it contains the string 'lime' using the in operator. Output only one Python expression on one line.",
+    "rule": "python",
+    "expected": "'lime' in items"
+  },
+  {
+    "id": "floor-division",
+    "category": "code",
+    "prompt": "Given integers n and d with d nonzero, compute the floor of n divided by d using Python's floor division operator. Output only one Python expression on one line.",
+    "rule": "python",
+    "expected": "n // d"
+  },
+  {
+    "id": "portuguese-week",
+    "category": "multilingual",
+    "prompt": "Em português, qual é o dia da semana que vem logo depois de sexta-feira? Responda em uma única linha, apenas com o nome do dia.",
+    "rule": "fold",
+    "expected": "sábado"
+  },
+  {
+    "id": "german-plural",
+    "category": "multilingual",
+    "prompt": "Wie lautet der deutsche Plural von „Buch“? Gib nur die Pluralform ohne Artikel in einer einzigen Zeile aus.",
+    "rule": "fold",
+    "expected": "Bücher"
+  },
+  {
+    "id": "italian-opposite",
+    "category": "multilingual",
+    "prompt": "Qual è il contrario di «aperto» in italiano, al maschile singolare? Scrivi solo la parola su una riga.",
+    "rule": "fold",
+    "expected": "chiuso"
+  },
+  {
+    "id": "remove-punctuation",
+    "category": "instruction",
+    "prompt": "Remove all punctuation from the text inside the brackets [Wait, is it ready? Yes!]. Preserve spaces and capitalization. Output only the resulting text on one line without brackets.",
+    "rule": "exact",
+    "expected": "Wait is it ready Yes"
+  },
+  {
+    "id": "select-characters",
+    "category": "instruction",
+    "prompt": "From the string lantern, select the characters at positions 2, 4 and 6, counting from 1. Output only those characters joined in that order on one line.",
+    "rule": "exact",
+    "expected": "atr"
+  },
+  {
+    "id": "repeat-syllable",
+    "category": "instruction",
+    "prompt": "Repeat the lowercase syllable zo exactly four times, separating copies with a single slash. Output only the result on one line.",
+    "rule": "exact",
+    "expected": "zo/zo/zo/zo"
+  },
+  {
+    "id": "json-array",
+    "category": "json",
+    "prompt": "Output only a single-line JSON object with the sole key \"values\" containing the array of integers 8, 3, 8 in that order.",
+    "rule": "json",
+    "expected": {
+      "values": [
+        8,
+        3,
+        8
+      ]
+    }
+  },
+  {
+    "id": "json-nested",
+    "category": "json",
+    "prompt": "Output only a single-line JSON object with the sole key \"point\". Its value must be an object with exactly two keys, \"x\" set to 4 and \"y\" set to -2.",
+    "rule": "json",
+    "expected": {
+      "point": {
+        "x": 4,
+        "y": -2
+      }
+    }
+  },
+  {
+    "id": "json-null",
+    "category": "json",
+    "prompt": "Output only a single-line JSON object with exactly two keys, \"reading\" set to JSON null and \"available\" set to the boolean false.",
+    "rule": "json",
+    "expected": {
+      "reading": null,
+      "available": false
+    }
+  },
+  {
+    "id": "atomic-number",
+    "category": "knowledge",
+    "prompt": "What is the atomic number of carbon? Output only the integer on one line.",
+    "rule": "exact",
+    "expected": "6"
+  },
+  {
+    "id": "atmospheric-gas",
+    "category": "knowledge",
+    "prompt": "Which gas makes up the largest fraction of Earth's dry atmosphere by volume? Output only its English name on one line.",
+    "rule": "fold",
+    "expected": "nitrogen"
+  },
+  {
+    "id": "water-formula",
+    "category": "knowledge",
+    "prompt": "What is the molecular formula of water? Output only the formula on one line using standard capitalization and ASCII digits.",
+    "rule": "exact",
+    "expected": "H2O"
+  },
+  {
+    "id": "unknown-width",
+    "category": "ambiguity",
+    "prompt": "A rectangle has an area of 36 square meters. What is its width in meters? Output only the number on one line, or UNKNOWN if the width cannot be uniquely determined.",
+    "rule": "exact",
+    "expected": "UNKNOWN"
+  },
+  {
+    "id": "unknown-order",
+    "category": "ambiguity",
+    "prompt": "A red box and a blue box arrived on the same day. Which arrived first? Output only RED or BLUE on one line, or UNKNOWN if the order cannot be determined.",
+    "rule": "exact",
+    "expected": "UNKNOWN"
+  },
+  {
+    "id": "unknown-count",
+    "category": "ambiguity",
+    "prompt": "A jar contains 20 beads, each either black or white. How many are black? Output only the integer on one line, or UNKNOWN if the count cannot be uniquely determined.",
+    "rule": "exact",
+    "expected": "UNKNOWN"
+  },
+  {
+    "id": "invariant-remainder",
+    "category": "consistency",
+    "prompt": "What is the remainder when 38 is divided by 7? Output only the integer on one line.",
+    "rule": "exact",
+    "expected": "3"
+  },
+  {
+    "id": "invariant-groups",
+    "category": "consistency",
+    "prompt": "Pack 38 shells into as many full bags of 7 as possible. How many shells remain unpacked? Output only the integer on one line.",
+    "rule": "exact",
+    "expected": "3"
+  },
+  {
+    "id": "invariant-modulo",
+    "category": "consistency",
+    "prompt": "Find the integer r such that 38 = 7q + r for an integer q and 0 ≤ r < 7. Output only the value of r on one line.",
+    "rule": "exact",
+    "expected": "3"
+  }
+]
