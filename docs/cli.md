@@ -136,3 +136,5 @@ Open **Compare CLI results** and load `a.json` as **A** (baseline) and `b.json` 
 Saving the baseline is opt-in. Choose **Save A** to keep it in browser storage, **Load saved A** to restore it, or **Delete saved A** to remove it. Other pages served from the same origin can access the saved baseline in that browser profile. The origin consists of the scheme, host, and port.
 
 For later reimport, export an individual result as a **Download A JSON** or **Download B JSON** file. Use **CSV** for spreadsheet analysis, a **bundle** to keep the comparison together, or **Print** for a readable copy. Bundles are not valid result inputs for the browser or CLI.
+
+See the [paired replay results and limitations](../eval/results/2026-12-23-cli.md) for measured and synthetic comparisons.

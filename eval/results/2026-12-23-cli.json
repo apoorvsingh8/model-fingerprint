@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-23",
+  "source": "Frozen paired measurements, probe set 4",
+  "modes": {
+    "fixed": {
+      "within checkpoint": {
+        "no change": 6,
+        "insufficient evidence": 6
+      },
+      "across checkpoints": {
+        "review recommended": 54
+      }
+    },
+    "adaptive": {
+      "within checkpoint": {
+        "no change": 6,
+        "insufficient evidence": 6
+      },
+      "across checkpoints": {
+        "review recommended": 54
+      }
+    }
+  }
+}
