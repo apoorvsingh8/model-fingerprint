@@ -35,3 +35,5 @@ For a fixed comparison, generate a Bash or Python script in the app, review it, 
 See [Custom references](custom-references.md) to compare your own token counts and export a reusable profile. See the [project overview](../README.md) for build and test commands.
 
 See [Offline evaluation](evaluation.md) to test a reference against labeled cases.
+
+See [Accessibility and page weight](accessibility.md) for the local browser audit and its limits.

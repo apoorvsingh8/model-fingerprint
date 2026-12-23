@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Corrected the guide heading hierarchy and added [accessibility and initial load checks](docs/accessibility.md).
+
 ## v0.7.0
 
 - Added optional `identify signals` collection and offline `identify match` comparison for two compatible reference profiles and a target.
