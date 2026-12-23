@@ -1,5 +1,6 @@
 """Offline tokenizer evaluation. Run `python3 eval/run.py --help`.
 
+Use paired-study to replay the dated same-tokenizer study from measured distances.
 Use freeze-verified PLAN REFERENCE MANIFEST SOURCE_MANIFEST CONTROLLED_REPORT
 for actual collection. See docs/evaluation.md for required provenance.
 For synthetic fixtures, freeze PLAN REFERENCE MANIFEST prints the SHA-256 to pin before collection.
@@ -367,6 +368,104 @@ def replay(manifest, pin, reference, split, predictions, output):
     return result
 
 
+def paired_study():
+    """Replay the pinned experiment from distances without invoking any model."""
+    if not __package__:
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from eval.study import train
+    from eval.study_report import evaluate
+
+    root = Path(__file__).resolve().parent / "results"
+    base = root / "2026-12-23-study"
+    data = json.loads((root / (base.name + "-input.json")).read_text(encoding="utf8"))
+    training = [
+        dict(p=row["feature"]["p"], b=row["feature"]["b"], truth=row["truth"], split="train")
+        for row in data["train"]["targets"]
+    ]
+    models = train(training)
+    require(models == data["models"], "training parameters differ from the frozen fit")
+    targets = data["blind"]["targets"]
+    report = evaluate({"models": models, "targets": [
+        {"truth": row["truth"], "feature": row["feature"]} for row in targets
+    ]})
+    for mode, metrics in report.items():
+        require(metrics["predictions"] == [row["prediction"][mode] for row in targets],
+                "predictions differ from the locked decisions")
+
+    lines = [
+        "# Can we separate two checkpoints with the same tokenizer?",
+        "",
+        "The combined rule failed the improvement criterion. It abstained on all three "
+        "targets. Its training fit gave behavior all the weight. On the unseen family, "
+        "all three binary answer profiles were identical.",
+        "",
+        "| Signal | Top 1 before rejection | Correct accepted / 2 | Coverage / 3 | Unknown rejected | ECE | Brier |",
+        "| --- | ---: | ---: | ---: | --- | ---: | ---: |",
+    ]
+    for mode, m in report.items():
+        r = m["reliability5"]
+        lines.append(f"| {mode} | {m['top1']:.1%} | {round(m['accuracy']*2)} | "
+                     f"{round(m['coverage']*3)} | {m['unknown_rejected']} | "
+                     f"{r['ece']:.4f} | {r['brier']:.4f} |")
+    lines += [
+        "",
+        "The tokenizer baseline breaks a uniform tie in favor of the first reference. "
+        "Top 3 includes both known models by construction. A rejected known model counts "
+        "as incorrect in accepted-correct counts. The three targets include one unknown.",
+        "",
+        "## Why the probability result is fragile",
+        "",
+        "The probability rule matched both known models and rejected the unknown. "
+        "The threshold was zero. Every comparable known top-five row replayed exactly "
+        "(57 of 64 and 64 of 64). Only the second target satisfied the stricter replay "
+        "definition requiring all rows, identical supports, log scores within 0.000001 "
+        "and 12 matching behavior bits. The unknown received a pre-rejection score "
+        "above 0.999 despite having no correct candidate. Do not use these scores as "
+        "product confidence. This experiment cannot establish performance on remote "
+        "providers, altered weights or unseen serving configurations.",
+        "",
+        "## Protocol and limits",
+        "",
+        "Training used Qwen2.5 0.5B and Qwen3 0.6B with Qwen2.5 1.5B as the unknown. "
+        "The base encoding matched on study prompts but added tokens differed. "
+        "Testing used Pythia 160M and 410M with 70M unknown. All three shared a tokenizer. "
+        "Each phase ran two references and three pseudonymous targets in separate "
+        "local MLX launches at temperature zero. Scoring saw distances only. "
+        "The evaluator controlled the mapping and locked predictions before joining labels.",
+        "",
+        "Training used 32 prefixes and testing used 64 disjoint prefixes. Each phase "
+        "also used 12 questions in four separate categories, alternating category blocks "
+        "in file order starting with training. Earlier Qwen pilots saw all 24 questions. "
+        "Only nonempty completed answers could score. There were 31 training length stops "
+        "and zero in testing. Completed launches used 220 training and 380 test requests. "
+        "Two interrupted development attempts are excluded from those totals.",
+        "",
+        "After a training response exceeded unit mass, we amended collection before fitting "
+        "or testing. We withheld whole rows above 1 + 1e-10 and pooled added tokens into "
+        "OTHER. Ten training and 28 test rows were empty across five launches per phase. "
+        "For each comparison we intersected all three byte supports, kept at least 1% "
+        "mass per distribution, pooled remaining mass and averaged Jensen–Shannon "
+        "divergence in bits. At least half the original prompts had to survive. "
+        "The three test targets retained 55, 55 and 44 prompts. Behavior used binary "
+        "answer disagreement. Timing had zero weight.",
+        "",
+        "We selected weight and scale by known-model Brier error and set rejection "
+        "thresholds by balancing correct known acceptance and unknown rejection. "
+        "Training had only two known checkpoints and one unknown. ECE and Brier here "
+        "measure pre-rejection top correctness across three test targets, counting "
+        "the unknown as incorrect. Five and ten bin curves are descriptive. Repeated "
+        "prompts do not increase the independent checkpoint count.",
+        "",
+        "Run `python3 eval/run.py paired-study` to replay the fit and decisions from "
+        "[measured distances and revisions](2026-12-23-study-input.json). "
+        "See [predictions and calibration bins](2026-12-23-study.json). "
+        "This replay does not regenerate model outputs.",
+    ]
+    base.with_suffix(".json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf8")
+    base.with_suffix(".md").write_text("\n".join(lines) + "\n", encoding="utf8")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -377,9 +476,12 @@ if __name__ == "__main__":
         cmd = sub.add_parser(action)
         for field in fields.split():
             cmd.add_argument(field)
+    sub.add_parser("paired-study")
     args = vars(parser.parse_args())
     action = args.pop("action")
-    if action == "freeze-verified":
+    if action == "paired-study":
+        paired_study()
+    elif action == "freeze-verified":
         print(freeze_verified(**args))
     elif action == "freeze":
         print(freeze(**args))

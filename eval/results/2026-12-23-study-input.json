@@ -1,0 +1,299 @@
+{
+  "blind": {
+    "empty": 28,
+    "length_stops": 0,
+    "requests": 380,
+    "targets": [
+      {
+        "audit": {
+          "bits_equal": 12,
+          "comparable": 57,
+          "identical": 57,
+          "max_delta": 0.0,
+          "prompts": 64,
+          "replay": false,
+          "same_support": 57
+        },
+        "feature": {
+          "b": [
+            0.0,
+            0.0
+          ],
+          "p": [
+            0.0,
+            0.0631085575015775
+          ],
+          "used": 55
+        },
+        "prediction": {
+          "behavior": {
+            "accepted": false,
+            "confidence": 0.5,
+            "top": 0
+          },
+          "combined": {
+            "accepted": false,
+            "confidence": 0.5,
+            "top": 0
+          },
+          "probability": {
+            "accepted": true,
+            "confidence": 1.0,
+            "top": 0
+          },
+          "tokenizer": {
+            "accepted": true,
+            "confidence": 0.5,
+            "top": 0
+          }
+        },
+        "repo": "EleutherAI/pythia-160m",
+        "revision": "50f5173d932e8e61f858120bcb800b97af589f46",
+        "truth": 0
+      },
+      {
+        "audit": {
+          "bits_equal": 12,
+          "comparable": 64,
+          "identical": 64,
+          "max_delta": 0.0,
+          "prompts": 64,
+          "replay": true,
+          "same_support": 64
+        },
+        "feature": {
+          "b": [
+            0.0,
+            0.0
+          ],
+          "p": [
+            0.0631085575015775,
+            0.0
+          ],
+          "used": 55
+        },
+        "prediction": {
+          "behavior": {
+            "accepted": false,
+            "confidence": 0.5,
+            "top": 0
+          },
+          "combined": {
+            "accepted": false,
+            "confidence": 0.5,
+            "top": 0
+          },
+          "probability": {
+            "accepted": true,
+            "confidence": 1.0,
+            "top": 1
+          },
+          "tokenizer": {
+            "accepted": true,
+            "confidence": 0.5,
+            "top": 0
+          }
+        },
+        "repo": "EleutherAI/pythia-410m",
+        "revision": "9879c9b5f8bea9051dcb0e68dff21493d67e9d4f",
+        "truth": 1
+      },
+      {
+        "audit": null,
+        "feature": {
+          "b": [
+            0.0,
+            0.0
+          ],
+          "p": [
+            0.05732648044524555,
+            0.06576534939263493
+          ],
+          "used": 44
+        },
+        "prediction": {
+          "behavior": {
+            "accepted": false,
+            "confidence": 0.5,
+            "top": 0
+          },
+          "combined": {
+            "accepted": false,
+            "confidence": 0.5,
+            "top": 0
+          },
+          "probability": {
+            "accepted": false,
+            "confidence": 0.9998233920803453,
+            "top": 0
+          },
+          "tokenizer": {
+            "accepted": true,
+            "confidence": 0.5,
+            "top": 0
+          }
+        },
+        "repo": "EleutherAI/pythia-70m",
+        "revision": "a39f36b100fe8a5377810d56c3f4789b9c53ac42",
+        "truth": null
+      }
+    ]
+  },
+  "models": {
+    "behavior": {
+      "s": 256,
+      "threshold": 0.0,
+      "w": 0.0
+    },
+    "combined": {
+      "s": 256,
+      "threshold": 0.0,
+      "w": 0.0
+    },
+    "probability": {
+      "s": 1024,
+      "threshold": 0.0,
+      "w": 1.0
+    }
+  },
+  "train": {
+    "empty": 10,
+    "length_stops": 31,
+    "requests": 220,
+    "targets": [
+      {
+        "audit": {
+          "bits_equal": 12,
+          "comparable": 32,
+          "identical": 32,
+          "max_delta": 0.0,
+          "prompts": 32,
+          "replay": true,
+          "same_support": 32
+        },
+        "feature": {
+          "b": [
+            0.0,
+            0.4166666666666667
+          ],
+          "p": [
+            0.0,
+            0.07623372457099843
+          ],
+          "used": 28
+        },
+        "prediction": {
+          "behavior": {
+            "accepted": true,
+            "confidence": 1.0,
+            "top": 0
+          },
+          "combined": {
+            "accepted": true,
+            "confidence": 1.0,
+            "top": 0
+          },
+          "probability": {
+            "accepted": true,
+            "confidence": 1.0,
+            "top": 0
+          },
+          "tokenizer": {
+            "accepted": true,
+            "confidence": 0.5,
+            "top": 0
+          }
+        },
+        "repo": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+        "revision": "a5339a4131f135d0fdc6a5c8b5bbed2753bbe0f3",
+        "truth": 0
+      },
+      {
+        "audit": {
+          "bits_equal": 12,
+          "comparable": 28,
+          "identical": 28,
+          "max_delta": 0.0,
+          "prompts": 32,
+          "replay": false,
+          "same_support": 28
+        },
+        "feature": {
+          "b": [
+            0.4166666666666667,
+            0.0
+          ],
+          "p": [
+            0.07623372457099843,
+            0.0
+          ],
+          "used": 28
+        },
+        "prediction": {
+          "behavior": {
+            "accepted": true,
+            "confidence": 1.0,
+            "top": 1
+          },
+          "combined": {
+            "accepted": true,
+            "confidence": 1.0,
+            "top": 1
+          },
+          "probability": {
+            "accepted": true,
+            "confidence": 1.0,
+            "top": 1
+          },
+          "tokenizer": {
+            "accepted": true,
+            "confidence": 0.5,
+            "top": 0
+          }
+        },
+        "repo": "mlx-community/Qwen3-0.6B-4bit",
+        "revision": "73e3e38d981303bc594367cd910ea6eb48349da8",
+        "truth": 1
+      },
+      {
+        "audit": null,
+        "feature": {
+          "b": [
+            0.4166666666666667,
+            0.16666666666666666
+          ],
+          "p": [
+            0.06446476397982502,
+            0.04917071430149951
+          ],
+          "used": 26
+        },
+        "prediction": {
+          "behavior": {
+            "accepted": false,
+            "confidence": 1.0,
+            "top": 1
+          },
+          "combined": {
+            "accepted": false,
+            "confidence": 1.0,
+            "top": 1
+          },
+          "probability": {
+            "accepted": false,
+            "confidence": 0.9999998420689086,
+            "top": 1
+          },
+          "tokenizer": {
+            "accepted": true,
+            "confidence": 0.5,
+            "top": 0
+          }
+        },
+        "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "truth": null
+      }
+    ]
+  }
+}
