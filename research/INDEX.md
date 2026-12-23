@@ -45,3 +45,7 @@ See the [guide](../site/docs/index.html) for the collection workflow and [CONTRI
 ## Adaptive identification
 
 [Choosing the next probe](adaptive.md) explains how to prioritize informative measurements and when a partial observation guarantees the same top group as the full set.
+
+## Chat templates
+
+[Paired message counts](templates.md) covers serving overrides, controls for hidden prefixes, and when a template comparison must remain inconclusive.
