@@ -1,6 +1,16 @@
 # Documentation
 
-Open the [Model Fingerprint guide](../site/docs/index.html) for the end-to-end workflow. If the guide is unavailable in your checkout, run `./build.sh` from the repository root with Node.js 24 and Python 3 installed.
+[Get started](getting-started.md) with a working offline example, or [open the live guide](https://ai.apoorvsingh.com/identify/docs/). To build a local copy, run `./build.sh` from the repository root and serve `dist/` over HTTP.
+
+## Choose a path
+
+- [How it works](how-it-works.md) traces the count comparison and optional follow-up tests.
+- [Limitations](limitations.md) covers shared tokenizers, routing and uncertain results.
+- [Privacy and security](privacy-and-security.md) explains which data leaves your device and what a saved baseline retains.
+- [FAQ](faq.md) and [troubleshooting](troubleshooting.md) cover request costs, missing counts and provider errors.
+- [Architecture](architecture.md) maps browser entry points, local workers, the CLI and the build.
+
+## Run a comparison
 
 See [Local CLI and drift checks](cli.md) to collect, compare and export two runs.
 
@@ -40,6 +50,7 @@ See [Accessibility and page weight](accessibility.md) for the local browser audi
 
 ## Signal methods
 
+- [Tokenizer fingerprinting](signals/tokenizer.md) works through all 12 deltas in a saved set.
 - [Extended vocabulary](signals/extended-vocabulary.md) explains marker controls and when they narrow the candidate list.
 - [Conversation templates](signals/chat-template.md) separates fixed offsets from changes in message structure.
 - [Probability](signals/probability.md) works through next-token distances on shared alternatives.
