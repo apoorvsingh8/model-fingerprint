@@ -35,3 +35,7 @@ node --test
 ```
 
 See the [guide](../site/docs/index.html) for the collection workflow and [CONTRIBUTING.md](../CONTRIBUTING.md) for review expectations.
+
+## Shared tokenizer groups
+
+[Tokenizer component inventory](tokenizers.md) compares 26 references across 11 groups, including revision-specific metadata and local marker measurements.
