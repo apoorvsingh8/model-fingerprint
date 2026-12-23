@@ -2,6 +2,8 @@
 
 Open the [Model Fingerprint guide](../site/docs/index.html) for the end-to-end workflow. If the guide is unavailable in your checkout, run `./build.sh` from the repository root with Node.js 24 and Python 3 installed.
 
+See [Adaptive Python](adaptive.md) for early stopping, report replay and the measured cost comparison.
+
 See [Extended tokenizer references](extended.md) for the offline marker comparison and its limits. The [four-checkpoint study](paired-study.md) shows what the extra calls resolved in a held-out comparison.
 
 ## Script settings
@@ -12,12 +14,12 @@ See [Extended tokenizer references](extended.md) for the offline marker comparis
 | `MODEL` | A model identifier accepted by the configured endpoint |
 | `API_KEY` | Your API key, or leave it unset to use the hidden prompt |
 
-Generate a Bash or Python script in the app, review it, and run it locally. The script makes 13 API calls, covering one baseline and 12 probes. Paste the complete line beginning with `IDENTIFY v1` into the app. The browser scores only the counts.
+For a fixed comparison, generate a Bash or Python script in the app, review it, and run it locally. The script makes 13 API calls, covering one baseline and 12 probes. Paste the complete line beginning with `IDENTIFY v1` into the app. The browser scores only the counts.
 
 ## Troubleshooting
 
 - **The endpoint rejects a request.** Check the `/v1` suffix, the model identifier, and whether the key has access to that model.
-- **The app cannot read the result.** Copy the entire `IDENTIFY v1` line from a completed run. Exclude shell prompts, surrounding logs, and code fences.
+- **The app cannot read the result.** Copy the entire `IDENTIFY v1` or `IDENTIFY v2` line from a completed run. Exclude shell prompts, surrounding logs, and code fences.
 - **Several results look similar.** Models may share a tokenizer. Review the [interpretation limits](../research/INDEX.md) before drawing conclusions.
 
 The baseline does not include a standalone CLI. See the [project overview](../README.md) for build and test commands.

@@ -21,3 +21,15 @@ nav .api{margin-left:16px}@media(max-width:460px){nav{font-size:12px}nav .api{ma
 .comparison tr>:not(:first-child){text-align:right}
 #results dt{font-weight:600}
 #results dd{margin:2px 0 12px;color:var(--muted)}
+@media(max-width:550px){
+  header nav{height:auto;min-height:60px;flex-wrap:wrap;padding:10px 0;row-gap:8px}
+  header nav a:first-of-type{margin-left:auto}
+  header nav .api{margin-left:8px}
+}
+nav .brand{font:inherit;color:inherit}
+@media(max-width:460px){
+  header nav .brand{grid-column:2/-1;font-size:15px}
+  header nav{display:grid;grid-template-columns:32px 1fr auto auto}
+  header nav img{width:32px;height:32px}
+  header nav a:first-of-type{grid-column:2;margin-left:0}
+}

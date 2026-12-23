@@ -1,6 +1,6 @@
 # Adaptive tokenizer identification
 
-**Research status** — The verified synthetic reference profile establishes within-set separability. Adaptive probe selection and conservative stopping can now be specified. Real-world accuracy and request savings remain unmeasured.
+**Research status** — The verified synthetic reference profile establishes within-set separability. The [paired comparison](../docs/adaptive.md) measured 11 adaptive requests versus 13 fixed requests on average across six evaluation pairs. Both methods agreed with the expected group or abstention on those two checkpoints. General accuracy and savings remain open questions.
 
 ## Evidence and limits
 

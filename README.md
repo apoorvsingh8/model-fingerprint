@@ -8,11 +8,11 @@ Model Fingerprint is a static web app that compares token counts from a model en
 
 ## Run a comparison
 
-1. Open the app and generate a Bash or Python script.
+1. Open the app and select **Generate probe set**. Choose Bash or Python for a full comparison, or [Adaptive Python](docs/adaptive.md) to stop early when possible.
 2. Review the script before running it. Set `BASE_URL` to your API base URL ending in `/v1` and `MODEL` to the model identifier accepted by your endpoint.
 3. Set `API_KEY` or leave it unset to enter your key at the hidden prompt.
-4. Run the script locally. It makes 13 API calls, one for the baseline and one for each of 12 probes. Your provider may charge for these calls.
-5. Copy the single output line beginning with `IDENTIFY v1` and paste it into the app.
+4. Run the script locally. The full comparison makes 13 API calls. Adaptive Python makes 5–13 including the baseline and requires HTTPS except for literal loopback addresses. Your provider may charge for these calls.
+5. Copy the single output line beginning with `IDENTIFY v1` or `IDENTIFY v2` and paste it into the app without reordering the fields.
 
 The browser uses only the counts for scoring. The script sends requests to the endpoint you configure. Keep your API key out of the browser input, issues, and shared logs.
 

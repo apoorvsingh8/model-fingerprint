@@ -8,11 +8,12 @@
 <script type="module" src="./guide.js"></script></head>
 <body>
 <a class="skip" href="#overview">Skip to guide</a>
-<header><nav><img alt="" src="../logo.svg" width="42" height="42">Tokenizer fingerprint<a href="../">← Open tool</a></nav></header>
+<header><nav><img alt="" src="../logo.svg" width="42" height="42"><span class="brand">Tokenizer fingerprint</span><a href="../">← Open tool</a><a class="api" href="https://github.com/apoorvsingh8/model-fingerprint" rel="noreferrer">GitHub ↗</a></nav></header>
 <div class="layout">
 <aside><details open id="toc"><summary>In this guide</summary>
 <small>Get started</small>
 <a href="#overview">Overview</a><a href="#quickstart">Run your first test</a>
+<a href="#adaptive">Run Adaptive Python</a>
 <a href="#manual">Use your own client</a><a href="#inputs">Paste or restore results</a>
 <small>Interpret a test</small>
 <a href="#method">How counts work</a><a href="#example">Interactive example</a>
@@ -25,7 +26,7 @@
 <main id="overview">
 <div class="eyebrow">Tokenizer fingerprint &nbsp; / &nbsp; Guide</div>
 <h1>Which tokenizer fits?</h1>
-<p class="lead">A model can give any name in a reply. This tool compares how its API counts text. One baseline and twelve short prompts give you a pattern to compare with known tokenizer families.</p>
+<p class="lead">A model can give any name in a reply. This tool compares how its API counts text. One baseline and up to twelve short prompts give you a pattern to compare with known tokenizer families.</p>
 <div class="paths"><a href="#quickstart"><strong>Test an endpoint →</strong>Run a local script with your API key.</a><a href="#example"><strong>Try an example →</strong>Explore a sample result without a key.</a></div>
 <h3>What you’ll learn</h3>
 <p>A tokenizer splits text into units called tokens. One tokenizer might keep a number together while another splits it into several pieces. Languages, accents, whitespace and code give us more ways to tell tokenizers apart. We only need the number of input tokens. The generated answer can be empty.</p>
@@ -47,8 +48,27 @@ unset API_KEY</code></pre>
 <pre><code>bash identify.sh</code></pre>
 <p>Enter your key when prompted. Expect at least 42 seconds of pauses plus network and generation time. A quiet terminal is normal. Success produces a single line starting with <code>IDENTIFY v1</code>.</p>
 <p>Copy the whole line into <strong>Compare counts</strong> and click <strong>Identify tokenizer</strong>. Expand a candidate to inspect all twelve comparisons. Use <strong>Copy result line</strong> to save the numbers for later. To check consistency, repeat with a different set and keep the endpoint settings unchanged.</p></article>
+<article id="adaptive"><h2>Run Adaptive Python</h2>
+<p>Adaptive Python makes <strong>5–13 API requests</strong>, including the baseline. It selects each probe using earlier results and stops when the remaining probes cannot change the group decision.</p>
+<ol>
+<li>Select <strong>Generate probe set</strong>, then <strong>Adaptive Python</strong>. Save the script locally as <code>adaptive.py</code>.</li>
+<li>Set <code>BASE_URL</code> to your API base URL ending in <code>/v1</code> and <code>MODEL</code> to a model name your endpoint accepts. Use HTTPS. HTTP requires a literal loopback IP address, such as <code>http://127.0.0.1:8000/v1</code>. The hostname <code>localhost</code> does not qualify.</li>
+<li>Set <code>API_KEY</code> in your environment or enter it at the hidden prompt.</li>
+<li>Run <code>python3 adaptive.py</code> locally. The script sends the baseline first, waits 3.5 seconds between calls and makes no automatic retries. If it fails before producing a complete report, start fresh. Never combine counts from different runs.</li>
+<li>Paste the single <code>IDENTIFY v2</code> line into <strong>Compare counts</strong> exactly as printed. Preserve probe order, then select <strong>Identify tokenizer</strong>.</li>
+</ol>
+<p>For manual JSON, switch to Bash or Python and expand <strong>Use your own client</strong>. Like Bash and fixed Python, this option uses all 13 requests.</p>
+<h3>Understand the result</h3>
+<p>Each step favors the probe whose predicted counts best separate the remaining candidates. The planner measures this spread with entropy, giving each viable group equal weight.</p>
+<p>The planner subtracts the baseline token count from each probe count and compares the difference with each reference group’s expected value. A group needs 9 exact matches across 12 probes.</p>
+<p>For example, after 9 probes, the leader has 9 exact matches and the runner-up has 5. With 3 probes remaining, the runner-up can reach only 8. The script stops after 10 requests including the baseline.</p>
+<p><strong>No good match</strong> means no group can reach 9. In a partial table, unobserved probes count only toward each group’s upper bound.</p>
+<p>Replay checks probe order and the stopping point without API calls. It cannot verify the counts’ source or accuracy. A match supports a reference group only. It cannot identify an individual model or establish added-token settings, chat template or model behavior.</p>
+<h3>Measured request counts</h3>
+<p>Across six evaluation pairs, adaptive runs averaged 11 requests versus 13 for fixed runs. Across all 12 pairs, the averages were 10.5 versus 13. Both methods returned the expected group or abstention in each pair. We used one set across four previously tested checkpoints. Repeats are not independent evidence, so these results cannot predict savings or accuracy elsewhere.</p>
+</article>
 <article id="manual"><h2>Use your own client</h2>
-<p>Generate or restore a set, then expand <strong>Use your own client</strong>. The tool lists 13 JSON strings in request order. Decode each once. The surrounding JSON quotes delimit the string and are excluded from the message. Preserve newlines, combining accents and leading or trailing spaces.</p>
+<p>Generate or restore a set, select Bash or Python, then expand <strong>Use your own client</strong>. The tool lists 13 JSON strings in request order. Decode each once. The surrounding JSON quotes delimit the string and are excluded from the message. Preserve newlines, combining accents and leading or trailing spaces.</p>
 <h3>1. Establish the baseline</h3>
 <p>Send a fresh <code>POST /v1/chat/completions</code> with <code>Content-Type: application/json</code> and your provider’s authorization header. The standard scripts use Bearer authentication. Here is the complete baseline body.</p>
 <pre><code>{
@@ -73,7 +93,7 @@ unset API_KEY</code></pre>
  "temperature":0,"max_tokens":1,"stream":false}</code></pre></article>
 <article id="inputs"><h2>Paste or restore results</h2>
 <h3>One result line</h3>
-<p>The line below is a working synthetic example. It uses the first set with an invented baseline of 100 and real reference differences. Paste it directly into the tool to reproduce a strong Qwen4 match.</p>
+<p>For Adaptive Python, paste the entire <code>IDENTIFY v2</code> line in request order. The browser replays each choice and rejects missing or extra probes. The line below is a working synthetic example. It uses the first set with an invented baseline of 100 and real reference differences. Paste it directly into the tool to reproduce a strong Qwen4 match.</p>
 <pre id="sample"><code>IDENTIFY v1 set=4aeade0033-0 base=100 p01=108 p02=107 p03=103 p04=107 p05=127 p06=104 p07=107 p08=109 p09=107 p10=103 p11=107 p12=105</code></pre>
 <button id="copy">Copy sample line</button> <span id="notice" role="status"></span>
 <p><code>v1</code> describes the line format. The set ID combines the reference version and a zero-based index. The line selects its own set even after a reload. Keep the labels in order from <code>base</code> through <code>p12</code> and supply whole, nonnegative counts. These are raw counts before subtraction.</p>
@@ -99,7 +119,7 @@ delta[i] = count(prefix + probe[i] + suffix) − baseline</code></pre>
 <p>Highlighted rows separate these two groups. The verdict uses the full directory. The controls change local sample data only.</p></section>
 <noscript>The first sample matches Qwen4 on 12 probes and Qwen 3.5 / 3.6 on nine. Enable JavaScript to explore changes.</noscript></article>
 <article id="scoring"><h2>Scoring and ties</h2>
-<p>For each group, the matcher compares the twelve measured differences with that group’s twelve expected differences. Each exact match earns one point. An error of one token and an error of ten both lose one point.</p>
+<p>In a fixed run, the matcher compares the twelve measured differences with that group’s twelve expected differences. Each exact match earns one point. An error of one token and an error of ten both lose one point.</p>
 <pre><code>score = number of positions where measured = expected
 error = sum of |measured − expected| over all positions
 lead  = best score − second-best score</code></pre>
@@ -179,12 +199,12 @@ print("Lead", rows[0][0] - rows[1][0])</code></pre>
 <article id="privacy"><h2>Privacy and cost</h2>
 <p>The page loads static files from this site. It does not submit your model ID, key or pasted results to a matching service. Selecting a set or running the example makes no model requests. A normal page visit can still appear in web access logs.</p>
 <p>Only the script you run contacts the configured model endpoint. That provider receives the authorization header, model ID and prompts and may retain request metadata. Use a trusted endpoint and a limited key. Never paste keys, shell history, authorization headers or full diagnostic logs into the tool. Prefer the counts-only result line over raw responses containing private metadata.</p>
-<p>A successful run normally makes 13 billable requests if your provider charges per use. Each requests at most one output token. Input accounting includes repeated wrapper and template tokens. Sum the 13 raw prompt counts for reported input volume. Actual prices and caching policies depend on the provider. Retries add attempts. Browser history restoration and the system clipboard may retain pasted text, so handle it accordingly.</p></article>
+<p>A fixed run uses 13 requests and Adaptive Python uses 5–13. Your provider may bill each request. Each asks for at most one output token. Input accounting includes repeated wrapper and template tokens. Sum the measured raw prompt counts for reported input volume. Actual prices and caching policies depend on the provider. Retries add attempts. Browser history restoration and the system clipboard may retain pasted text, so handle it accordingly.</p></article>
 <article id="trouble"><h2>Troubleshooting</h2>
 <h3>401, 403 or model access denied</h3><p>Check the host, account, key validity and exact model ID against the provider’s instructions. Clear stale environment variables. Confirm that the key allows the requested route. Avoid printing the key while debugging.</p>
 <h3>404, 400 or unsupported parameter</h3><p>Check for a repeated version path or an extra chat suffix. Some providers reject temperature, require a different output-limit field or use a different response format. Use a custom client with equivalent settings throughout. If prompt counts are unavailable, the test cannot run reliably.</p>
 <h3>429, timeout or partial results</h3><p>The scripts wait 3.5 seconds between calls, retry an HTTP 429 once after five seconds and use a 120-second timeout per attempt. If the provider requires a longer wait, follow its limit. Save the ID, slow down the client and rerun the full set. Never fill gaps with estimates.</p>
-<h3>Missing usage or malformed data</h3><p>Disable streaming. Check one successful response for <code>usage.prompt_tokens</code>. Verify that the baseline is first and all twelve probes are present. Use the input count even if the model returned an empty answer. Avoid total token counts and strings containing numbers.</p>
+<h3>Missing usage or malformed data</h3><p>Disable streaming. Check one successful response for <code>usage.prompt_tokens</code>. For a fixed run, verify that the baseline is first and all twelve probes are present. For adaptive results, preserve the original order and omit no fields. Use the input count even if the model returned an empty answer. Avoid total token counts and strings containing numbers.</p>
 <h3>Unknown set or unexpected ranking</h3><p>Verify the ID, reference version and order. Check whether the editor changed Unicode accents or whitespace. If every difference appears shifted by the same amount, repeat the baseline. If the baseline varies, investigate prompt injection by middleware, routing and template changes before trusting the result.</p>
 <h3>Script or copy button fails</h3><p>Save the script as plain text and run it in a terminal with the selected interpreter. Check that required programs are installed. If clipboard permission is unavailable, select the code and copy it manually. If the reference fails to load, reload the page and check that the reference link opens.</p>
 </article><footer><a href="../">← Open Tokenizer fingerprint</a><a href="#overview">Back to top ↑</a></footer>
