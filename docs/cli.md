@@ -2,6 +2,19 @@
 
 Use `identify` to collect token counts from an authorized endpoint, rank tokenizer reference groups, and check for changes between runs. A match or a **no change** result does not establish that two endpoints use the same model.
 
+## Command reference
+
+| Invocation | Network use | Output |
+| --- | --- | --- |
+| `identify run [--set N] [--adaptive] [--templates [--prefill] [--tools]]` | Yes | One count result |
+| `identify report A.json` | No | Group, scores, coverage and template stability |
+| `identify compare A.json B.json` | No | Changes and status |
+| `identify drift A.json` | Yes | Comparison and fresh result |
+| `identify signals` | Yes | Sensitive probability and behavior profile |
+| `identify match TARGET.json A.json B.json --compatible` | No | Relative comparison summary |
+
+Use `-h` or `--help` with `identify`, `identify run`, `identify signals` or `identify match`. The other commands require the file arguments shown. See [data formats](data-formats.md) for validators, size limits and storage behavior. A successful match command can still return `nearest: null` when there is too little evidence or no stable preference.
+
 ## Install
 
 You need Python 3.11 or later and `pipx`. From the root of the checked-out repository, run

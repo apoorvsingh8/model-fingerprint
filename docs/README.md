@@ -10,6 +10,14 @@
 - [FAQ](faq.md) and [troubleshooting](troubleshooting.md) cover request costs, missing counts and provider errors.
 - [Architecture](architecture.md) maps browser entry points, local workers, the CLI and the build.
 
+## Verify or extend the tool
+
+- [Scoring and calibration](scoring-and-calibration.md) and [evaluation](evaluation.md) explain thresholds, fitted rules, held-out results and reproducible checks.
+- [Data formats](data-formats.md) covers recorded counts, evidence bundles, profile files and CSV exports.
+- [Reference data](reference-data.md) and [adding models](adding-models.md) explain how to pin sources, verify hashes and compare new groups.
+- [Research](research.md) connects the methods to the literature.
+- [Development](development.md) covers setup, tests, builds and release checks.
+
 ## Run a comparison
 
 See [Local CLI and drift checks](cli.md) to collect, compare and export two runs.
