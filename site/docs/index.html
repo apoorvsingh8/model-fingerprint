@@ -13,7 +13,7 @@
 <aside><details open id="toc"><summary>In this guide</summary>
 <small>Get started</small>
 <a href="#overview">Overview</a><a href="#quickstart">Run your first test</a>
-<a href="#adaptive">Run Adaptive Python</a><a href="#cli">Compare local runs</a>
+<a href="#adaptive">Run Adaptive Python</a><a href="#custom">Custom references</a><a href="#cli">Compare local runs</a>
 <a href="#manual">Use your own client</a><a href="#inputs">Paste or restore results</a>
 <small>Interpret a test</small>
 <a href="#method">How counts work</a><a href="#example">Interactive example</a>
@@ -68,6 +68,30 @@ unset API_KEY</code></pre>
 <h3>Measured request counts</h3>
 <p>Across six evaluation pairs, adaptive runs averaged 11 requests versus 13 for fixed runs. Across all 12 pairs, the averages were 10.5 versus 13. Both methods returned the expected group or abstention in each pair. We used one set across four previously tested checkpoints. Repeats are not independent evidence, so these results cannot predict savings or accuracy elsewhere.</p>
 </article>
+<article id="custom">
+<h2>Custom references</h2>
+<p>Compare local profiles with CLI results A and B in Compare CLI results, or with an <code>IDENTIFY v1</code> or <code>IDENTIFY v2</code> line using <strong>Identify tokenizer</strong>. Separate Custom references results never affect adaptive decisions, the built-in verdict or drift status. Scores and unverified metadata prove neither identity nor provenance.</p>
+<h3>Import and manage profiles</h3>
+<ol>
+<li>Open <strong>Custom references</strong> before or after matching. Under <strong>Import type</strong>, choose a saved profile, a single CLI result or <code>tokenizer.json</code>.</li>
+<li>For a Hub tokenizer, manually download <code>tokenizer.json</code> at a pinned commit. Enter <code>owner/name</code> in <strong>Repository ID</strong> and the 40 lowercase hexadecimal commit digits in <strong>Pinned revision</strong>.</li>
+<li>Enter a <strong>Display name</strong> unless you are importing a saved profile. Choose the file under <strong>Local JSON file</strong>. Select <strong>Import</strong>. Only one import runs at a time. It times out after 60 seconds.</li>
+<li>Select <strong>Export JSON</strong> to save a profile, <strong>Remove</strong> to delete it or <strong>Clear all</strong> to delete every profile.</li>
+</ol>
+<p>Keep up to 16 profiles in memory. Importing the same name replaces its profile. Reloading loses all profiles. Files require strict UTF-8. Saved profiles and single CLI results are limited to 64 KiB each. Bundles cannot be imported. The limit for <code>tokenizer.json</code> is 32 MiB.</p>
+<h3>Tokenizer support and safety</h3>
+<p>Open Custom references while online so the page can load its own scripts and reference data. Once those load, you can disconnect and work in the same tab. Your files stay on your device. Tokenizer processing runs in a separate browser worker. The app never executes repository code or patterns supplied by the file.</p>
+<p>Only narrow byte BPE configurations qualify. Of 39 files checked, 8 were accepted and reproduced 960 deltas. The other 31 were unsupported. Three additional catalog entries lacked JSON. For unsupported tokenizers, import a single CLI result instead.</p>
+<h3>Check the profile format</h3>
+<p>A <code>local-reference-v1</code> file records the display name, the built-in reference version, source, provenance fields and 120 deltas in catalog order. See the <a href="https://github.com/apoorvsingh8/model-fingerprint/blob/main/docs/custom-references.md" rel="noreferrer">profile format and export fields</a>.</p>
+<p>Trimmed names must contain 1–80 UTF-16 code units. Control characters, bidirectional controls and ill-formed strings are rejected. Each probe-indexed value is the token count minus its baseline, never a raw count. Integers range from −1000000000 through 1000000000.</p>
+<p>Tokenizer profiles cover every probe and omit the original file. <code>sha256</code> holds 64 lowercase hexadecimal digits hashing the original bytes. <code>repo</code> and <code>revision</code> must both be null or match the Hub formats above. CLI profiles require nulls for all three metadata fields and at least one observed delta. Keep unmeasured probes null. Never substitute zero.</p>
+<h3>Read scores and exports</h3>
+<p>Completeness means covering every observed probe. Only shared slots count toward exact matches and summed absolute error. For example, observed deltas <code>[2,5,1]</code> and profile values <code>[2,null,4]</code> give 3 observed, 2 compared, 1 exact and error 3. Coverage is partial. With no overlap, dashes appear and exported zero counters represent empty sums.</p>
+<p>Results sort by complete first, greater overlap, more exact matches, lower absolute error, then name.</p>
+<p>Individual CLI JSON stays unchanged. Optional baseline saving excludes profiles. CSV, print and bundles include unverified names and scores. CSV escapes formula prefixes. Without profiles, bundle v1 stays unchanged. With profiles, v2 adds <code>local:{baseline:score[],current:score[]|null}</code>. Each score contains <code>name</code>, <code>source</code>, <code>observed</code>, <code>compared</code>, <code>exact</code>, <code>error</code> and <code>complete</code>.</p>
+</article>
+
 <article id="cli">
   <h2>Compare local runs</h2>
   <p>Save a baseline and a current run, then compare their token counts locally. A result of <strong>no change</strong> means the measurements agree. It cannot establish that both runs used the same model.</p>

@@ -30,6 +30,6 @@ For a fixed comparison, generate a Bash or Python script in the app, review it, 
 - **The app cannot read the result.** Copy the entire `IDENTIFY v1` or `IDENTIFY v2` line from a completed run. Exclude shell prompts, surrounding logs, and code fences.
 - **Several results look similar.** Models may share a tokenizer. Review the [interpretation limits](../research/INDEX.md) before drawing conclusions.
 
-The baseline does not include a standalone CLI. See the [project overview](../README.md) for build and test commands.
+See [Custom references](custom-references.md) to compare your own token counts and export a reusable profile. See the [project overview](../README.md) for build and test commands.
 
 See [Offline evaluation](evaluation.md) to test a reference against labeled cases.

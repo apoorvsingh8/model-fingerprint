@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Added [custom references](docs/custom-references.md) from local tokenizer files, user-downloaded Hub snapshots and individual CLI results. Profiles can be exported and reimported.
+- Added shared probe coverage and scores to fixed and adaptive matches, CLI comparisons, print and CSV. Bundles use version 2 when custom profiles are present.
+
 ## v0.5.0
 
 - Added an optional browser playground for side-by-side token IDs, boundaries and counts across three pinned tokenizers.

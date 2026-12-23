@@ -26,6 +26,8 @@ identify run > b.json
 identify compare a.json b.json
 ```
 
+Use [Custom references](docs/custom-references.md) to import a local tokenizer file, an individual CLI result or a saved profile. Profiles stay in the current tab and score separately from built-in groups.
+
 Open **Compare CLI results** in the browser to inspect the individual files, print a report or export CSV and JSON. Saving a baseline is optional. A change in counts can reflect a different prompt format or a server update.
 
 ## Interpret the results
