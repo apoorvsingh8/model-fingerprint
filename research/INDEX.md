@@ -53,3 +53,7 @@ See the [guide](../site/docs/index.html) for the collection workflow and [CONTRI
 ## Model lineage and vocabulary overlap
 
 [Compare pinned model cards and configurations](lineage.md) and inspect the difference between a declared parent and shared token IDs.
+
+## Differential counts in the wild
+
+[Ox Alpha and the limits of a perfect count match](ox-alpha.md) compares the original measurements, the updated candidate set and the later provider disclosure.
