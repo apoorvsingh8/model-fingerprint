@@ -212,10 +212,13 @@ def main(argv=None):
     args = list(sys.argv[1:] if argv is None else argv)
     try:
         if args in (["--help"], ["-h"]):
-            print("Usage: identify run [options]\nUse identify run --help for measurement options.")
+            print("Usage: identify run [options] | compare A.json B.json | drift baseline.json | report results.json\nOnly run and drift contact your configured endpoint. Use identify run --help for options.")
             return 0
         if args[:1] == ["run"]:
             return run(args[1:])
+        if args and args[0] in ("compare", "drift", "report"):
+            from .reports import main as report_main
+            return report_main(args)
         raise ValueError
     except (Exception, KeyboardInterrupt):
         print("identify failed", file=sys.stderr)
