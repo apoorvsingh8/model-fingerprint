@@ -78,6 +78,11 @@ let reference
 let loading=false
 let observer
 
+function inViewport(node){
+ const box=node.getBoundingClientRect()
+ return box.bottom>0 && box.top<innerHeight && box.right>0 && box.left<innerWidth
+}
+
 async function loadReference(){
  if(reference || loading)return
  loading=true
@@ -85,8 +90,14 @@ async function loadReference(){
   const response=await fetch('../reference.json',{mode:'same-origin',credentials:'omit',redirect:'error'})
   if(!response.ok)throw new Error('Reference unavailable')
   const ref=await response.json()
+  // The directory can grow by several screens while a keyboard user tabs past it.
+  const focused=document.activeElement
+  const keepVisible=focused?.matches(':focus-visible') && inViewport(focused)
   directory(ref)
   demo(ref)
+  if(keepVisible && document.activeElement===focused && !inViewport(focused)){
+   focused.scrollIntoView({block:'nearest',inline:'nearest'})
+  }
   reference=ref
   observer?.disconnect()
  }catch{

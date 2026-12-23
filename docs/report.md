@@ -1,4 +1,4 @@
-# Model Fingerprint release report
+# Model Fingerprint v0.8.0 release report
 
 Model Fingerprint compares token counts from an unknown system with a public tokenizer catalog. It can narrow the candidate list and show which observations distinguish tokenizer groups. Models that share a tokenizer can produce identical counts. A match cannot establish the exact checkpoint, provider, or model behind a chat interface.
 
@@ -37,6 +37,8 @@ The browser is a static application that compares observations against generated
 1. Follow [getting started](getting-started.md) to run a comparison. Review generated scripts before running them locally and test only endpoints you are authorized to use. Saving a baseline requires explicit opt-in. See [privacy and security](privacy-and-security.md) for data handling guidance.
 2. Follow the [reference data guide](reference-data.md) to rebuild the catalog and the [development guide](development.md) to rebuild the application.
 3. Use the [evaluation procedures](evaluation.md) to check results and the [development guide](development.md) for release preparation and publication steps.
+
+For a static deployment, build with the [playground assets](playground.md) and publish the contents of `dist/` together under one path on an HTTPS static host. Preserve subdirectories, serve JavaScript modules with a JavaScript media type and restrict scripts and connections to the same origin. Verify the app, guide and playground in both themes at phone and desktop widths. Check that encoder downloads wait for selection. Keep the previous directory available for rollback.
 
 ## Roadmap
 

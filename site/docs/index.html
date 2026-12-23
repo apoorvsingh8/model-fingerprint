@@ -21,6 +21,7 @@
 <a href="#limits">What a match means</a><a href="#playground">Tokenizer playground</a><a href="#models">Compare models</a><a href="#templates">Compare chat templates</a>
 <a href="#extended">When several models tie</a><a href="#signals">Compare model signals</a>
 <small>Technical reference</small>
+<a href="#commands">CLI reference</a><a href="#evidence">Evidence and architecture</a>
 <a href="#build">Building the reference</a><a href="#audit">Reproduce a score</a>
 <a href="#privacy">Privacy and cost</a><a href="#trouble">Troubleshooting</a>
 </details></aside>
@@ -407,6 +408,40 @@ identify signals &gt; target.json</code></pre>
   </table>
 <p>Both known models exactly repeated every comparable probability row. Adding behavior did not improve the result over probability alone. Timing had zero weight after <a href="https://github.com/apoorvsingh8/model-fingerprint/blob/main/eval/results/2026-12-23-timing.md" rel="noreferrer">repeatability checks</a>. The chat command uses different rendering and does not apply these lab cutoffs.</p>
 <p>See the <a href="https://github.com/apoorvsingh8/model-fingerprint/blob/main/eval/results/2026-12-23-replication.md" rel="noreferrer">replication report</a>, <a href="https://github.com/apoorvsingh8/model-fingerprint/blob/main/eval/results/2026-12-23-replication.json" rel="noreferrer">calibration bins</a> and <a href="https://github.com/apoorvsingh8/model-fingerprint/blob/main/research/confidence-protocol.md" rel="noreferrer">method references</a>.</p>
+</article>
+<article id="commands">
+  <h2>CLI reference</h2>
+  <p>Start with <a href="#cli">installation and setup</a>. Use <code>identify --help</code> to list commands or <code>identify run --help</code> to explore run options.</p>
+  <h3>Online commands</h3>
+  <p>Set <code>OPENAI_BASE_URL</code> to an HTTPS endpoint you’re authorized to use. It must end in <code>/v1</code>. Set <code>OPENAI_MODEL</code> to the model name. Keep credentials private.</p>
+  <ul>
+    <li><code>identify run [--set N] [--adaptive] [--templates [--prefill] [--tools]]</code> collects a count result. Brackets mark optional arguments. Replace <code>N</code> with a probe set number from 0 to 49. With <code>--templates</code>, you can also request prefill and tool checks.</li>
+    <li><code>identify drift A.json</code> checks for changes since the saved count result was collected.</li>
+    <li><code>identify signals</code> collects a sensitive probability and behavior profile.</li>
+  </ul>
+  <h3>Offline commands</h3>
+  <p>These commands read saved files locally. Replace the example filenames with your own. Signal profiles contain reversible data, so keep them private.</p>
+  <ul>
+    <li><code>identify report A.json</code> summarizes one count result.</li>
+    <li><code>identify compare A.json B.json</code> shows how two count results differ.</li>
+    <li><code>identify match TARGET.json A.json B.json --compatible</code> compares two candidates with the target. You must verify <a href="#signals">compatible collection settings</a> yourself before passing this flag. The result can show no preference.</li>
+  </ul>
+  <p>See the <a href="https://github.com/apoorvsingh8/model-fingerprint/blob/main/docs/cli.md" rel="noreferrer">full CLI reference</a> for options and examples.</p>
+</article>
+<article id="evidence">
+  <h2>Evidence and architecture</h2>
+  <p>The browser loads static files and compares your counts with a reference catalog locally. Generated scripts and online CLI commands send requests to your configured endpoint when you run them.</p>
+  <p>Read about the <a href="https://github.com/apoorvsingh8/model-fingerprint/blob/main/docs/architecture.md" rel="noreferrer">system architecture and data flow</a> and the <a href="https://github.com/apoorvsingh8/model-fingerprint/blob/main/docs/accessibility.md" rel="noreferrer">accessibility checks</a>.</p>
+  <h3>What the probes can distinguish</h3>
+  <p>Across 120 probes, 19 of 861 pairs in the catalog tied. The probe results alone cannot distinguish the members of those pairs.</p>
+  <h3>Paired robustness checks</h3>
+  <p>A post-hoc analysis examined 546 reported prompt token counts from 14 configurations of three model snapshots. It used one probe set. All three passes per configuration returned identical counts.</p>
+  <ul>
+    <li>An extra fixed prefix added 10–13 tokens. The offset canceled when paired counts were subtracted.</li>
+    <li>The decisions stayed the same. Two snapshots were assigned to tokenizer groups. For the third, the method abstained, meaning it made no assignment.</li>
+    <li>For Qwen alone, we also tried a four-bit copy and separately requested an adapter. Token counts alone cannot verify whether the adapter was active.</li>
+  </ul>
+  <p>These checks do not establish identification accuracy. See the <a href="https://github.com/apoorvsingh8/model-fingerprint/blob/main/eval/results/2026-12-23-robustness.md" rel="noreferrer">paired robustness results</a>, <a href="https://github.com/apoorvsingh8/model-fingerprint/blob/main/docs/research.md" rel="noreferrer">research notes</a>, <a href="https://github.com/apoorvsingh8/model-fingerprint/blob/main/docs/evaluation.md" rel="noreferrer">evaluation methods</a> and <a href="https://github.com/apoorvsingh8/model-fingerprint/blob/main/docs/report.md" rel="noreferrer">release report</a>.</p>
 </article>
 <article id="build"><h2>Building the reference</h2>
 <p>The application has two parts. A Python build computes the reference offline once the tokenizer files are downloaded. A static HTML, CSS and JavaScript client reads the resulting JSON and ranks counts in the browser. No model weights or inference server are required for comparison.</p>

@@ -1,8 +1,11 @@
 # Changelog
 
-## Unreleased
+## v0.8.0
 
-- Corrected the guide heading hierarchy and added [accessibility and initial load checks](docs/accessibility.md).
+- Expanded the guide with CLI setup, online and offline commands, profile privacy and browser data flow.
+- Added a [release report](docs/report.md) covering the evidence and limits of tokenizer identification.
+- Documented [paired robustness checks](eval/results/2026-12-23-robustness.md) across 14 configurations, including the fixed prefix offset and the limits of verifying adapter activation.
+- Kept keyboard focus visible when the model directory loads. Corrected the guide heading hierarchy and added [accessibility and initial load checks](docs/accessibility.md).
 
 ## v0.7.0
 

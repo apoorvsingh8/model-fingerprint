@@ -9,8 +9,11 @@ tools=$(mktemp -d)
 npm install --prefix "$tools" --ignore-scripts --no-audit --no-fund axe-core@4.14.1
 axe="$tools/node_modules/axe-core/axe.min.js"
 python3 tests/audit_fixtures.py "$axe"
+python3 tests/guide_focus.py
 python3 build/audit.py "$axe" > "$tools/audit.jsonl"
 ```
+
+The [guide focus test](../tests/guide_focus.py) delays reference loading until the keyboard reaches the link after the model directory. It checks that the same link stays focused and visible as the directory expands.
 
 [The fixtures](../tests/audit_fixtures.py) include a passing page, an unnamed button, a premature encoder download and pages below, at and one byte above the load budget. Run from the repository root. A baseline test failure can indicate changed browser accounting. Inspect it before interpreting the site results.
 

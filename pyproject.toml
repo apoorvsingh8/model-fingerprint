@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "model-fingerprint-cli"
-version = "0.7.0"
+version = "0.8.0"
 description = "Collect prompt token counts from an authorized chat endpoint"
 requires-python = ">=3.11"
 dependencies = []
