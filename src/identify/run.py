@@ -212,7 +212,7 @@ def main(argv=None):
     args = list(sys.argv[1:] if argv is None else argv)
     try:
         if args in (["--help"], ["-h"]):
-            print("Usage: identify run [options] | compare A.json B.json | drift baseline.json | report results.json\nOnly run and drift contact your configured endpoint. Use identify run --help for options.")
+            print("Usage: identify run [options] | compare A.json B.json | drift baseline.json | report results.json\nOnly run and drift contact your configured endpoint. Use identify run --help for options.\nhttps://github.com/apoorvsingh8/model-fingerprint")
             return 0
         if args[:1] == ["run"]:
             return run(args[1:])

@@ -6,7 +6,7 @@
 
 ## Tokenizer references
 
-Only derived measurements, identifiers and source hashes are included. We exclude every underlying tokenizer, template and model weight from redistribution. Consult each upstream repository for its own terms before downloading or redistributing files.
+The comparison catalog contains derived measurements, identifiers and source hashes. The source manifest records configuration, model card and available license hashes separately from tokenizer hashes. No source model cards, configurations or weight files are bundled. We exclude every underlying tokenizer, template and model weight from redistribution. Consult each upstream repository for its own terms before downloading or redistributing files.
 
 - [Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B/tree/c93e56b88723044caa5fb44d752795e41f7a0cc8)
 - [meta-models/Muse-Glimmer-1.5-30B](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/tree/4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa)

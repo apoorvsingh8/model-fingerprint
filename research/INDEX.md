@@ -49,3 +49,7 @@ See the [guide](../site/docs/index.html) for the collection workflow and [CONTRI
 ## Chat templates
 
 [Paired message counts](templates.md) covers serving overrides, controls for hidden prefixes, and when a template comparison must remain inconclusive.
+
+## Model lineage and vocabulary overlap
+
+[Compare pinned model cards and configurations](lineage.md) and inspect the difference between a declared parent and shared token IDs.

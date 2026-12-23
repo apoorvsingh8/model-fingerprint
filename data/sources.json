@@ -8,7 +8,12 @@
       "tokenizer-compat/tokenizer.json": "acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e",
       "tokenizer-compat/chat_template.jinja": "33d8fe1cbc49b3320af4afe54b00b9cb14dbf26745e2284fa601bbf46eb958e0"
     },
-    "structure": "33a8cc452cf2820600a2753a68e06950a6fdb531cfa735f909828ecd6075b37f"
+    "structure": "33a8cc452cf2820600a2753a68e06950a6fdb531cfa735f909828ecd6075b37f",
+    "metadata_files": {
+      "README.md": "eed00fb5a379276532f6441312e56ef0d80d1c51d429e72a1438cec40048db42",
+      "config.json": "14f1a7430d1af641c545ad54bff3c0541994dc5a8061cd58245ff6f484a0b1ba",
+      "LICENSE": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a"
+    }
   },
   {
     "repo": "meta-models/Muse-Glimmer-1.5-30B",
@@ -18,7 +23,12 @@
       "tokenizer_config.json": "69a5398d64dd4b539c8dda2cd66a36397950241d6846acd3e24c75ef3586137f",
       "chat_template.jinja": "ea996e9c9830d740c1527fbd51a3dd88ef2633bbfce9a6e969b2d617af5f5be3"
     },
-    "structure": "28c50a9b2d531bea7181fd9f5003fc8830f68a8d0b690f7792369484ccd84592"
+    "structure": "28c50a9b2d531bea7181fd9f5003fc8830f68a8d0b690f7792369484ccd84592",
+    "metadata_files": {
+      "README.md": "3b95f2f4f54dddb7096d71d6218dcf711b7c1f815610d5baa50c3ec329ca42d6",
+      "config.json": "31b40c168a3f00c9ad4c4c480733b3329a11223fdd50b95d286350b3098cb30e",
+      "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
   },
   {
     "repo": "Qwen/Qwen2.5-7B-Instruct",
@@ -27,7 +37,12 @@
       "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
       "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583"
     },
-    "structure": "4972ba6c34060fa3f7889bcbb48eb4362c4db46e384a9eddbaf4be7709f556c5"
+    "structure": "4972ba6c34060fa3f7889bcbb48eb4362c4db46e384a9eddbaf4be7709f556c5",
+    "metadata_files": {
+      "README.md": "f366f33bbf6bcadbb7d87f0a21a7b65584a56b8d58b0743c77c88bee625b93a6",
+      "config.json": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+      "LICENSE": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+    }
   },
   {
     "repo": "Qwen/Qwen3-8B",
@@ -36,7 +51,12 @@
       "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
       "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
     },
-    "structure": "ab127521a0bd469cde83c877a562bc8fcceec0de2569cd9e0b58444f60a29d04"
+    "structure": "ab127521a0bd469cde83c877a562bc8fcceec0de2569cd9e0b58444f60a29d04",
+    "metadata_files": {
+      "README.md": "0f36caaff9c2516411a7738db384606263ba653c1e63e61d72f511606164d5a6",
+      "config.json": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+      "LICENSE": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+    }
   },
   {
     "repo": "Qwen/Qwen3.5-9B",
@@ -46,7 +66,12 @@
       "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
       "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
     },
-    "structure": "2718ff694d56d6a0aedae94c2e08d8e034bf763ae24a19c895fd75dda65e75aa"
+    "structure": "2718ff694d56d6a0aedae94c2e08d8e034bf763ae24a19c895fd75dda65e75aa",
+    "metadata_files": {
+      "README.md": "c5f5a8c2dddab69cfbf05279235aa5fddb137939a06539c4c7637aa900fef6d0",
+      "config.json": "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05",
+      "LICENSE": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a"
+    }
   },
   {
     "repo": "Qwen/Qwen3.6-35B-A3B",
@@ -56,7 +81,12 @@
       "tokenizer_config.json": "a39230de929388c748904265340616449f3bdeeb324d99385c6243d0577f98ed",
       "chat_template.jinja": "1b8361565cc35d47551d342214cff341c0f1a9685ce529c7ce31de0ed3616248"
     },
-    "structure": "2718ff694d56d6a0aedae94c2e08d8e034bf763ae24a19c895fd75dda65e75aa"
+    "structure": "2718ff694d56d6a0aedae94c2e08d8e034bf763ae24a19c895fd75dda65e75aa",
+    "metadata_files": {
+      "README.md": "c4ddaa065649ff6352648f64747a16eda31726f3e34add94ce04abb461c77b75",
+      "config.json": "93a4693fa9d8392fbfccd4b3c9873f4bfdcb14fdede978b123d07d19675efe99",
+      "LICENSE": "50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32"
+    }
   },
   {
     "repo": "NousResearch/Llama-2-7b-hf",
@@ -65,7 +95,11 @@
       "tokenizer.json": "f7b50bcf6d6672eade5e43514d48e9c1e4e63a56aef7b14acdaca94ce93436f7",
       "tokenizer_config.json": "37951d5a1e0c6a77f88c61f79972f17e889b62258aadff4c61eacd3fb567fe72"
     },
-    "structure": "059068a02452d9a5a800d32e5628392bc7e003d2fd92265f41ac647c64acc5c5"
+    "structure": "059068a02452d9a5a800d32e5628392bc7e003d2fd92265f41ac647c64acc5c5",
+    "metadata_files": {
+      "README.md": "6ee0bd8027e284cfb7a72b90831a426b7403461d6991520cabac4fa96c834663",
+      "config.json": "3c66a81e29ce617a74ff2e4055e7fb275b5c9457103864745693fbce59b368a2"
+    }
   },
   {
     "repo": "unsloth/Meta-Llama-3.1-8B-Instruct",
@@ -74,7 +108,11 @@
       "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
       "tokenizer_config.json": "4d18eae3017839b17cb3598f589b62ec212652d183582ee0fc33a4f1e8b3da67"
     },
-    "structure": "95040ede1bf78d08a071602d04def4304aa12f22b21ee2b9a51e544196468dad"
+    "structure": "95040ede1bf78d08a071602d04def4304aa12f22b21ee2b9a51e544196468dad",
+    "metadata_files": {
+      "README.md": "b870063ba031cd70f80cd4671e75c460e69f66179c21e4e5d1a288dfbbe4008c",
+      "config.json": "073b48b1c601acd5e592000aaf13131055f26bb22e8fc71befced9b9213b6799"
+    }
   },
   {
     "repo": "unsloth/Llama-3.2-3B-Instruct",
@@ -84,7 +122,11 @@
       "tokenizer_config.json": "9ddd255c19fe319c8d4e891163540382e9fbda99f394674f2a929efc47d57458",
       "chat_template.jinja": "5816fce10444e03c2e9ee1ef8a4a1ea61ae7e69e438613f3b17b69d0426223a4"
     },
-    "structure": "95040ede1bf78d08a071602d04def4304aa12f22b21ee2b9a51e544196468dad"
+    "structure": "95040ede1bf78d08a071602d04def4304aa12f22b21ee2b9a51e544196468dad",
+    "metadata_files": {
+      "README.md": "99d1333b680f191e0e6a722d7d634e96c0540c287b9a89f735c208fd42ebb7ac",
+      "config.json": "eadff796b79b82cefa0537004668d70a1dd099fd4986b91ef88398ed91b26311"
+    }
   },
   {
     "repo": "unsloth/Llama-4-Scout-17B-16E-Instruct",
@@ -94,7 +136,12 @@
       "tokenizer_config.json": "102f782a8bf57e53ad563d6327106df106016fc52c13c2fa62f34ad5acfb77ff",
       "chat_template.jinja": "93c6a232af67e2b3bc9218179ec3fea5176ec88b2a4a4fb66e51feb2ef63c0bd"
     },
-    "structure": "758f8880d64e309631c677c126e78285c537a126b3943328a7fa8d2cf5dbcfdc"
+    "structure": "758f8880d64e309631c677c126e78285c537a126b3943328a7fa8d2cf5dbcfdc",
+    "metadata_files": {
+      "README.md": "9dcd92e2d22dfd79511b4aa5f33c9b866a166d56bafcc033b769452401143764",
+      "config.json": "4cd670eadedaff9ba7eb42e97f08ec8a384b91652198378cc67e2c32e86191ec",
+      "LICENSE": "f95172ae8c823aebb14f73810fc71ce026e27555a17134d4720233caf8c2b2f0"
+    }
   },
   {
     "repo": "mistralai/Mistral-7B-Instruct-v0.3",
@@ -103,7 +150,11 @@
       "tokenizer.json": "e553af6fff7d7ad76e830608b218c5c0b0822998d5a1a96099a74cd3c1cb1a49",
       "tokenizer_config.json": "0533dec9cfe319163801b6618d0f3ec9cfa126b6288e3df5deca6e32acb09cd2"
     },
-    "structure": "68a24e76906fc7a5dc418b4c4cb076e555583be645daf69968f89325938db2cf"
+    "structure": "68a24e76906fc7a5dc418b4c4cb076e555583be645daf69968f89325938db2cf",
+    "metadata_files": {
+      "README.md": "3166974023134d972368b585d730fa5f70100873684f90a10a773b20e80b30ba",
+      "config.json": "affafc6478ec0fd07a32f0ca57aa2fc57743f4d17d6730f86a96ac24d1507f99"
+    }
   },
   {
     "repo": "mistralai/Mistral-Nemo-Instruct-2407",
@@ -112,7 +163,11 @@
       "tokenizer.json": "e11c71726323d33da7b8d6f6f269f1988931c0a52b7122bcdd8c05042974e0db",
       "tokenizer_config.json": "67f3aeef765b7d78012a081dba98efd4900cd2bac24eac182296841c7e2aef2a"
     },
-    "structure": "f020a015a30919cbbdab8b896ee7e1a3baa42ed7af82314ce0663d1087ea8484"
+    "structure": "f020a015a30919cbbdab8b896ee7e1a3baa42ed7af82314ce0663d1087ea8484",
+    "metadata_files": {
+      "README.md": "445377992e7404021555e689a5df79b90a3293c38829ec1dcaa9dfed5b7526b0",
+      "config.json": "8a42669219f4caadedb891be88c34712572573d42b3d02d665d527f92d94ddfe"
+    }
   },
   {
     "repo": "mistralai/Mistral-Small-3.1-24B-Instruct-2503",
@@ -122,7 +177,11 @@
       "tokenizer_config.json": "ecb7e794c04fa31aa6d8e0756457f5dc084b5443a30fad0d5abfb0ad770d8e91",
       "chat_template.jinja": "cf12be1037dcb97b730227f70fb7a996c9b0ea5a153ae8d1b35472a8f2ef8fbd"
     },
-    "structure": "0ced07d3491e81bcfa25e5840d47ab5c68027ab96ffdc72bb55f3b4884f79766"
+    "structure": "0ced07d3491e81bcfa25e5840d47ab5c68027ab96ffdc72bb55f3b4884f79766",
+    "metadata_files": {
+      "README.md": "68effd5695d7053fa8153feedaaae529ce10bd6481f86dad76374a59de3592e6",
+      "config.json": "ce3ec410cac74da358f786c574b73b6624c50c8bb876bcb628f06500fe07adcc"
+    }
   },
   {
     "repo": "mistralai/Mistral-Large-Instruct-2411",
@@ -132,7 +191,11 @@
       "tokenizer_config.json": "f722a8744e4c6769f7a80354a196ccee774a1f6e43bad15a9d9f948bdaa77c96",
       "chat_template.jinja": "eb227358842b16154743e5d1dfe5cc2862969627dd67af98da7374608aaf2ed2"
     },
-    "structure": "cc4c6a62a7e8c07c57eccbe919c276fe0d60239fd6c71716e922d2c4608b6aae"
+    "structure": "cc4c6a62a7e8c07c57eccbe919c276fe0d60239fd6c71716e922d2c4608b6aae",
+    "metadata_files": {
+      "README.md": "a8057b9ee06fb3aa4056c6249fb7d82184785cd541563b39777147fb35efe5e7",
+      "config.json": "2c379704c86ffd8273b1aa9beae0ce20c4c36f47a0c86708efb5aa46c0ac7b74"
+    }
   },
   {
     "repo": "mistralai/Mixtral-8x7B-Instruct-v0.1",
@@ -142,7 +205,11 @@
       "tokenizer_config.json": "9adb75efada72e6fc4cb654e2935fdd4e19a3b4968b15c305dc5a0f72e713d9e",
       "chat_template.jinja": "51f3f1e6ff53e0063ec18036401512c5f72ae2af2f443a166d558001db3057cc"
     },
-    "structure": "1a08536dbfe85930752ed52c4b1ae9c4bd78f31a783450fd8de0e61402af0d13"
+    "structure": "1a08536dbfe85930752ed52c4b1ae9c4bd78f31a783450fd8de0e61402af0d13",
+    "metadata_files": {
+      "README.md": "b18a029ab6963341c72c7018efd61a600f794efd5945a2bf0d80960bfd624ff0",
+      "config.json": "9d56d04b36d0fd12ff54ae4c5bac769cc176e254e64ff71144614b6318b40793"
+    }
   },
   {
     "repo": "unsloth/gemma-2-9b-it",
@@ -151,7 +218,11 @@
       "tokenizer.json": "3f289bc05132635a8bc7aca7aa21255efd5e18f3710f43e3cdb96bcd41be4922",
       "tokenizer_config.json": "e5ac0f1cfb5f450763d368edacbb2448a3c02c8d8f7f98d963a820751fb0ddc3"
     },
-    "structure": "658dac22d8db56c3bb2e581919d704086b7b4f6cd8716a52ddec82b23a0d60ad"
+    "structure": "658dac22d8db56c3bb2e581919d704086b7b4f6cd8716a52ddec82b23a0d60ad",
+    "metadata_files": {
+      "README.md": "f57c3874d0f82c923612c86dc8e084f59652083c0b0697ba995f566dfe2fdb26",
+      "config.json": "7b881c1a317cc0ff34d36efdbd3668c10a2e7e6d5acae600a07f62bdd74d2cf8"
+    }
   },
   {
     "repo": "unsloth/gemma-3-4b-it",
@@ -161,7 +232,11 @@
       "tokenizer_config.json": "8925eabb556c1897ca1bed405f0612e735a56afcd4d77e76eb90fd771e706f9c",
       "chat_template.jinja": "7de1c58e208eda46e9c7f86397df37ec49883aeece39fb961e0a6b24088dd3c4"
     },
-    "structure": "3d63a2978fb3f9944fb9b205aada86604fd1d81983c5bb7f322d9539403dac58"
+    "structure": "3d63a2978fb3f9944fb9b205aada86604fd1d81983c5bb7f322d9539403dac58",
+    "metadata_files": {
+      "README.md": "fba92bd34f1d8581dc1e683709de21dd3fd9bdfb9a9a8738c15a443700c20824",
+      "config.json": "6bed1ab02267c629a6937cf021c0c7bee97b5e2131d5c262e338aeac794db4df"
+    }
   },
   {
     "repo": "unsloth/gemma-4-E4B-it",
@@ -171,7 +246,11 @@
       "tokenizer_config.json": "950772223ebcf6247759538794ee2909b7335733c04a3466d25f0e4fc808a467",
       "chat_template.jinja": "241c50d86bdfe5e43307da87f559cd2416aacd67a8de46c15acc0105ef2200b7"
     },
-    "structure": "8439480189dce25e9d36b07651b0d3c7022685d57d29e21353c51cbbf91fe954"
+    "structure": "8439480189dce25e9d36b07651b0d3c7022685d57d29e21353c51cbbf91fe954",
+    "metadata_files": {
+      "README.md": "999d460e1e70bfbcb0b56048a8286f1350dd6e03f5e277a53af0780de2bec6eb",
+      "config.json": "9b5d5627f891bcaeac2405a2d0b09b082cff85edfecc4163a5780d924cf35e0b"
+    }
   },
   {
     "repo": "microsoft/Phi-3-mini-4k-instruct",
@@ -180,7 +259,12 @@
       "tokenizer.json": "072ab882d6c7192a42f78790945d16c064691321a73251a4b18f6a380f0fbe39",
       "tokenizer_config.json": "32f66c2bab499baaa8341819ad9a13342f957501ce1e989bcb90853a01336cc0"
     },
-    "structure": "5fba6a55c2d1faf3de6ddbfbf01bf8d057e8d7f61c060abcc09db25882bea1af"
+    "structure": "5fba6a55c2d1faf3de6ddbfbf01bf8d057e8d7f61c060abcc09db25882bea1af",
+    "metadata_files": {
+      "README.md": "d83bfa15fe58ff840e2ee0159d6b19880928f4d77ffdb197a76cae2ebd11b9eb",
+      "config.json": "072d4df63228ef806a6b2b2f02a93f1d048ebd31584d0f61d1180aef36e5bcea",
+      "LICENSE": "c49419617a6070bcb197cfe272f7007fdec3e790dbb529cb995473bd69c0bd51"
+    }
   },
   {
     "repo": "microsoft/phi-4",
@@ -189,7 +273,12 @@
       "tokenizer.json": "9f38d05d9d25756bb2f181ab5a0cebcd59e638df10336fc7ed1010f7296d0298",
       "tokenizer_config.json": "2b707658c7c2b41580155a45503d7d3b42dc2f530bef678f67a39bf5d10b0510"
     },
-    "structure": "33200cf0b321c0ec386b89ca7888f3fbfbe2733f8083638a34bc83c5815ef115"
+    "structure": "33200cf0b321c0ec386b89ca7888f3fbfbe2733f8083638a34bc83c5815ef115",
+    "metadata_files": {
+      "README.md": "4cc56faa6a5bcbde6227789b2ef9aedfde481ca660c8a4b686703aae19b00011",
+      "config.json": "07eedad2c48798b6e3728e4a1b75e0e092019a375ba725a40e40c78d13664045",
+      "LICENSE": "c49419617a6070bcb197cfe272f7007fdec3e790dbb529cb995473bd69c0bd51"
+    }
   },
   {
     "repo": "deepseek-ai/DeepSeek-V2",
@@ -198,7 +287,12 @@
       "tokenizer.json": "41f3bf64213da8c012d8bd0871a58a1fdf70463e8f08f110ddbb1082f529f669",
       "tokenizer_config.json": "31181eaf79394ea26728d95ecb54fe7c8413e6f56085dbabc8b0818134380ec8"
     },
-    "structure": "0bd60dbad640ee2314310ab0131785cd876247cff5260b95f1b2025e19afe68a"
+    "structure": "0bd60dbad640ee2314310ab0131785cd876247cff5260b95f1b2025e19afe68a",
+    "metadata_files": {
+      "README.md": "8bf7588b4dfe338bfc9fbe544c88a90b9ba659804e739cdfea3418becfbce636",
+      "config.json": "36f572d2909bd108d73a814c585fd61afd56266960a13eb67c713e229d3435d1",
+      "LICENSE": "ccfee4895df06bcab524151c278e8dde88bbe76165a24ecbcbcf9fafd71fd2b3"
+    }
   },
   {
     "repo": "deepseek-ai/DeepSeek-V3",
@@ -207,7 +301,11 @@
       "tokenizer.json": "621ac2e32d0dba658404412318818aaa8ce8cda492e59830109d8da6b517fb41",
       "tokenizer_config.json": "637bcd1a08cf7c772ce6a383196b22930921c79c3c73223c5afc0c7f41545546"
     },
-    "structure": "8bd4bf4d5a8aa7ed95200dff869d509531bc5b5786db1dbd3b25711c33313bec"
+    "structure": "8bd4bf4d5a8aa7ed95200dff869d509531bc5b5786db1dbd3b25711c33313bec",
+    "metadata_files": {
+      "README.md": "3739763a851074c810f1565f9823956f3a095231f8c591dd3c254581bdd3cf08",
+      "config.json": "cbf0b95dc614de208a109bb5fd4e7eed11385e9c68411d2c17db5319443035d9"
+    }
   },
   {
     "repo": "deepseek-ai/DeepSeek-R1",
@@ -216,7 +314,12 @@
       "tokenizer.json": "ecb6f9fc369894346f0511f4074ca75cee5cd5f3b06d02f1ba35fcd39f8e121d",
       "tokenizer_config.json": "99e80c96269ca4430f1e67f67b5766cb096cbac96fed7a7c611c6ee088b3a039"
     },
-    "structure": "679d5a8d70c639685ba1e988e935265ccc7c0740eea47acf5911df4fa6ab5c56"
+    "structure": "679d5a8d70c639685ba1e988e935265ccc7c0740eea47acf5911df4fa6ab5c56",
+    "metadata_files": {
+      "README.md": "d26d26ddb518fee60c6c6bf7a708bd751b1619d93a4944f188143693d956c77f",
+      "config.json": "79ddea672a62e95d3f0be27be434375538e1988975971cffcf87c96c1de84a65",
+      "LICENSE": "1c8f573e830ca9b3ebfeb7ace1823146e22b66f99ee223840e7637c9e745e1c7"
+    }
   },
   {
     "repo": "deepseek-ai/DeepSeek-V4-Flash",
@@ -225,7 +328,12 @@
       "tokenizer.json": "8f9f37ca37fdc4f5fd36d5cf4d3b0e8392edb4e894fd10cc0d70b4957c8633cf",
       "tokenizer_config.json": "6ac8c8dc065ed118161d02dd532749ae3f52c243deac27872134fae2f50d8547"
     },
-    "structure": "52914ad922fcc1ded5fcfcd1e436c7d3bc23b45520f0142151e2245feca20e43"
+    "structure": "52914ad922fcc1ded5fcfcd1e436c7d3bc23b45520f0142151e2245feca20e43",
+    "metadata_files": {
+      "README.md": "c4d714818a4d3333542edc7d38ea065825a0cf7aa8fea3605bbd1d1c18e4a610",
+      "config.json": "b628e63398a645abc711d92207f8737dd8140f7a4ef1e0a5b3616019e0ddd818",
+      "LICENSE": "f2c6c602815669d292889e5be8c802f2ed950653b77999b1584e8e6aed25d040"
+    }
   },
   {
     "repo": "THUDM/glm-4-9b-chat",
@@ -235,7 +343,12 @@
       "tokenizer.model": "5a493598071550244b2ee7f26118f3edec2150b9dfa967929a99052ac83fe716",
       "tokenization_chatglm.py": "90a9a1b739f834cdf7a2f40959f9eeff2a705b80acefb2cea9c19ff3958a9279"
     },
-    "structure": "5741e8133e0eabd8f45bac39948b43e6de0a6e55f69044edffbfc998e897c65f"
+    "structure": "5741e8133e0eabd8f45bac39948b43e6de0a6e55f69044edffbfc998e897c65f",
+    "metadata_files": {
+      "README.md": "015d2a493396b4d241cc6dc553486c35dd608841478b658003b99f41d3cdd4ac",
+      "config.json": "d135f1555ed1036be6eda988fc6ae365cdc8a8122aff0bf6d0602c1e1c93bee6",
+      "LICENSE": "d13f50f252706283b7495f659545d907d8b2e40cec5ae9c0e428450ee57c1868"
+    }
   },
   {
     "repo": "zai-org/GLM-4.5",
@@ -245,7 +358,11 @@
       "tokenizer_config.json": "27d01309c0ae7b5edb6511daabfcbf772b60e21c65cbb74d059acc76796f7897",
       "chat_template.jinja": "44f815868bf02fa458dd2f741a338046f4bf45f398eb6d067766726b9d96cce3"
     },
-    "structure": "27ac27475ef2a5ed489ae8ea3bef9e44c7b9c3fa191fbe44b243d1bc04685815"
+    "structure": "27ac27475ef2a5ed489ae8ea3bef9e44c7b9c3fa191fbe44b243d1bc04685815",
+    "metadata_files": {
+      "README.md": "b88456f5d679312860924870b8c557e578d18c7e3612b4f9d1ea22be38ea95c3",
+      "config.json": "a5dbd07371a8a51b0013a63a7a70543a7094af1a9598812b537133e6da78dda7"
+    }
   },
   {
     "repo": "01-ai/Yi-1.5-9B-Chat",
@@ -254,7 +371,11 @@
       "tokenizer.json": "4c5b294ae0af51894980134a59f4e39ca824471acecd6996d50935876ed73cdf",
       "tokenizer_config.json": "a877a66153e25d07e7ac73fa33f4d4003cb8bdd93bab1a32fc0b4578554ccba4"
     },
-    "structure": "86495be176a88e1ebdc5e3f805f10d6bd172df42d9194d42f7664f866309c75f"
+    "structure": "86495be176a88e1ebdc5e3f805f10d6bd172df42d9194d42f7664f866309c75f",
+    "metadata_files": {
+      "README.md": "5b245685718cc62faa5a588e87ccc215532ff93bb2a6f24f1fd698445432b460",
+      "config.json": "a96597f583645c70ebda338eb3e3681c582eccc85b2a3e4b98eb031bce6e100d"
+    }
   },
   {
     "repo": "allenai/OLMo-2-1124-7B",
@@ -263,7 +384,11 @@
       "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
       "tokenizer_config.json": "91c69c665697785ace4ec7dbd159e1839bc9bb5033ab05a56bb0547521dc9ab0"
     },
-    "structure": "fe5033f3b7bfc070e5c648a0777d44e0bafcf7a4d66ebaca35211cbeabad7106"
+    "structure": "fe5033f3b7bfc070e5c648a0777d44e0bafcf7a4d66ebaca35211cbeabad7106",
+    "metadata_files": {
+      "README.md": "a87d5b59422c6040caf0fc62cbcb5f7ace6c71489c1173cf6d9e000777eac962",
+      "config.json": "f1e210de0ba704c579768c154bf57e36e170868ffecb060a6e0d3f2e6b0b9710"
+    }
   },
   {
     "repo": "ibm-granite/granite-3.3-8b-instruct",
@@ -272,7 +397,11 @@
       "tokenizer.json": "91168e938f05796aa6dcca7e485e4b30ab52785320c7a6391ecef86e6c84681e",
       "tokenizer_config.json": "f65a6a5a911424c85f157c40cfbdf06e025814c755480ba2e998d7fba1178664"
     },
-    "structure": "f5d993935f956a66bfa1b9a74ebfed84f87840795d2264fa7f54edc52f7c8731"
+    "structure": "f5d993935f956a66bfa1b9a74ebfed84f87840795d2264fa7f54edc52f7c8731",
+    "metadata_files": {
+      "README.md": "827b04e8019ae72397d7303e8b30f315d4b8f5d1cd18f9f4e3f0d7808f069a35",
+      "config.json": "1313edf0d39dcf7ed35a072d341ec11b516c12acc4267cfb6d248c6bdcdddcb7"
+    }
   },
   {
     "repo": "tiiuae/falcon-7b",
@@ -281,7 +410,11 @@
       "tokenizer.json": "d6c5cdac1421ea998722aa88ea1cb630b2a9ec63bf8a85331bb3d9d321507186",
       "tokenizer_config.json": "956d99c7b9a195e5c3eea5074cb3571b761282f2e621d804817b86dbcf6e2385"
     },
-    "structure": "d26e2fd7227e3f746515b3b4fcfcf30da57b04812fcaf9a2da8db447a07c00f2"
+    "structure": "d26e2fd7227e3f746515b3b4fcfcf30da57b04812fcaf9a2da8db447a07c00f2",
+    "metadata_files": {
+      "README.md": "95c8af3ae14c6becb4b4c211477179278b393c0de7c6baadd23b908523d7da92",
+      "config.json": "ef0b96fb53bf7627eb115138bdfd36edb5661891816546f41ed91fb80f19ab31"
+    }
   },
   {
     "repo": "internlm/internlm2_5-7b-chat",
@@ -290,7 +423,11 @@
       "tokenizer_config.json": "3ad60a8ee8a0a63a1f1d51884787d557eb6a312e5689148b4d599639ac42801b",
       "tokenizer.model": "f868398fc4e05ee1e8aeba95ddf18ddcc45b8bce55d5093bead5bbf80429b48b"
     },
-    "structure": "b45983b4d6c7f7a6263f63b38836336c7a52fc9e8dbdcc6144f1d0da72a8cd9a"
+    "structure": "b45983b4d6c7f7a6263f63b38836336c7a52fc9e8dbdcc6144f1d0da72a8cd9a",
+    "metadata_files": {
+      "README.md": "6fc478eb67e16606166919bbbed9df50b0cec516a42b0f40795169c7070e3da5",
+      "config.json": "3797dfe1ee8e1b7060f8cb70f32ab9445774c8fc7f352a910e160304304ce153"
+    }
   },
   {
     "repo": "nvidia/Llama-3.1-Nemotron-70B-Instruct-HF",
@@ -299,7 +436,11 @@
       "tokenizer.json": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4",
       "tokenizer_config.json": "7d9e72de122ffa940711710f4e31d70b680d4015409c744856086bed53c43779"
     },
-    "structure": "92ce8d577d8f282992946c4fcfd74a748806c763bec105ebaa8be9dc354e6dd4"
+    "structure": "92ce8d577d8f282992946c4fcfd74a748806c763bec105ebaa8be9dc354e6dd4",
+    "metadata_files": {
+      "README.md": "bb2d3bbe48c528323dfbabec0491c197f5e8978182201f8b1932a0720374f8b2",
+      "config.json": "31d5216804db298420edd8e9fe0f4d2a098c94999331d6322c9c584149be1490"
+    }
   },
   {
     "repo": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16",
@@ -309,7 +450,11 @@
       "tokenizer_config.json": "3d568e506d0905285ae90a3fdd1482be7b6d0bf0b8ca9514d75dad4257b0827a",
       "chat_template.jinja": "ab7813c3abdd9cb655905a410728b26c7884eca45ddfab8d9f931553485a7862"
     },
-    "structure": "338e1bd0b90cb4a3a2cd9592aadb74c11b602b20955338e09adf98df6496e51b"
+    "structure": "338e1bd0b90cb4a3a2cd9592aadb74c11b602b20955338e09adf98df6496e51b",
+    "metadata_files": {
+      "README.md": "faec6eef185d9993d92a0f03c6ad872381bf252b21699bf5b3ecb52fdeac112b",
+      "config.json": "dd9fa380ac107b0477db5a26108db9febe6378e7bb3966a107944853ec4f76f8"
+    }
   },
   {
     "repo": "moonshotai/Kimi-K2-Instruct",
@@ -320,7 +465,12 @@
       "tokenization_kimi.py": "b52cbff687ee5b32c8c0551da9974c678d39be0f3c890d53727888557b850c1f",
       "chat_template.jinja": "39e8c195b474c1a4148046f41fedd177b2ff8f420fa376e52fcdddb829e8f0c5"
     },
-    "structure": "ebd7a474e64df4c9806466711c24e5630d0349f26eb7c847e7405555e67caa0e"
+    "structure": "ebd7a474e64df4c9806466711c24e5630d0349f26eb7c847e7405555e67caa0e",
+    "metadata_files": {
+      "README.md": "72e2785dbd9ada9355ea3a812d2a9da606f1ae07feea7a0f7e18b8111deb8837",
+      "config.json": "8c13ae1049df55f29b3bdcae69a562433f243ff70dac251d819ecad8dbdf7439",
+      "LICENSE": "b280da6f496d75e0c5beb79b03520d190fce67dfe12f75cf3aadad8670839d93"
+    }
   },
   {
     "repo": "MiniMaxAI/MiniMax-M2",
@@ -330,7 +480,11 @@
       "tokenizer_config.json": "60e392fea8d47660584deb3c6a716aab7b9f11fed24bc494baf5eb7ba809e882",
       "chat_template.jinja": "86cd6e574dec52bf6d7e678c5b46ceb5223d68b3a1130bbbc09d0a2dc0909438"
     },
-    "structure": "4eff45e87551dbcfca3caf28f1105a4c4175416e70554eb0327c871ad5cf0389"
+    "structure": "4eff45e87551dbcfca3caf28f1105a4c4175416e70554eb0327c871ad5cf0389",
+    "metadata_files": {
+      "README.md": "c9fdc7d30ae278e8dc21a7a8540f9d38995b9d0978d175b110e37dcfd98d2d12",
+      "config.json": "03d0b726553f72ee799f30f52f77b9292b873714abda76ee7e2683953373db87"
+    }
   },
   {
     "repo": "openai/gpt-oss-20b",
@@ -340,7 +494,12 @@
       "tokenizer_config.json": "9279e942392b742d633c7adbb89ebe002c98399db8926a7af5125c726f404070",
       "chat_template.jinja": "a4c9919cbbd4acdd51ccffe22da049264b1b73e59055fa58811a99efbd7c8146"
     },
-    "structure": "fa1cbbd08211d9badc9b21f709efaaf2b003f6a2c450ac87a282e6e062a88074"
+    "structure": "fa1cbbd08211d9badc9b21f709efaaf2b003f6a2c450ac87a282e6e062a88074",
+    "metadata_files": {
+      "README.md": "03c2fcf292549176757b85c911e7dcf527aef3e4241d64b6caec94af3ecf3ac2",
+      "config.json": "3a2a26ded679375b7928ddeca59764df7cea83220c1961035f6d6e232659e9ce",
+      "LICENSE": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+    }
   },
   {
     "repo": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
@@ -349,7 +508,11 @@
       "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
       "tokenizer_config.json": "4ec77d44f62efeb38d7e044a1db318f6a939438425312dfa333b8382dbad98df"
     },
-    "structure": "992f8e4d671bdebd36566635325ada4f39eea072b1e2c4fd4a80f2e597dcf96f"
+    "structure": "992f8e4d671bdebd36566635325ada4f39eea072b1e2c4fd4a80f2e597dcf96f",
+    "metadata_files": {
+      "README.md": "b00c0570dbc43674a0028d088fc72f40d83eea90f47cd987706ca2f95ed114c0",
+      "config.json": "994f50b16abb4ae00880baefe03c10260b5bd608d2bf586f7056ca05a534feea"
+    }
   },
   {
     "repo": "bigcode/starcoder2-3b",
@@ -358,7 +521,11 @@
       "tokenizer.json": "6190a6649d90a7fe35bfed8bff990c3e7aafc3cfa5beea185045f03f0890402b",
       "tokenizer_config.json": "8149d8e6b21275ad2cc346885ad92c0e9b5aa3e28a78bb5d39b7febc7e52545d"
     },
-    "structure": "35e7ad5e6f5c485a6f2e2d071cae377adcf0f26d4df3ab9db39b307e7009806d"
+    "structure": "35e7ad5e6f5c485a6f2e2d071cae377adcf0f26d4df3ab9db39b307e7009806d",
+    "metadata_files": {
+      "README.md": "935c418b71ef9007801532d2680f4b6239b8e57841e103ac521747e7ac6eca4b",
+      "config.json": "636a8a48c05d5882e4467aacc1e2cc0dcff83be582f5658e3af172bda5e7d94e"
+    }
   },
   {
     "repo": "EleutherAI/pythia-1b",
@@ -367,7 +534,11 @@
       "tokenizer.json": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624",
       "tokenizer_config.json": "70e38394e494931c6f773ba41e19460dd4436526b852207367f04341b4066d3f"
     },
-    "structure": "1a3d57f3344a8e66549417171fbb0b7e98381816274ee1f2373b505b84e11f51"
+    "structure": "1a3d57f3344a8e66549417171fbb0b7e98381816274ee1f2373b505b84e11f51",
+    "metadata_files": {
+      "README.md": "eb4025893f212f2baf2fe92be87d26c028593e86b0e3572b7ac5114080bbb6dc",
+      "config.json": "302d6702a29de1039066e41404877fb8c53b7ddc82e88f9aba277f230086cfe0"
+    }
   },
   {
     "repo": "mlx-community/c4ai-command-r-v01-4bit",
@@ -376,7 +547,11 @@
       "tokenizer.json": "0cc8a79eafcf1043fbfad77df083de446a61424b222284d602c4edee497ce1e4",
       "tokenizer_config.json": "bb315216857b421c49db8877b9b74f62b3144b87a1d951b29d9e24c222164f41"
     },
-    "structure": "1e7099895caf1efe5bd94ec67724ce19debf7a96855b70abfdda42dbb23c959c"
+    "structure": "1e7099895caf1efe5bd94ec67724ce19debf7a96855b70abfdda42dbb23c959c",
+    "metadata_files": {
+      "README.md": "962e0e4018895e79202268d5439d43fc1ad15866f7d8771d4a5bb5a1ce5a5c3c",
+      "config.json": "8728f3714867d803920f823e8ae633142d755083507c14c6f7ad2b169d1d6d6d"
+    }
   },
   {
     "repo": "mlx-community/c4ai-command-a-03-2025-4bit",
@@ -385,7 +560,11 @@
       "tokenizer.json": "953b2730d23ca19e7dca96f75f3e10b497bb679290b06d8981190bff2039fc72",
       "tokenizer_config.json": "a00294ac9f4f8d45c8aecce1d1932ffe80fcf41c711f6732fb2f84b4494590fb"
     },
-    "structure": "bde6be37907e855b9ff82985a557e044dbf24f3bbdf3e5b12ef8886dc90e7bfb"
+    "structure": "bde6be37907e855b9ff82985a557e044dbf24f3bbdf3e5b12ef8886dc90e7bfb",
+    "metadata_files": {
+      "README.md": "a219424845f79112dd7ccf8eba99e06ac7f5a2e8990244d6d7b901c6ce8412fb",
+      "config.json": "553f0dce23270c4f4987d3fbf927202f37c22e5d3fe2a5598ef366c672470469"
+    }
   },
   {
     "repo": "mlx-community/Muse-Spark-Open-816B-A42B-oQ3e",
@@ -395,6 +574,10 @@
       "tokenizer_config.json": "3d02f9e7f11d7d2e053811c35c725f975e36243c18784d91efb9952d189d0250",
       "chat_template.jinja": "2341a2d3b1f1b0ac92b6237d46e2fff495109bd3305cacdea54726f5e98411db"
     },
-    "structure": "9525f0b57c5c2011dc17a031beb95b3b34f88b807f3757ba97c85b2e6d8468df"
+    "structure": "9525f0b57c5c2011dc17a031beb95b3b34f88b807f3757ba97c85b2e6d8468df",
+    "metadata_files": {
+      "README.md": "814c2688102224b199b165854c2bed093554fd7853a1c5a9b625222c7421af67",
+      "config.json": "34c1d37fc57a8544132d9873614acd56316745a4e11dfc7da773b80f1dcc6875"
+    }
   }
 ]

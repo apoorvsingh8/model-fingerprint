@@ -9,6 +9,9 @@ description = "Collect prompt token counts from an authorized chat endpoint"
 requires-python = ">=3.11"
 dependencies = []
 
+[project.urls]
+Repository = "https://github.com/apoorvsingh8/model-fingerprint"
+
 [project.scripts]
 identify = "identify.run:main"
 
