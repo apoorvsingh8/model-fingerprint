@@ -1,0 +1,46 @@
+# Offline evaluation
+
+Use this harness to measure group identification on labeled examples. The browser does not load the harness or its results. Run the synthetic suite from the repository root with `python3 -B -m unittest discover -s eval`. It uses local fixtures and requires no model downloads.
+
+## Freeze a plan before collecting counts
+
+Choose a tuning split for development and a separate blind split for final evaluation. Include known groups and unknown controls in each. Keep related checkpoints together. Verify lineage and group membership independently, including whether an unknown control could share a known tokenizer. Keep the answer key with the evaluator.
+
+```sh
+python3 eval/run.py freeze-verified plan.json reference.json manifest.json sources.json report.json
+```
+
+Record the printed SHA-256 separately. Keep all five files unchanged. For synthetic fixtures only, use `freeze plan.json reference.json manifest.json` in place of the verified subcommand and its arguments.
+
+- The plan is a JSON array. Give each run a unique opaque `alias`, a `checkpoint`, a `split` of `tune` or `blind`, a `truth` of a group name or JSON null, and a `set` of 12 indices in reference order. Record opaque `model_id`, `system` and `template` identifiers, a `quantization` string, a nonnegative `repeat` number and a nonempty `sampling` object of positive numbers. Temperature may be zero.
+- Verified cases also require `source_repo`, `lineage`, `tokenizer_lineage`, `provenance` set to `verified`, and `compatible_members`. Use zero-based indices into the group's alphabetically sorted repository names. Use an empty array for unknown controls.
+- The reference supplies `prefix`, `suffix`, `probes`, `sets` and `groups`. Each group has a unique name, expected delta values and, for verified cases, a models list. The controlled report binds to the reference via `reference_sha256` or matching revision. Include `reference_revision` for a versioned reference.
+- Supply a sources array with each repository's `repo`, 40-digit hexadecimal commit `revision` and a `files` object mapping relative paths to SHA-256 digests. The harness validates metadata and hashes the supplied documents. Independently check the source bytes and the correctness of the declared relationships. See [the freeze tests](../eval/test_freeze.py) for fixtures.
+
+## Collect and account for requests
+
+For each case, send the prefix immediately followed by the suffix, then insert each of the 12 probes between them in turn. Use fresh conversations. Save the prompt token count for each request. Keep prompts, credentials and response text out of prediction files.
+
+The optional Python helper `collect.collect(port, reference, scheduled, audit=callback)` in [collect.py](../eval/collect.py) targets an authorized loopback chat server. It expects three distinct aliases and uses only the first set in an array of reference sets. Check that the frozen plan matches that set and the helper's fixed settings, including the default model alias, zero temperature and one output token. It stops on the first error without retries and returns no partial batch. The callback receives aggregate attempt, send, receive and validation counts plus the stage, reason and request ordinal. An attempted request need not have reached the server.
+
+For records with a `routes` field, [accounting.py](../eval/accounting.py) provides `summarize(rows, scheduled)`. Use an empty object for ordinary runs or supply both chat and raw observations as shown in [the accounting tests](../eval/test_accounting.py). It checks recorded request totals and counts invalid samples, rejections and quarantined runs separately. Missing runs remain visible. Attempts from an aborted batch require a separate audit log.
+
+## Replay a complete split
+
+Create one JSON object per line in predictions.jsonl. For example, an abstaining auxiliary signal might produce this synthetic row.
+
+```json
+{"alias":"case01","counts":[4,5,6,7,8,9,5,6,7,8,9,5,6],"requests":13,"signals":{"extra":[]}}
+```
+
+Include total request attempts. Use the same signal names in every row, each with an ordered array of distinct group names. Omit signals entirely for a baseline run. Freeze all thresholds and predictors before blind collection.
+
+```sh
+python3 eval/run.py replay manifest.json "$PIN" reference.json tune predictions.jsonl results
+```
+
+Set PIN to the saved digest. Repeat with `blind` and its own predictions. Replay rejects missing or duplicated aliases. Never fill gaps with artificial abstentions. The timestamped JSON and Markdown reports cover only the selected split.
+
+The tokenizer ranks groups by exact delta matches, breaking ties by total absolute error and then reference order. It abstains below nine matches. Combined rankings sum reciprocal ranks across participating signals. A tie broken by order provides no evidence for distinguishing individual models.
+
+Top-1 and top-3 count an abstention as correct for an unknown case. Unknown correctness uses only unknown cases as its denominator. Optional `confidence` values estimate the probability that each signal's first decision is correct, including abstentions. Expected calibration error uses ten equal-width bins and only supplied probabilities. Check the calibrated case count in JSON. Repeated measurements increase the row count without increasing the number of independent checkpoints.

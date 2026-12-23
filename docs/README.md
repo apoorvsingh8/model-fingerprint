@@ -21,3 +21,5 @@ Generate a Bash or Python script in the app, review it, and run it locally. The 
 - **Several results look similar.** Models may share a tokenizer. Review the [interpretation limits](../research/INDEX.md) before drawing conclusions.
 
 The baseline does not include a standalone CLI. See the [project overview](../README.md) for build and test commands.
+
+See [Offline evaluation](evaluation.md) to test a reference against labeled cases.
