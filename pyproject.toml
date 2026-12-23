@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "model-fingerprint-cli"
-version = "0.4.0"
+version = "0.7.0"
 description = "Collect prompt token counts from an authorized chat endpoint"
 requires-python = ">=3.11"
 dependencies = []
@@ -21,5 +21,11 @@ packages = ["src/identify"]
 [tool.hatch.build.targets.wheel.force-include]
 "data/reference.json" = "identify/data/reference.json"
 
+"eval/behavior.py" = "identify/behavior.py"
+"eval/probability.py" = "identify/probability.py"
+"eval/matched.py" = "identify/matched.py"
+"eval/replication_prefixes.json" = "identify/data/replication_prefixes.json"
+"eval/replication_questions.json" = "identify/data/replication_questions.json"
+
 [tool.hatch.build.targets.sdist]
-include = ["/src/identify", "/data/reference.json", "/pyproject.toml"]
+include = ["/src/identify", "/data/reference.json", "/pyproject.toml", "/eval/behavior.py", "/eval/probability.py", "/eval/matched.py", "/eval/replication_prefixes.json", "/eval/replication_questions.json"]

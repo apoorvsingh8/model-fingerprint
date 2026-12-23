@@ -69,6 +69,60 @@ Adaptive collection lets the planner decide which slots to measure. Template col
 
 The CLI never follows redirects. It retries only HTTP `429` and `503` responses, with at most three attempts total per request. If a `Retry-After` value is not a finite number of seconds between 0 and 8, the request fails without another attempt.
 
+## Compare signal profiles
+
+Use this optional test when several checkpoints share a tokenizer and you can run two known references under equivalent conditions. Start with the count comparison. If you cannot establish compatibility, leave the tie unresolved.
+
+### Before collecting
+
+Verify authorization, request cost and rate limits for all three endpoints. Confirm they use the same token vocabulary and byte boundaries, chat rendering, system messages, normalization and sampling configuration. Hidden instructions, caching, routing, fine-tuning, hardware and quantization can change predictions. Match output cannot separate their effects. A shared vocabulary size or similar token count alone is insufficient.
+
+The endpoint must accept chat completions at temperature zero with `logprobs` and `top_logprobs=5`. Each returned alternative must provide exact token bytes. The CLI refuses missing byte data, duplicate sequences, malformed probabilities or unsupported response shapes. It never infers bytes from token text.
+
+### Capture three profiles
+
+Run `identify signals --help` first. Configure the environment for the target as described above. On a POSIX shell, restrict permissions on new files and use a fresh directory.
+
+```sh
+umask 077
+identify signals > target.json
+```
+
+Check the exit status before continuing. Change the environment to reference A and run `identify signals > a.json`. Change it to reference B and run `identify signals > b.json`. Configure each endpoint separately, including its credential if needed. Avoid overwriting existing files.
+
+Each invocation sends 64 single-user [prefixes](../eval/replication_prefixes.json) from the blind list with one output token, then 12 [questions](../eval/replication_questions.json) with up to 64 output tokens each. These use the code, instruction, knowledge and consistency categories. The CLI sends the question directly in a chat message. A complete three-profile comparison takes 228 logical requests. Retries can increase usage. Each run takes at least about four minutes at the default pacing. The same retry rules as count collection apply. The command writes a profile only after successful collection. A shell redirect can still leave an empty file on failure.
+
+The `identify.signals.v1` format contains the schema, `requests` (logical calls), `length_stops` (truncated behavior responses), `p` (ordered token hex and log probability pairs) and `b` (12 binary checks). Length stops and empty answers earn zero. The checks include exact responses, case folding and Python expression structure. The checker parses expressions without executing them. The format omits the endpoint URL, model ID, credentials, request text and full response messages. **Hex is reversible.** Token alternatives can expose content. Keep the three profiles local and access-controlled.
+
+### Compare locally
+
+Only after verifying compatibility, run
+
+```sh
+identify match target.json a.json b.json --compatible > comparison.json
+```
+
+This comparison makes no network calls. It validates the three profiles, each limited to 4 MiB. The flag records your assessment of conditions the program cannot infer. The file alone cannot verify how the profiles were collected or whether their ordering was preserved.
+
+For each prefix, the comparison intersects all three sets of exact token bytes. It places remaining probability mass in one other category. This avoids assigning zero probability to unreported alternatives, but hides differences inside the pooled category. Each distribution must retain at least 1% shared mass. At least 32 of 64 prefixes must be comparable.
+
+The `identify.signal-comparison.v1` result contains these fields alongside the schema.
+
+| Field | Interpretation |
+| --- | --- |
+| `used` | Comparable prefixes, or zero when the evidence threshold fails |
+| `probability` | Mean Jensen–Shannon divergence in bits for A and B |
+| `behavior` | Fraction of the 12 answer checks that disagree with each reference |
+| `combined` | Arithmetic mean of the two distances per reference |
+| `votes` | Eight-prefix blocks supporting the overall winner, out of eight |
+| `nearest` | A or B only on a strict lead with at least six supporting blocks, otherwise null |
+
+Lower distances mean closer observations. Each block needs four usable prefixes and reuses the same behavior checks. Missing and tied blocks do not vote. If evidence is insufficient, all distance arrays are null. The output contains no token alternatives. Treat it as a relative comparison. Even when both references are poor, one can be closer.
+
+### What was measured
+
+The [first local study](../eval/results/2026-12-23-study.md) failed to improve on tokenizer matching. The [separate replication](../eval/results/2026-12-23-replication.md) correctly matched two known snapshots and rejected one unknown, with no advantage over probability alone. Those experiments used raw completions, controlled rendering and exact replay conditions. The chat command does not apply the lab rejection threshold or report an identity probability. The two protocols are not interchangeable.
+
 ## Read a report
 
 `identify report a.json` ranks tokenizer groups using the observed counts and the reference data. The baseline count is `counts[0]`. For each measured slot, the report subtracts that baseline from the raw count before comparing it with the reference.

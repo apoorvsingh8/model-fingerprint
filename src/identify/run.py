@@ -117,13 +117,14 @@ class Endpoint:
         return self._measure(fields)
 
     def _measure(self, fields):
-        payload = json.dumps({
-            "model": self.model,
-            **fields,
-            "max_tokens": 1,
-            "stream": False,
-            "temperature": 0,
-        }).encode("ascii")
+        response = self.chat({**fields, "max_tokens": 1, "stream": False, "temperature": 0})
+        count = response["usage"]["prompt_tokens"]
+        if type(count) is not int or not 0 <= count <= 1_000_000_000:
+            raise ValueError
+        return count
+
+    def chat(self, fields):
+        payload = json.dumps({**fields, "model": self.model}, allow_nan=False).encode("ascii")
         for attempt in range(MAX_ATTEMPTS):
             wait = self.next_request - time.monotonic()
             if wait > 0:
@@ -137,10 +138,7 @@ class Endpoint:
                     raw = response.read(RESPONSE_LIMIT + 1)
                     if len(raw) > RESPONSE_LIMIT:
                         raise ValueError
-                    count = parse_json(raw)["usage"]["prompt_tokens"]
-                    if type(count) is not int or not 0 <= count <= 1_000_000_000:
-                        raise ValueError
-                    return count
+                    return parse_json(raw)
                 if response.status not in (429, 503) or attempt + 1 == MAX_ATTEMPTS:
                     raise ValueError
                 delay = MIN_INTERVAL * 2 ** attempt
@@ -208,12 +206,61 @@ def run(argv):
     return 0
 
 
+def signal_command(args):
+    from pathlib import Path
+
+    if args[1:] in (["--help"], ["-h"]):
+        print("identify signals    76 logical chat requests to an authorized endpoint, plus possible retries")
+        print("identify match TARGET A B --compatible    offline comparison of local profiles")
+        print("Confirm identical token bytes, prompt rendering, generation settings and tokenizer vocabulary.")
+        print("Profiles contain recoverable token alternatives. Keep them local.")
+        return 0
+    if args == ["signals"]:
+        from .signals import collect as collect_signals
+        if resources.files("identify").joinpath("behavior.py").is_file():
+            from .behavior import score
+            root = resources.files("identify").joinpath("data")
+        else:
+            from eval.behavior import score
+            root = Path(__file__).resolve().parents[2] / "eval"
+        prefixes = parse_json(root.joinpath("replication_prefixes.json").read_bytes())["blind"]
+        items = parse_json(root.joinpath("replication_questions.json").read_bytes())
+        result = collect_signals(Endpoint(), prefixes, [x for i, x in enumerate(items) if i // 3 % 2], score)
+    elif args[0] == "match":
+        from .signal_match import compare
+        if resources.files("identify").joinpath("matched.py").is_file():
+            from .matched import distances
+        else:
+            from eval.matched import distances
+        parser = Parser(prog="identify match", add_help=False, allow_abbrev=False)
+        parser.add_argument("files", nargs=3)
+        parser.add_argument("--compatible", action="store_true", required=True)
+        opts = parser.parse_args(args[1:])
+        profiles = []
+        for name in opts.files:
+            path = Path(name)
+            if not path.is_file():
+                raise ValueError
+            with path.open("rb") as stream:
+                raw = stream.read(4 * RESPONSE_LIMIT + 1)
+            if len(raw) > 4 * RESPONSE_LIMIT:
+                raise ValueError
+            profiles.append(parse_json(raw))
+        result = compare(*profiles, compatible=opts.compatible, distances=distances)
+    else:
+        raise ValueError
+    print(json.dumps(result, separators=(",", ":"), allow_nan=False))
+    return 0
+
+
 def main(argv=None):
     args = list(sys.argv[1:] if argv is None else argv)
     try:
         if args in (["--help"], ["-h"]):
-            print("Usage: identify run [options] | compare A.json B.json | drift baseline.json | report results.json\nOnly run and drift contact your configured endpoint. Use identify run --help for options.\nhttps://github.com/apoorvsingh8/model-fingerprint")
+            print("Usage: identify run [options] | compare A.json B.json | drift baseline.json | report results.json\nAdditional commands: signals | match TARGET A B --compatible. Only run, drift and signals contact your configured endpoint. Use identify run --help for options.\nhttps://github.com/apoorvsingh8/model-fingerprint")
             return 0
+        if args and args[0] in ("signals", "match"):
+            return signal_command(args)
         if args[:1] == ["run"]:
             return run(args[1:])
         if args and args[0] in ("compare", "drift", "report"):

@@ -1,6 +1,6 @@
 from math import exp, fsum, isfinite
 
-from eval.probability import compare
+from .probability import compare
 
 
 def _validate_bundle(bundle):

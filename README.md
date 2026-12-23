@@ -18,7 +18,7 @@ The browser uses only the counts for scoring. The script sends requests to the e
 
 ## Compare local runs
 
-Install the [local CLI](docs/cli.md) with Python 3.11 or later and `pipx install .` in this checkout. Set `OPENAI_BASE_URL`, `OPENAI_MODEL` and, when required, `OPENAI_API_KEY` through your environment. Only `run` and `drift` send requests.
+Install the [local CLI](docs/cli.md) with Python 3.11 or later and `pipx install .` in this checkout. Set `OPENAI_BASE_URL`, `OPENAI_MODEL` and, when required, `OPENAI_API_KEY` through your environment. `run`, `drift` and the optional `signals` command send requests.
 
 ```sh
 identify run > a.json
@@ -29,6 +29,10 @@ identify compare a.json b.json
 Use [Custom references](docs/custom-references.md) to import a local tokenizer file, an individual CLI result or a saved profile. Profiles stay in the current tab and score separately from built-in groups.
 
 Open **Compare CLI results** in the browser to inspect the individual files, print a report or export CSV and JSON. Saving a baseline is optional. A change in counts can reflect a different prompt format or a server update.
+
+## Compare models that share a tokenizer
+
+When you control two compatible references, [collect and compare their signal profiles](docs/cli.md#compare-signal-profiles) with a target. Each profile requires 76 chat requests before retries. Treat the files as sensitive. The offline comparison measures relative similarity and can abstain. It cannot tell whether an unlisted model is serving the requests.
 
 ## Interpret the results
 

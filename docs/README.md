@@ -4,6 +4,8 @@ Open the [Model Fingerprint guide](../site/docs/index.html) for the end-to-end w
 
 See [Local CLI and drift checks](cli.md) to collect, compare and export two runs.
 
+See [Signal profiles](cli.md#compare-signal-profiles) to compare a target with two compatible references using token probabilities and answer checks.
+
 See [Adaptive Python](adaptive.md) for early stopping, report replay and the measured cost comparison.
 
 See [Compare chat templates](chat-templates.md) for a separate test of conversation formatting, tool definitions and assistant continuations. The [paired evaluation](../eval/results/2026-12-23-templates.md) compares controlled and public results.
