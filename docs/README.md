@@ -2,6 +2,8 @@
 
 Open the [Model Fingerprint guide](../site/docs/index.html) for the end-to-end workflow. If the guide is unavailable in your checkout, run `./build.sh` from the repository root with Node.js 24 and Python 3 installed.
 
+See [Local CLI and drift checks](cli.md) to collect, compare and export two runs.
+
 See [Adaptive Python](adaptive.md) for early stopping, report replay and the measured cost comparison.
 
 See [Compare chat templates](chat-templates.md) for a separate test of conversation formatting, tool definitions and assistant continuations. The [paired evaluation](../eval/results/2026-12-23-templates.md) compares controlled and public results.

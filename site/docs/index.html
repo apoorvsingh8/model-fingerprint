@@ -13,7 +13,7 @@
 <aside><details open id="toc"><summary>In this guide</summary>
 <small>Get started</small>
 <a href="#overview">Overview</a><a href="#quickstart">Run your first test</a>
-<a href="#adaptive">Run Adaptive Python</a>
+<a href="#adaptive">Run Adaptive Python</a><a href="#cli">Compare local runs</a>
 <a href="#manual">Use your own client</a><a href="#inputs">Paste or restore results</a>
 <small>Interpret a test</small>
 <a href="#method">How counts work</a><a href="#example">Interactive example</a>
@@ -68,6 +68,103 @@ unset API_KEY</code></pre>
 <h3>Measured request counts</h3>
 <p>Across six evaluation pairs, adaptive runs averaged 11 requests versus 13 for fixed runs. Across all 12 pairs, the averages were 10.5 versus 13. Both methods returned the expected group or abstention in each pair. We used one set across four previously tested checkpoints. Repeats are not independent evidence, so these results cannot predict savings or accuracy elsewhere.</p>
 </article>
+<article id="cli">
+  <h2>Compare local runs</h2>
+  <p>Save a baseline and a current run, then compare their token counts locally. A result of <strong>no change</strong> means the measurements agree. It cannot establish that both runs used the same model.</p>
+
+  <h3>Install and configure</h3>
+  <p>Use Python 3.11 or later with pipx. From a checkout of the <a href="https://github.com/apoorvsingh8/model-fingerprint" rel="noreferrer">public repository</a>, run the following command.</p>
+  <pre><code>pipx install .</code></pre>
+  <p>Use only endpoints you are authorized to test. Set these environment variables in the shell where you run <code>identify</code>.</p>
+  <dl>
+    <dt><code>OPENAI_BASE_URL</code></dt>
+    <dd>Use an HTTPS base URL ending in <code>/v1</code>. HTTP is allowed only for a loopback address.</dd>
+    <dt><code>OPENAI_MODEL</code></dt>
+    <dd>Set the model identifier accepted by the endpoint.</dd>
+    <dt><code>OPENAI_API_KEY</code> (optional)</dt>
+    <dd>If the endpoint requires authentication, supply the key through the environment. Keep it out of commands and result files.</dd>
+  </dl>
+
+  <h3>Collect and compare</h3>
+  <p>Save the first run as <code>a.json</code>. When you want to check for changes, repeat the run with the same set and collection options to create <code>b.json</code>.</p>
+  <pre><code>identify run --set 4 &gt; a.json
+identify run --set 4 &gt; b.json
+identify compare a.json b.json</code></pre>
+  <p>To inspect the saved baseline locally, run</p>
+  <pre><code>identify report a.json</code></pre>
+  <p>To collect a fresh run and compare it with the saved baseline in one step, run</p>
+  <pre><code>identify drift a.json</code></pre>
+  <p>Only <code>run</code> and <code>drift</code> contact the model service. <code>compare</code> and <code>report</code> read local files. The JSON printed by <code>drift</code> is a wrapper. Its <code>current</code> field contains the new result row. For the browser, use individual run files such as <code>a.json</code> and <code>b.json</code>, or save the <code>current</code> object by itself.</p>
+
+  <h3>Choose a set and estimate requests</h3>
+  <p>Set numbers are zero-based, from <code>0</code> through <code>49</code>. The default is <code>4</code>.</p>
+  <table>
+    <caption>Requests per run before retries</caption>
+    <thead>
+      <tr><th scope="col">Collection option</th><th scope="col">Requests</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Full run (default)</th><td>13</td></tr>
+      <tr><th scope="row"><code>--adaptive</code></th><td>5–13</td></tr>
+      <tr><th scope="row"><code>--templates</code></th><td>8 extra</td></tr>
+      <tr><th scope="row"><code>--templates --tools</code></th><td>2 extra beyond templates</td></tr>
+      <tr><th scope="row"><code>--templates --prefill</code></th><td>2 extra beyond templates</td></tr>
+    </tbody>
+  </table>
+  <p>Each request sets <code>max_tokens</code> to <code>1</code>. Requests run one at a time, at least 3.5 seconds apart. Retries are bounded and can increase the request count and elapsed time.</p>
+
+  <h3>Use the browser</h3>
+  <p>In the <strong>Compare CLI results</strong> panel, load the individual baseline file into <strong>A</strong> and the current file into <strong>B</strong>. Keep that order when interpreting changes.</p>
+  <ul>
+    <li>Choose <strong>Save A</strong> to replace the single saved baseline. Use <strong>Load saved A</strong> to reopen it and <strong>Delete saved A</strong> to remove it. Clearing the inputs leaves that saved copy in place.</li>
+    <li>Saved baselines use browser local storage. Other pages on the same origin (scheme, host, and port) can read them in the same browser profile. Clearing site data can erase them.</li>
+    <li>Export a JSON bundle to keep the comparison together. Use individual run JSON files for the A and B inputs and CLI commands. A bundle is a separate format.</li>
+    <li>Export CSV for a spreadsheet, or use <strong>Print</strong> for a printable copy.</li>
+  </ul>
+
+  <h3>Interpret the comparison</h3>
+  <ol>
+    <li>Different sets or collection options give <strong>insufficient evidence</strong>. Repeat the collection with matching settings.</li>
+    <li>For comparable runs, a confirmed difference in raw counts gives <strong>review recommended</strong>. This includes the baseline, any slot measured in both runs, and measured template counts. Different adaptive masks also trigger review. A mask records which slots were measured.</li>
+    <li>If a template’s <code>user</code> and <code>repeat</code> counts disagree, or a run has fewer than 9 exact tokenizer matches, the result is <strong>insufficient evidence</strong> unless a count or adaptive mask changed between comparable runs.</li>
+    <li>Equal measurements with stable repeats and sufficient evidence give <strong>no change</strong>.</li>
+  </ol>
+  <p>A change can reflect how the service formats messages or reports token usage. Review the endpoint configuration and repeat the measurements before drawing conclusions about the model.</p>
+
+  <table>
+    <caption>CLI exit codes</caption>
+    <thead>
+      <tr><th scope="col">Code</th><th scope="col">Meaning</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row"><code>0</code></th><td>Success or no change</td></tr>
+      <tr><th scope="row"><code>1</code></th><td>Input, connection or measurement failure</td></tr>
+      <tr><th scope="row"><code>2</code></th><td>Review recommended</td></tr>
+      <tr><th scope="row"><code>3</code></th><td>Insufficient evidence</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Check an individual result file</h3>
+  <p>Each file must contain one JSON object. The CLI reads regular files up to 64 KiB. Only the fields listed below are allowed, including inside template objects. Every raw count must be an integer from <code>0</code> through <code>1000000000</code>, inclusive. Booleans do not count as integers.</p>
+  <dl>
+    <dt><code>version</code></dt>
+    <dd>Required. The integer <code>1</code>.</dd>
+    <dt><code>reference</code></dt>
+    <dd>Required. A string equal to the installed reference data’s <code>ref.version</code>.</dd>
+    <dt><code>set</code></dt>
+    <dd>Required. An integer from <code>0</code> through <code>49</code>.</dd>
+    <dt><code>counts</code></dt>
+    <dd>Required. An array of exactly 13 entries. The first is the raw baseline count, followed by 12 raw counts in slot order. The baseline must always be an integer.</dd>
+    <dt><code>adaptive</code></dt>
+    <dd>Optional. If present, its only valid value is <code>true</code>. Unobserved slots must be <code>null</code>, and the adaptive planner must verify the pattern of measured and unobserved slots. Omit this field for a full run, where every slot must contain a count.</dd>
+    <dt><code>templates</code></dt>
+    <dd>Optional. An array of exactly two variant objects. Each must contain exactly six fields. <code>user</code>, <code>system</code>, <code>multi</code>, and <code>repeat</code> hold raw counts. For each of <code>prefill</code> and <code>tools</code>, both variants must supply raw counts or both must supply <code>null</code> when unmeasured.</dd>
+  </dl>
+
+  <h3>How tokenizer groups are ranked</h3>
+  <p>Each entry in <code>ref.groups</code> has a <code>name</code> and a <code>values</code> array. The 12 entries in <code>ref.sets[set]</code> are indices into each group’s <code>values</code> array, in slot order.</p>
+  <p>For each measured slot, subtract the run’s baseline from the raw count and compare the difference with the indexed reference value. Rank groups by most exact matches, then by smallest sum of absolute errors, then by their original order in <code>ref.groups</code>. Return the leading group only if it has at least 9 exact matches. A group match describes tokenizer behavior and cannot identify a model on its own.</p>
+</article>
 <article id="manual"><h2>Use your own client</h2>
 <p>Generate or restore a set, select Bash or Python, then expand <strong>Use your own client</strong>. The tool lists 13 JSON strings in request order. Decode each once. The surrounding JSON quotes delimit the string and are excluded from the message. Preserve newlines, combining accents and leading or trailing spaces.</p>
 <h3>1. Establish the baseline</h3>
@@ -100,7 +197,7 @@ unset API_KEY</code></pre>
 <p><code>v1</code> describes the line format. The set ID combines the reference version and a zero-based index. The line selects its own set even after a reload. Keep the labels in order from <code>base</code> through <code>p12</code> and supply whole, nonnegative counts. These are raw counts before subtraction.</p>
 <h3>JSON responses</h3>
 <p>First select the original ID in <strong>Restore a set by ID</strong>. Paste a JSON array of 13 objects or consecutive response objects in the same order. An object containing only <code>{"usage":{"prompt_tokens":108}}</code> is enough for one entry. The field must be an integer, not a quoted string. Omit HTTP headers, log prefixes and streaming events.</p>
-<p>JSON contains no reliable set identifier. Choosing the wrong set can produce a plausible but meaningless ranking. The tool can restore IDs from the currently loaded reference only. Archive the <a href="../reference.json">reference JSON</a> with old results for independent replay.</p></article>
+<p>Raw API response JSON contains no reliable set identifier. CLI result files include the set and belong in the separate Compare CLI results panel. Choosing the wrong set can produce a plausible but meaningless ranking. The tool can restore IDs from the currently loaded reference only. Archive the <a href="../reference.json">reference JSON</a> with old results for independent replay.</p></article>
 <article id="method"><h2>How counts work</h2>
 <p>An endpoint can wrap a message in a chat template, add role labels or insert a fixed instruction. Comparing raw totals directly would mix those additions into the fingerprint. Instead, measure the change from an empty wrapper.</p>
 <pre><code>prefix = "Repeat after me: «"
@@ -219,12 +316,12 @@ print("Lead", rows[0][0] - rows[1][0])</code></pre>
 <p>Run it with Python 3. Expect Qwen4 first with 12 exact and zero error. Qwen 3.5 / 3.6 has nine exact and eight total error. The lead is three. To replay a different run, check the version, change the index and replace the full list of counts.</p></article>
 <article id="privacy"><h2>Privacy and cost</h2>
 <p>The page loads static files from this site. It does not submit your model ID, key or pasted results to a matching service. Selecting a set or running the example makes no model requests. A normal page visit can still appear in web access logs.</p>
-<p>Only the script you run contacts the configured model endpoint. That provider receives the authorization header, model ID and prompts and may retain request metadata. Use a trusted endpoint and a limited key. Never paste keys, shell history, authorization headers or full diagnostic logs into the tool. Prefer the counts-only result line over raw responses containing private metadata.</p>
+<p>Only local scripts and the CLI’s run and drift commands contact the configured model endpoint. That provider receives the authorization header, model ID and prompts and may retain request metadata. Use a trusted endpoint and a limited key. Never paste keys, shell history, authorization headers or full diagnostic logs into the tool. Prefer the counts-only result line over raw responses containing private metadata.</p>
 <p>A fixed run uses 13 requests and Adaptive Python uses 5–13. The optional template comparison uses 8–12 additional requests. Your provider may bill each request. Each asks for at most one output token. Input accounting includes repeated wrapper and template tokens. Sum the measured raw prompt counts for reported input volume. Actual prices and caching policies depend on the provider. Retries add attempts. Browser history restoration and the system clipboard may retain pasted text, so handle it accordingly.</p></article>
 <article id="trouble"><h2>Troubleshooting</h2>
 <h3>401, 403 or model access denied</h3><p>Check the host, account, key validity and exact model ID against the provider’s instructions. Clear stale environment variables. Confirm that the key allows the requested route. Avoid printing the key while debugging.</p>
 <h3>404, 400 or unsupported parameter</h3><p>Check for a repeated version path or an extra chat suffix. Some providers reject temperature, require a different output-limit field or use a different response format. Use a custom client with equivalent settings throughout. If prompt counts are unavailable, the test cannot run reliably.</p>
-<h3>429, timeout or partial results</h3><p>The scripts wait 3.5 seconds between calls, retry an HTTP 429 once after five seconds and use a 120-second timeout per attempt. If the provider requires a longer wait, follow its limit. Save the ID, slow down the client and rerun the full set. Never fill gaps with estimates.</p>
+<h3>429, timeout or partial results</h3><p>The generated Bash and fixed Python scripts wait 3.5 seconds between calls, retry an HTTP 429 once after five seconds and use a 120-second timeout per attempt. If the provider requires a longer wait, follow its limit. Save the ID, slow down the client and rerun the full set. Never fill gaps with estimates.</p>
 <h3>Missing usage or malformed data</h3><p>Disable streaming. Check one successful response for <code>usage.prompt_tokens</code>. For a fixed run, verify that the baseline is first and all twelve probes are present. For adaptive results, preserve the original order and omit no fields. Use the input count even if the model returned an empty answer. Avoid total token counts and strings containing numbers.</p>
 <h3>Unknown set or unexpected ranking</h3><p>Verify the ID, reference version and order. Check whether the editor changed Unicode accents or whitespace. If every difference appears shifted by the same amount, repeat the baseline. If the baseline varies, investigate prompt injection by middleware, routing and template changes before trusting the result.</p>
 <h3>Script or copy button fails</h3><p>Save the script as plain text and run it in a terminal with the selected interpreter. Check that required programs are installed. If clipboard permission is unavailable, select the code and copy it manually. If the reference fails to load, reload the page and check that the reference link opens.</p>

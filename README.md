@@ -16,6 +16,18 @@ Model Fingerprint is a static web app that compares token counts from a model en
 
 The browser uses only the counts for scoring. The script sends requests to the endpoint you configure. Keep your API key out of the browser input, issues, and shared logs.
 
+## Compare local runs
+
+Install the [local CLI](docs/cli.md) with Python 3.11 or later and `pipx install .` in this checkout. Set `OPENAI_BASE_URL`, `OPENAI_MODEL` and, when required, `OPENAI_API_KEY` through your environment. Only `run` and `drift` send requests.
+
+```sh
+identify run > a.json
+identify run > b.json
+identify compare a.json b.json
+```
+
+Open **Compare CLI results** in the browser to inspect the individual files, print a report or export CSV and JSON. Saving a baseline is optional. A change in counts can reflect a different prompt format or a server update.
+
 ## Interpret the results
 
 A close match means the observed counts resemble a reference pattern. Different models can share a tokenizer, and endpoint behavior can affect reported counts. A match does not establish model identity. This baseline makes no accuracy claim.
@@ -48,7 +60,7 @@ The site build requires Node.js 24 and Python 3. Run from the repository root.
 node --test tests/*.test.mjs
 ```
 
-Open [the guide](site/docs/index.html) after building. The generated scripts are the supported way to collect counts. The local fixture commands are separate from the browser workflow.
+Open [the guide](site/docs/index.html) after building. Use generated scripts or the CLI to collect counts. The local fixture commands are separate from the browser workflow.
 
 ## Project information
 

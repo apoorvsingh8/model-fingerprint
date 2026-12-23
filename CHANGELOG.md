@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.4.0
+
+- Added a local Python CLI for fixed and adaptive measurements, paired chat templates, offline reports, comparisons and fresh drift checks.
+- Added browser imports of individual CLI results, an optional saved baseline, JSON and CSV exports, and print layouts.
+- Added checks for incompatible probe sets, missing measurements, unstable controls and changed counts. Matching counts alone cannot establish model identity.
+
 ## v0.3.0
 
 - Added an optional chat template comparison with a local Python script. It checks both message structure and repeatability. Tool definitions and assistant continuations are opt-in.

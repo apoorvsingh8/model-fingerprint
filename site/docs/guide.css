@@ -34,3 +34,7 @@ td,th{padding:10px 8px;font-size:14px;vertical-align:top;overflow-wrap:anywhere}
 footer{display:flex;justify-content:space-between;gap:16px;margin-top:40px;border-top:1px solid var(--line);padding-top:25px}footer a{margin:0}
 @media(max-width:850px){.layout{display:block}aside{position:static;max-height:none;padding:0;border-bottom:1px solid var(--line)}aside summary{display:list-item}aside details[open]{padding-bottom:16px}main{padding-top:26px}}
 @media(max-width:550px){.paths{grid-template-columns:1fr;gap:10px}.paths a{padding:12px}.lead{font-size:16px}h2{font-size:24px}.lab{padding:12px}td,th{font-size:12px;padding:8px 3px}.lab th:first-child{width:38%}nav,footer{font-size:13px}select{font-size:13px}pre{font-size:12px}#directory summary span{float:none;display:block}}
+#cli dd{margin:4px 0 14px;color:var(--muted)}
+#cli dt{font-weight:600}
+#cli caption{text-align:left;font-weight:600;margin:16px 0 6px}
+#cli table{table-layout:fixed;overflow-wrap:anywhere}
