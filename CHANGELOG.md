@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.5.0
 
 - Added an optional browser playground for side-by-side token IDs, boundaries and counts across three pinned tokenizers.
 - Compared 741 pairs of base vocabularies and documented the difference between shared token IDs and model ancestry.
