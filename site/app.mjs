@@ -1,97 +1,231 @@
-import {parse,rank} from './matcher.mjs'
+import {parse, rank} from './matcher.mjs'
 import {generate} from './scripts.mjs'
-const $=id=>document.getElementById(id)
-const element=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text})
-const options=$('sets')
-let ref, scripts, lang='bash', line=''
-document.documentElement.dataset.theme='dark'
-const media=matchMedia('(prefers-color-scheme: light)')
-function theme(){document.documentElement.dataset.theme=media.matches?'light':'dark'}
+import {generateAdaptive} from './adaptive-script.mjs'
+import {parseAdaptive, evidence} from './report.mjs'
+
+const $ = id => document.getElementById(id)
+const element = (tag, text = '') => Object.assign(document.createElement(tag), {textContent: text})
+const options = $('sets')
+const languages = ['bash', 'python', 'adaptive']
+const classicNote = $('modeNote').textContent.trim() ||
+  'Set BASE_URL (ending in /v1), MODEL and API_KEY, or enter the key when prompted. Save the script and run it with bash or python3. Allow at least 45 seconds.'
+const adaptiveNote = 'Save the script and run it locally with python3. It uses only prompt token counts to choose probes and can stop early after 5–13 requests, including the baseline. Set BASE_URL to an HTTPS endpoint ending in /v1. HTTP is allowed only for a literal loopback IP address. Set MODEL and supply API_KEY or enter the key at the hidden prompt.'
+
+let ref
+let scripts
+let currentIndex = -1
+let lang = 'bash'
+let line = ''
+
+const media = matchMedia('(prefers-color-scheme: light)')
+function theme() {
+  document.documentElement.dataset.theme = media.matches ? 'light' : 'dark'
+}
 theme()
-media.addEventListener('change',theme)
-function clear(){
- $('error').textContent=''
- $('results').hidden=$('line').hidden=true
+media.addEventListener('change', theme)
+
+function clear() {
+  $('error').textContent = ''
+  $('results').hidden = $('line').hidden = true
+  line = ''
 }
-function show(index){
- $("pending").hidden=index>=0
- options.selectedIndex=index+1
- $('run').hidden=index<0
- if(index<0)return
- scripts=generate(ref,index)
- $('script').textContent=scripts[lang]
- $('manual').textContent=scripts.prompts.map(s=>JSON.stringify(s)).join('\n')
-}
-function choose(i){
- clear()
- show(i)
- $('run').scrollIntoView({block:'nearest'})
-}
-function copy(id,get){
- const button=$(id)
- button.onclick=async()=>{
-  const label=button.textContent
-  try{
-   await navigator.clipboard.writeText(get())
-   button.textContent='Copied'
-   setTimeout(()=>button.textContent=label,1400)
-  }catch{$('error').textContent='Clipboard unavailable. Select the text and copy manually.'}
- }
-}
-copy('copy',()=>scripts[lang])
-copy('line',()=>line)
-for(const name of ['python','bash'])$(name).onclick=()=>{
- $(lang).setAttribute('aria-pressed','false')
- lang=name
- $(lang).setAttribute('aria-pressed','true')
- $('script').textContent=scripts[lang]
-}
-$('input').oninput=clear
-$('match').onclick=()=>{
- clear()
- try{
-  const {index,counts}=parse($('input').value,ref,options.value)
-  show(index)
-  const {verdict,rows,measured}=rank(ref,index,counts)
-  line='IDENTIFY v1 set='+options.value+' '+counts.map((n,i)=>(i?'p'+String(i).padStart(2,'0'):'base')+'='+n).join(' ')
-  const panel=$('results')
-  const title=element('h2',verdict+(rows[0].score>=9?' · '+rows.filter(g=>g.score===rows[0].score&&g.error===rows[0].error).map(g=>g.name).join(' or '):''))
-  title.className=verdict==='Strong match'?'good':verdict==='Likely'?'warn':'bad'
-  panel.replaceChildren(title,element('p',rows[0].score<9?'The tokenizer may be missing or the endpoint may change its prompts.':'Models in one group share these counts. Compare context limits, knowledge cutoff, speed and style for more clues.'))
-  for(const [i,g] of rows.slice(0,5).entries()){
-   const d=element('details','')
-   const summary=element('summary',(i+1)+'. '+g.name+' ')
-   summary.append(element('span',g.score+'/12 exact · error '+g.error))
-   const table=element('table','')
-   const header=table.insertRow()
-   for(const label of ['Probe','Expected Δ','Measured Δ'])header.append(element('th',label))
-   measured.forEach((n,j)=>{
-    const tr=table.insertRow()
-    for(const v of [j+1,g.expected[j],n])tr.insertCell().textContent=v
-    tr.lastChild.className=n===g.expected[j]?'good':'warn'
-   })
-   d.append(summary,element('p',g.models.map(m=>m.repo).join(' · ')),table)
-   panel.append(d)
+
+function renderMode() {
+  const adaptive = lang === 'adaptive'
+  for (const name of languages) {
+    $(name).setAttribute('aria-pressed', String(name === lang))
   }
-  panel.hidden=$('line').hidden=false
-  panel.focus()
-  panel.scrollIntoView({block:'nearest'})
- }catch(e){$('error').textContent=e.message}
+  $('modeNote').textContent = adaptive ? adaptiveNote : classicNote
+  $('manualDetails').hidden = adaptive
+  if (currentIndex < 0) {
+    $('script').textContent = ''
+    return
+  }
+  $('script').textContent = adaptive ? generateAdaptive(ref, currentIndex) : scripts[lang]
 }
-try{
- const response=await fetch('./reference.json')
- if(!response.ok)throw Error()
- ref=await response.json()
- $('stats').textContent=ref.groups.length+' groups · '+ref.groups.flatMap(g=>g.models).length+' models'
- ref.groups.forEach(g=>{
-  $('families').append(element('strong',g.name),element('p',g.models.map(m=>m.repo+' ('+m.vocab.toLocaleString()+')').join(' · ')))
- })
- ref.sets.forEach((_,i)=>options.add(new Option(ref.version+'-'+i,ref.version+'-'+i)))
- options.onchange=()=>choose(options.selectedIndex-1)
- $('generate').onclick=()=>{
-  let i
-  do{i=Math.floor(Math.random()*ref.sets.length)}while(i===options.selectedIndex-1)
-  choose(i)
- }
- $('match').disabled=$('generate').disabled=false
-}catch{$('error').textContent='Reference data unavailable. Reload to try again.'}
+
+function show(index) {
+  currentIndex = index
+  $('pending').hidden = index >= 0
+  options.selectedIndex = index + 1
+  $('run').hidden = index < 0
+  scripts = index >= 0 ? generate(ref, index) : null
+  $('manual').textContent = scripts ? scripts.prompts.map(s => JSON.stringify(s)).join('\n') : ''
+  renderMode()
+}
+
+function choose(index) {
+  clear()
+  show(index)
+  if (index >= 0) $('run').scrollIntoView({block: 'nearest'})
+}
+
+function copy(id, get) {
+  const button = $(id)
+  const label = button.textContent
+  let timer
+  button.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(get())
+      clearTimeout(timer)
+      button.textContent = 'Copied'
+      timer = setTimeout(() => { button.textContent = label }, 1400)
+    } catch {
+      $('error').textContent = 'Clipboard unavailable. Select the text and copy manually.'
+    }
+  }
+}
+
+copy('copy', () => $('script').textContent)
+copy('line', () => line)
+for (const name of languages) {
+  $(name).onclick = () => {
+    lang = name
+    renderMode()
+  }
+}
+renderMode()
+
+function renderClassic(input, panel) {
+  const {index, counts} = parse(input, ref, options.value)
+  if (lang === 'adaptive') lang = 'python'
+  show(index)
+  const {verdict, rows, measured} = rank(ref, index, counts)
+  line = 'IDENTIFY v1 set=' + options.value + ' ' + counts.map((n, i) =>
+    (i ? 'p' + String(i).padStart(2, '0') : 'base') + '=' + n
+  ).join(' ')
+  const best = rows[0]
+  const leaders = rows.filter(g => g.score === best.score && g.error === best.error)
+  const title = element('h2', verdict + (best.score >= 9 ? ' · ' + leaders.map(g => g.name).join(' or ') : ''))
+  title.className = verdict === 'Strong match' ? 'good' : verdict === 'Likely' ? 'warn' : 'bad'
+  panel.replaceChildren(title, element('p', best.score < 9
+    ? 'The tokenizer may be missing or the endpoint may change its prompts.'
+    : 'Models in one group share these counts. Compare context limits, knowledge cutoff, speed and style for more clues.'))
+  for (const [i, g] of rows.slice(0, 5).entries()) {
+    const d = element('details')
+    const summary = element('summary', (i + 1) + '. ' + g.name + ' ')
+    summary.append(element('span', g.score + '/12 exact · error ' + g.error))
+    const table = element('table')
+    const header = table.insertRow()
+    for (const label of ['Probe', 'Expected Δ', 'Measured Δ']) header.append(element('th', label))
+    measured.forEach((n, j) => {
+      const tr = table.insertRow()
+      for (const v of [j + 1, g.expected[j], n]) tr.insertCell().textContent = v
+      tr.lastChild.className = n === g.expected[j] ? 'good' : 'warn'
+    })
+    d.append(summary, element('p', g.models.map(m => m.repo).join(' · ')), table)
+    panel.append(d)
+  }
+}
+
+function candidateTable(rows, observed) {
+  const table = element('table')
+  table.append(element('caption', 'Candidate comparison'))
+  const header = table.createTHead().insertRow()
+  for (const label of ['Group', 'Exact / observed', 'Total absolute error', 'Upper bound (exact out of 12)']) {
+    const cell = element('th', label)
+    cell.scope = 'col'
+    header.append(cell)
+  }
+  const body = table.createTBody()
+  for (const row of rows) {
+    const tr = body.insertRow()
+    const name = element('th', row.name)
+    name.scope = 'row'
+    tr.append(name)
+    for (const value of [row.exact + '/' + observed, row.error, row.upper]) {
+      tr.insertCell().textContent = value
+    }
+  }
+  return table
+}
+
+function renderAdaptive(input, panel) {
+  const parsed = parseAdaptive(input, ref)
+  const report = evidence(ref, parsed)
+  lang = 'adaptive'
+  show(parsed.index)
+  line = input.trim()
+
+  const tied = report.ties.length > 1
+  let heading = 'No good match'
+  if (report.status === 'matched') {
+    heading = tied ? 'Tied tokenizer groups · ' + report.ties.join(' or ') : 'Matched tokenizer group · ' + report.leader
+  }
+  const title = element('h2', heading)
+  title.className = report.status === 'unknown' ? 'bad' : tied ? 'warn' : 'good'
+  const coverage = report.partial ? 'Partial probe evidence' : 'Complete probe evidence'
+  const rows = report.rows.filter((row, index) => index < 5 || report.ties.includes(row.name))
+  const comparison = element('div')
+  comparison.className = 'comparison'
+  comparison.tabIndex = 0
+  comparison.setAttribute('role', 'region')
+  comparison.setAttribute('aria-label', 'Candidate comparison')
+  comparison.append(candidateTable(rows, report.observed))
+  panel.replaceChildren(title,
+    element('p', `${coverage} · ${report.observed}/12 probes observed · ${report.requests} requests including the baseline`),
+    comparison)
+
+  if (report.partial) panel.append(element('p', 'Only observed probes contribute to the ranking. The upper bound assumes every remaining probe matches.'))
+  const signals = element('dl')
+  for (const signal of report.signals) {
+    signals.append(element('dt', signal.name + ' · ' + signal.state), element('dd', signal.detail))
+  }
+  panel.append(element('h3', 'Evidence by signal'), signals)
+
+  const unknowns = element('ul')
+  for (const item of report.unknowns) unknowns.append(element('li', item))
+  panel.append(element('h3', 'Outstanding unknowns'), unknowns)
+
+  const models = element('dl')
+  for (const row of rows) {
+    models.append(element('dt', row.name), element('dd', row.models.join(' · ')))
+  }
+  panel.append(element('h3', 'Reference models by candidate group'), models)
+}
+
+$('input').oninput = clear
+$('match').onclick = () => {
+  clear()
+  try {
+    const input = $('input').value
+    const panel = $('results')
+    if (/^IDENTIFY\s+v2\b/.test(input.trimStart())) renderAdaptive(input, panel)
+    else renderClassic(input, panel)
+    panel.hidden = $('line').hidden = false
+    panel.focus()
+    panel.scrollIntoView({block: 'nearest'})
+  } catch (e) {
+    $('error').textContent = e.message
+  }
+}
+
+try {
+  const response = await fetch('./reference.json')
+  if (!response.ok) throw Error()
+  ref = await response.json()
+  $('stats').textContent = ref.groups.length + ' groups · ' + ref.groups.flatMap(g => g.models).length + ' models'
+  ref.groups.forEach(g => {
+    $('families').append(element('strong', g.name),
+      element('p', g.models.map(m => m.repo + ' (' + m.vocab.toLocaleString() + ')').join(' · ')))
+  })
+  ref.sets.forEach((_, i) => {
+    const id = ref.version + '-' + i
+    const option = element('option', id)
+    option.value = id
+    options.add(option)
+  })
+  options.onchange = () => choose(options.selectedIndex - 1)
+  $('generate').onclick = () => {
+    const count = ref.sets.length
+    let index = Math.floor(Math.random() * count)
+    if (count > 1 && currentIndex >= 0) {
+      index = (currentIndex + 1 + Math.floor(Math.random() * (count - 1))) % count
+    }
+    choose(index)
+  }
+  $('match').disabled = false
+  $('generate').disabled = ref.sets.length === 0
+} catch {
+  $('error').textContent = 'Reference data unavailable. Reload to try again.'
+}

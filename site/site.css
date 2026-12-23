@@ -10,3 +10,14 @@ textarea,pre{width:100%;background:var(--base);font:13px/1.6 ui-monospace,monosp
 @media(max-width:600px){main{padding-top:26px}.intro svg{display:none}.intro p{font-size:14px}section{padding:16px}.row{gap:10px}nav{height:54px}button{padding:10px}#stats{width:100%}td,th{padding:3px;font-size:12px}summary span{float:none;display:block}}
 
 nav .api{margin-left:16px}@media(max-width:460px){nav{font-size:12px}nav .api{margin-left:6px}nav img{width:32px}}
+
+#run .row>div{display:flex;gap:6px;flex-wrap:wrap}
+#results{overflow-wrap:anywhere}
+.comparison{overflow-x:auto}
+.comparison table{min-width:520px;font-variant-numeric:tabular-nums}
+.comparison caption,#results h3{text-align:left;font-weight:650;font-size:16px;margin:22px 0 8px}
+.comparison th,.comparison td{padding:10px 8px}
+.comparison thead{background:var(--elevated);font-size:13px}
+.comparison tr>:not(:first-child){text-align:right}
+#results dt{font-weight:600}
+#results dd{margin:2px 0 12px;color:var(--muted)}
