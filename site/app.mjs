@@ -1,7 +1,10 @@
+import {mountTemplates} from './template-panel.mjs'
 import {parse, rank} from './matcher.mjs'
 import {generate} from './scripts.mjs'
 import {generateAdaptive} from './adaptive-script.mjs'
 import {parseAdaptive, evidence} from './report.mjs'
+
+mountTemplates()
 
 const $ = id => document.getElementById(id)
 const element = (tag, text = '') => Object.assign(document.createElement(tag), {textContent: text})

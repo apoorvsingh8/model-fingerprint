@@ -5,7 +5,8 @@
     "files": {
       "tokenizer_config.json": "905ca410d792e6ac350c8b3047f49ea51ab5e9a2e83f054226a68cf458112d15",
       "tiktoken.model": "0962a705e31bbe4a227efd28017240ad97378a5aeb16ea0fa0b818048dda7315",
-      "tokenizer-compat/tokenizer.json": "acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e"
+      "tokenizer-compat/tokenizer.json": "acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e",
+      "tokenizer-compat/chat_template.jinja": "33d8fe1cbc49b3320af4afe54b00b9cb14dbf26745e2284fa601bbf46eb958e0"
     },
     "structure": "33a8cc452cf2820600a2753a68e06950a6fdb531cfa735f909828ecd6075b37f"
   },
@@ -14,7 +15,8 @@
     "revision": "4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa",
     "files": {
       "tokenizer.json": "c9dbee66967b58f31a7c27f723c3760da3526ccd0427578e8905b0abb0031c4d",
-      "tokenizer_config.json": "69a5398d64dd4b539c8dda2cd66a36397950241d6846acd3e24c75ef3586137f"
+      "tokenizer_config.json": "69a5398d64dd4b539c8dda2cd66a36397950241d6846acd3e24c75ef3586137f",
+      "chat_template.jinja": "ea996e9c9830d740c1527fbd51a3dd88ef2633bbfce9a6e969b2d617af5f5be3"
     },
     "structure": "28c50a9b2d531bea7181fd9f5003fc8830f68a8d0b690f7792369484ccd84592"
   },
@@ -41,7 +43,8 @@
     "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
     "files": {
       "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
-      "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8"
+      "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+      "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
     },
     "structure": "2718ff694d56d6a0aedae94c2e08d8e034bf763ae24a19c895fd75dda65e75aa"
   },
@@ -50,7 +53,8 @@
     "revision": "345d467b117d1fd5eda9b879a5988de9ae5f47a7",
     "files": {
       "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
-      "tokenizer_config.json": "a39230de929388c748904265340616449f3bdeeb324d99385c6243d0577f98ed"
+      "tokenizer_config.json": "a39230de929388c748904265340616449f3bdeeb324d99385c6243d0577f98ed",
+      "chat_template.jinja": "1b8361565cc35d47551d342214cff341c0f1a9685ce529c7ce31de0ed3616248"
     },
     "structure": "2718ff694d56d6a0aedae94c2e08d8e034bf763ae24a19c895fd75dda65e75aa"
   },
@@ -77,7 +81,8 @@
     "revision": "006f5dcd1393c3add266de40994ba96225e9689d",
     "files": {
       "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
-      "tokenizer_config.json": "9ddd255c19fe319c8d4e891163540382e9fbda99f394674f2a929efc47d57458"
+      "tokenizer_config.json": "9ddd255c19fe319c8d4e891163540382e9fbda99f394674f2a929efc47d57458",
+      "chat_template.jinja": "5816fce10444e03c2e9ee1ef8a4a1ea61ae7e69e438613f3b17b69d0426223a4"
     },
     "structure": "95040ede1bf78d08a071602d04def4304aa12f22b21ee2b9a51e544196468dad"
   },
@@ -86,7 +91,8 @@
     "revision": "afd8e498c87bda51c7ea8ec68ea2f7c066e6340b",
     "files": {
       "tokenizer.json": "172c9eb4beafc72601690da3ccfcede5c2e6806a8d5ec1fca33e22acea8023a4",
-      "tokenizer_config.json": "102f782a8bf57e53ad563d6327106df106016fc52c13c2fa62f34ad5acfb77ff"
+      "tokenizer_config.json": "102f782a8bf57e53ad563d6327106df106016fc52c13c2fa62f34ad5acfb77ff",
+      "chat_template.jinja": "93c6a232af67e2b3bc9218179ec3fea5176ec88b2a4a4fb66e51feb2ef63c0bd"
     },
     "structure": "758f8880d64e309631c677c126e78285c537a126b3943328a7fa8d2cf5dbcfdc"
   },
@@ -113,7 +119,8 @@
     "revision": "6422280d08bb8453a133c022ef110d6fdef41559",
     "files": {
       "tokenizer.json": "b76085f9923309d873994d444989f7eb6ec074b06f25b58f1e8d7b7741070949",
-      "tokenizer_config.json": "ecb7e794c04fa31aa6d8e0756457f5dc084b5443a30fad0d5abfb0ad770d8e91"
+      "tokenizer_config.json": "ecb7e794c04fa31aa6d8e0756457f5dc084b5443a30fad0d5abfb0ad770d8e91",
+      "chat_template.jinja": "cf12be1037dcb97b730227f70fb7a996c9b0ea5a153ae8d1b35472a8f2ef8fbd"
     },
     "structure": "0ced07d3491e81bcfa25e5840d47ab5c68027ab96ffdc72bb55f3b4884f79766"
   },
@@ -122,7 +129,8 @@
     "revision": "d1490ce9ce24d80866a4d7269f1b67fc0c07829f",
     "files": {
       "tokenizer.json": "2482d54bc351bc5f9ccc899ffd51b8d6cbe0fc1987e8a81a2d7c3670c0b666fc",
-      "tokenizer_config.json": "f722a8744e4c6769f7a80354a196ccee774a1f6e43bad15a9d9f948bdaa77c96"
+      "tokenizer_config.json": "f722a8744e4c6769f7a80354a196ccee774a1f6e43bad15a9d9f948bdaa77c96",
+      "chat_template.jinja": "eb227358842b16154743e5d1dfe5cc2862969627dd67af98da7374608aaf2ed2"
     },
     "structure": "cc4c6a62a7e8c07c57eccbe919c276fe0d60239fd6c71716e922d2c4608b6aae"
   },
@@ -131,7 +139,8 @@
     "revision": "602298b38fe326f77cfaa480a57cd0494aaf3bfb",
     "files": {
       "tokenizer.json": "11c08db21487c885d8c792180f0be237f6a261b89a46f128a6a80a3aa4bd1720",
-      "tokenizer_config.json": "9adb75efada72e6fc4cb654e2935fdd4e19a3b4968b15c305dc5a0f72e713d9e"
+      "tokenizer_config.json": "9adb75efada72e6fc4cb654e2935fdd4e19a3b4968b15c305dc5a0f72e713d9e",
+      "chat_template.jinja": "51f3f1e6ff53e0063ec18036401512c5f72ae2af2f443a166d558001db3057cc"
     },
     "structure": "1a08536dbfe85930752ed52c4b1ae9c4bd78f31a783450fd8de0e61402af0d13"
   },
@@ -149,7 +158,8 @@
     "revision": "bf46152c47f5dd20b896357cb51abc4c03b8ee8c",
     "files": {
       "tokenizer.json": "4667f2089529e8e7657cfb6d1c19910ae71ff5f28aa7ab2ff2763330affad795",
-      "tokenizer_config.json": "8925eabb556c1897ca1bed405f0612e735a56afcd4d77e76eb90fd771e706f9c"
+      "tokenizer_config.json": "8925eabb556c1897ca1bed405f0612e735a56afcd4d77e76eb90fd771e706f9c",
+      "chat_template.jinja": "7de1c58e208eda46e9c7f86397df37ec49883aeece39fb961e0a6b24088dd3c4"
     },
     "structure": "3d63a2978fb3f9944fb9b205aada86604fd1d81983c5bb7f322d9539403dac58"
   },
@@ -158,7 +168,8 @@
     "revision": "4e22d7e59e078e63a14f351efdc5232ed366b621",
     "files": {
       "tokenizer.json": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
-      "tokenizer_config.json": "950772223ebcf6247759538794ee2909b7335733c04a3466d25f0e4fc808a467"
+      "tokenizer_config.json": "950772223ebcf6247759538794ee2909b7335733c04a3466d25f0e4fc808a467",
+      "chat_template.jinja": "241c50d86bdfe5e43307da87f559cd2416aacd67a8de46c15acc0105ef2200b7"
     },
     "structure": "8439480189dce25e9d36b07651b0d3c7022685d57d29e21353c51cbbf91fe954"
   },
@@ -231,7 +242,8 @@
     "revision": "cbb2c7cfb52fa128a9660cb1a7a78e017899e115",
     "files": {
       "tokenizer.json": "9340665016419c825c4bdabbcc9acc43b7ca2c68ce142724afa829abb1be5efd",
-      "tokenizer_config.json": "27d01309c0ae7b5edb6511daabfcbf772b60e21c65cbb74d059acc76796f7897"
+      "tokenizer_config.json": "27d01309c0ae7b5edb6511daabfcbf772b60e21c65cbb74d059acc76796f7897",
+      "chat_template.jinja": "44f815868bf02fa458dd2f741a338046f4bf45f398eb6d067766726b9d96cce3"
     },
     "structure": "27ac27475ef2a5ed489ae8ea3bef9e44c7b9c3fa191fbe44b243d1bc04685815"
   },
@@ -294,7 +306,8 @@
     "revision": "bf77c3174f68ad409e1c2aa60daeb46e32d1c606",
     "files": {
       "tokenizer.json": "c6021eb6847e682f89aa52d5eb6e8c7d902a23acfc8137e25211cf84828f1592",
-      "tokenizer_config.json": "3d568e506d0905285ae90a3fdd1482be7b6d0bf0b8ca9514d75dad4257b0827a"
+      "tokenizer_config.json": "3d568e506d0905285ae90a3fdd1482be7b6d0bf0b8ca9514d75dad4257b0827a",
+      "chat_template.jinja": "ab7813c3abdd9cb655905a410728b26c7884eca45ddfab8d9f931553485a7862"
     },
     "structure": "338e1bd0b90cb4a3a2cd9592aadb74c11b602b20955338e09adf98df6496e51b"
   },
@@ -304,7 +317,8 @@
     "files": {
       "tokenizer_config.json": "5ba77d5822137ac3cb9337d2b84561d10425562cf8b8f2c74c91a832516a778d",
       "tiktoken.model": "b6c497a7469b33ced9c38afb1ad6e47f03f5e5dc05f15930799210ec050c5103",
-      "tokenization_kimi.py": "b52cbff687ee5b32c8c0551da9974c678d39be0f3c890d53727888557b850c1f"
+      "tokenization_kimi.py": "b52cbff687ee5b32c8c0551da9974c678d39be0f3c890d53727888557b850c1f",
+      "chat_template.jinja": "39e8c195b474c1a4148046f41fedd177b2ff8f420fa376e52fcdddb829e8f0c5"
     },
     "structure": "ebd7a474e64df4c9806466711c24e5630d0349f26eb7c847e7405555e67caa0e"
   },
@@ -313,7 +327,8 @@
     "revision": "2a6104622dd83ee7e424e7d218736021a56745bd",
     "files": {
       "tokenizer.json": "757622126525aeeb131756849d93298070ff3f0319c455ec8c5bb0f6b1cebbe8",
-      "tokenizer_config.json": "60e392fea8d47660584deb3c6a716aab7b9f11fed24bc494baf5eb7ba809e882"
+      "tokenizer_config.json": "60e392fea8d47660584deb3c6a716aab7b9f11fed24bc494baf5eb7ba809e882",
+      "chat_template.jinja": "86cd6e574dec52bf6d7e678c5b46ceb5223d68b3a1130bbbc09d0a2dc0909438"
     },
     "structure": "4eff45e87551dbcfca3caf28f1105a4c4175416e70554eb0327c871ad5cf0389"
   },
@@ -322,7 +337,8 @@
     "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
     "files": {
       "tokenizer.json": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
-      "tokenizer_config.json": "9279e942392b742d633c7adbb89ebe002c98399db8926a7af5125c726f404070"
+      "tokenizer_config.json": "9279e942392b742d633c7adbb89ebe002c98399db8926a7af5125c726f404070",
+      "chat_template.jinja": "a4c9919cbbd4acdd51ccffe22da049264b1b73e59055fa58811a99efbd7c8146"
     },
     "structure": "fa1cbbd08211d9badc9b21f709efaaf2b003f6a2c450ac87a282e6e062a88074"
   },
@@ -376,7 +392,8 @@
     "revision": "b4ce3d89d009b5a76ee8466717f708b327e3de75",
     "files": {
       "tokenizer.json": "ac2f41ef2444dec82fdc90e334f80543f298535005fe78aec7e8311ef86f84d0",
-      "tokenizer_config.json": "3d02f9e7f11d7d2e053811c35c725f975e36243c18784d91efb9952d189d0250"
+      "tokenizer_config.json": "3d02f9e7f11d7d2e053811c35c725f975e36243c18784d91efb9952d189d0250",
+      "chat_template.jinja": "2341a2d3b1f1b0ac92b6237d46e2fff495109bd3305cacdea54726f5e98411db"
     },
     "structure": "9525f0b57c5c2011dc17a031beb95b3b34f88b807f3757ba97c85b2e6d8468df"
   }

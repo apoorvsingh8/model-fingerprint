@@ -33,3 +33,18 @@ nav .brand{font:inherit;color:inherit}
   header nav img{width:32px;height:32px}
   header nav a:first-of-type{grid-column:2;margin-left:0}
 }
+
+.template-card{padding-block:12px}
+#template-panel>summary{font-size:18px;letter-spacing:-.02em}
+#template-panel a{color:var(--success);text-decoration:underline;text-underline-offset:3px}
+#template-panel li{margin-bottom:10px;color:var(--muted)}
+#template-panel ol{padding-left:22px}
+#template-panel code{font-size:.9em;color:var(--ink)}
+#template-input{margin-top:8px}
+#template-error{color:var(--danger)}
+#template-error:not(:empty){margin-block:12px}
+#template-results{border:0;border-radius:0;border-top:1px solid var(--line);margin:20px 0 0;padding:20px 0 4px;box-shadow:none;overflow-wrap:anywhere}
+#template-results .comparison{margin-bottom:12px}
+#template-results>.comparison table{min-width:0}
+#template-results details table{min-width:690px}
+@media(max-width:600px){#template-results td,#template-results th{padding:7px 3px}}

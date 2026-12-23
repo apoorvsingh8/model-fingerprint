@@ -20,7 +20,9 @@ def load(row):
         t.no_padding()
         t.no_truncation()
         return t.get_vocab_size(),lambda s:len(t.encode(s,add_special_tokens=False).ids)
-    row['structure']=hashlib.sha256(json.dumps(row['files'],sort_keys=True).encode()).hexdigest()
+    # Chat rendering assets do not change the tokenizer's structural identity.
+    encoder_files = {k: v for k, v in row['files'].items() if not k.endswith('.jinja')}
+    row['structure']=hashlib.sha256(json.dumps(encoder_files,sort_keys=True).encode()).hexdigest()
     if row['repo'].startswith('internlm'):
         import sentencepiece
         t=sentencepiece.SentencePieceProcessor(model_file=str(d/'tokenizer.model'))

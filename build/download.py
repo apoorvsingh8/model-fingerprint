@@ -12,7 +12,7 @@ def download(repo):
         m=json.loads(fetch('https://huggingface.co/api/models/'+repo,d/'meta'))
         sha=m['sha']
         files={}
-        for f in ['tokenizer.json','tokenizer_config.json','tokenizer.model','tiktoken.model','tokenizer-compat/tokenizer.json','tokenization_kimi.py','tokenization_chatglm.py']:
+        for f in ['tokenizer.json','tokenizer_config.json','tokenizer.model','tiktoken.model','tokenizer-compat/tokenizer.json','tokenization_kimi.py','tokenization_chatglm.py','chat_template.jinja','tokenizer-compat/chat_template.jinja']:
             if f=='tokenizer.model' and 'tokenizer.json' in files: continue
             if any(s['rfilename']==f for s in m['siblings']):
                 (d/f).parent.mkdir(exist_ok=True)

@@ -24,6 +24,22 @@
 <button class="primary" id="match" disabled>Identify tokenizer</button> <button id="line" hidden>Copy result line</button>
 <div role="alert" id="error"></div></section>
 <section hidden id="results" tabindex="-1"></section>
+<section class="template-card">
+<details id="template-panel"><summary>Compare chat templates <span>Optional · 8–12 requests</span></summary>
+<p>When models share a tokenizer, compare how their servers format conversations. This separate check can narrow a tie. A provider can change the template without changing the model.</p>
+<ol>
+<li><a href="./template_probe.py" download>Download the Python script</a> and review it. Only test endpoints you’re authorized to use.</li>
+<li>Set <code>BASE_URL</code> to an HTTPS address ending in <code>/v1</code> and set <code>MODEL</code>. For local testing, HTTP requires a literal loopback address. Enter your key at the hidden prompt or set <code>API_KEY</code>.</li>
+<li>Run the command below with Python 3.11 or newer. Your provider may charge for these calls.</li>
+</ol>
+<pre tabindex="0"><code>python3 template_probe.py</code></pre>
+<p>Add <code>--tools</code> to compare how a tool definition changes the count. The script never executes tools. Add <code>--prefill</code> to test an incomplete assistant reply. Each flag adds two calls. Use only options your server honors.</p>
+<label for="template-input">Paste the complete TEMPLATE v1 line</label>
+<textarea id="template-input" placeholder="TEMPLATE v1 […]" maxlength="512" autocomplete="off" spellcheck="false"></textarea>
+<button class="primary" id="template-compare">Compare templates</button>
+<div role="alert" id="template-error"></div>
+<section hidden id="template-results" tabindex="-1"></section>
+</details></section>
 <details class="help"><summary>How does matching work?</summary><p>We subtract the baseline from each prompt count to cancel fixed template overhead. Each exact difference earns one point. Smaller total absolute error breaks ties.</p><p>In the full 13-request test, a strong match needs 11 of 12 points and a lead of at least three. Nine or more points otherwise means likely. A lower score can indicate a missing family or variable prompt formatting. Adaptive Python stops when no group can reach nine points, when a group has at least nine and no rival can catch it, or after all probes. All comparisons run in this browser.</p></details>
 <details class="help"><summary>Reference families and vocabulary sizes</summary><div id="families"></div></details>
 </main></body></html>

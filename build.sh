@@ -4,6 +4,7 @@ cd "$(dirname "$0")"
 node --test tests/*.test.mjs
 python3 -B -m unittest discover -s eval
 mkdir -p dist
+cp site/template_probe.py site/template-reference.json dist/
 cp site/*.css site/*.svg site/*.woff2 site/*.txt site/LICENSE data/reference.json dist/
 for file in site/*.mjs site/index.html; do
   name=$(basename "$file" .mjs)
