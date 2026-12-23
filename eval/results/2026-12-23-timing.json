@@ -1,0 +1,404 @@
+{
+  "prompts": [
+    "Continue this short list: Monday, Tuesday,",
+    "The colors of a rainbow are",
+    "A recipe for bread usually includes",
+    "The planets in order from the Sun are",
+    "To learn a new language, first",
+    "Write the numbers from 1 to 40:",
+    "The story began on a bright morning when",
+    "A simple sorting algorithm works by",
+    "The main difference between addition and multiplication is"
+  ],
+  "orders": [
+    [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    [
+      0,
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1
+    ],
+    [
+      0,
+      5,
+      2,
+      7,
+      4,
+      1,
+      6,
+      3,
+      8
+    ]
+  ],
+  "rounds": [
+    [
+      [
+        {
+          "start_ns": 0,
+          "first_ns": 29329667,
+          "end_ns": 155424125,
+          "tokens": 32,
+          "warmup": false
+        },
+        {
+          "start_ns": 0,
+          "first_ns": 27427458,
+          "end_ns": 144436083,
+          "tokens": 32,
+          "warmup": false
+        },
+        {
+          "start_ns": 0,
+          "first_ns": 26736000,
+          "end_ns": 150820708,
+          "tokens": 32,
+          "warmup": false
+        },
+        {
+          "start_ns": 0,
+          "first_ns": 27920833,
+          "end_ns": 149585208,
+          "tokens": 32,
+          "warmup": false
+        },
+        {
+          "start_ns": 0,
+          "first_ns": 30543042,
+          "end_ns": 150393750,
+          "tokens": 32,
+          "warmup": false
+        },
+        {
+          "start_ns": 0,
+          "first_ns": 27536500,
+          "end_ns": 151519292,
+          "tokens": 32,
+          "warmup": false
+        },
+        {
+          "start_ns": 0,
+          "first_ns": 25816541,
+          "end_ns": 149021166,
+          "tokens": 32,
+          "warmup": false
+        },
+        {
+          "start_ns": 0,
+          "first_ns": 27610292,
+          "end_ns": 148422375,
+          "tokens": 32,
+          "warmup": false
+        }
+      ],
+      [
+        {
+          "start_ns": 0,
+          "first_ns": 29947500,
+          "end_ns": 160652834,
+          "tokens": 32,
+          "warmup": false
+        },
+        {
+          "start_ns": 0,
+          "first_ns": 28967208,
+          "end_ns": 170118458,
+          "tokens": 32,
+          "warmup": false
+        },
+        {
+          "start_ns": 0,
+          "first_ns": 30819875,
+          "end_ns": 177941625,
+          "tokens": 32,
+          "warmup": false
+        },
+        {
+          "start_ns": 0,
+          "first_ns": 28376042,
+          "end_ns": 169628042,
+          "tokens": 32,
+          "warmup": false
+        },
+        {
+          "start_ns": 0,
+          "first_ns": 34306667,
+          "end_ns": 175106375,
+          "tokens": 32,
+          "warmup": false
+        },
+        {
+          "start_ns": 0,
+          "first_ns": 28501875,
+          "end_ns": 170668416,
+          "tokens": 32,
+          "warmup": false
+        },
+        {
+          "start_ns": 0,
+          "first_ns": 29531833,
+          "end_ns": 171370750,
+          "tokens": 32,
+          "warmup": false
+        },
+        {
+          "start_ns": 0,
+          "first_ns": 28312416,
+          "end_ns": 169975500,
+          "tokens": 32,
+          "warmup": false
+        }
+      ]
+    ],
+    [
+      [
+        {
+          "start_ns": 0,
+          "first_ns": 24032583,
+          "end_ns": 155070458,
+          "tokens": 32,
+          "warmup": false
+        },
+        {
+          "start_ns": 0,
+          "first_ns": 30065833,
+          "end_ns": 153894541,
+          "tokens": 32,
+          "warmup": false
+        },
+        {
+          "start_ns": 0,
+          "first_ns": 24996625,
+          "end_ns": 147294792,
+          "tokens": 32,
+          "warmup": false
+        },
+        {
+          "start_ns": 0,
+          "first_ns": 27736875,
+          "end_ns": 151228291,
+          "tokens": 32,
+          "warmup": false
+        },
+        {
+          "start_ns": 0,
+          "first_ns": 30141833,
+          "end_ns": 148152417,
+          "tokens": 32,
+          "warmup": false
+        },
+        {
+          "start_ns": 0,
+          "first_ns": 25540583,
+          "end_ns": 147923792,
+          "tokens": 32,
+          "warmup": false
+        },
+        {
+          "start_ns": 0,
+          "first_ns": 22116667,
+          "end_ns": 145736042,
+          "tokens": 32,
+          "warmup": false
+        },
+        {
+          "start_ns": 0,
+          "first_ns": 27738417,
+          "end_ns": 150410084,
+          "tokens": 32,
+          "warmup": false
+        }
+      ],
+      [
+        {
+          "start_ns": 0,
+          "first_ns": 30378417,
+          "end_ns": 162664084,
+          "tokens": 32,
+          "warmup": false
+        },
+        {
+          "start_ns": 0,
+          "first_ns": 30061334,
+          "end_ns": 159060292,
+          "tokens": 32,
+          "warmup": false
+        },
+        {
+          "start_ns": 0,
+          "first_ns": 29481792,
+          "end_ns": 160342917,
+          "tokens": 32,
+          "warmup": false
+        },
+        {
+          "start_ns": 0,
+          "first_ns": 27866542,
+          "end_ns": 160307750,
+          "tokens": 32,
+          "warmup": false
+        },
+        {
+          "start_ns": 0,
+          "first_ns": 36909917,
+          "end_ns": 165416875,
+          "tokens": 32,
+          "warmup": false
+        },
+        {
+          "start_ns": 0,
+          "first_ns": 30032708,
+          "end_ns": 162206458,
+          "tokens": 32,
+          "warmup": false
+        },
+        {
+          "start_ns": 0,
+          "first_ns": 28284125,
+          "end_ns": 161092709,
+          "tokens": 32,
+          "warmup": false
+        },
+        {
+          "start_ns": 0,
+          "first_ns": 26578625,
+          "end_ns": 159450875,
+          "tokens": 32,
+          "warmup": false
+        }
+      ]
+    ],
+    [
+      [
+        {
+          "start_ns": 0,
+          "first_ns": 25032334,
+          "end_ns": 145912500,
+          "tokens": 32,
+          "warmup": false
+        },
+        {
+          "start_ns": 0,
+          "first_ns": 28169375,
+          "end_ns": 147802333,
+          "tokens": 32,
+          "warmup": false
+        },
+        {
+          "start_ns": 0,
+          "first_ns": 26089708,
+          "end_ns": 150370750,
+          "tokens": 32,
+          "warmup": false
+        },
+        {
+          "start_ns": 0,
+          "first_ns": 26096875,
+          "end_ns": 146272541,
+          "tokens": 32,
+          "warmup": false
+        },
+        {
+          "start_ns": 0,
+          "first_ns": 28935917,
+          "end_ns": 148158750,
+          "tokens": 32,
+          "warmup": false
+        },
+        {
+          "start_ns": 0,
+          "first_ns": 25325916,
+          "end_ns": 149654916,
+          "tokens": 32,
+          "warmup": false
+        },
+        {
+          "start_ns": 0,
+          "first_ns": 24586459,
+          "end_ns": 145348500,
+          "tokens": 32,
+          "warmup": false
+        },
+        {
+          "start_ns": 0,
+          "first_ns": 24277917,
+          "end_ns": 144794792,
+          "tokens": 32,
+          "warmup": false
+        }
+      ],
+      [
+        {
+          "start_ns": 0,
+          "first_ns": 27196834,
+          "end_ns": 159137709,
+          "tokens": 32,
+          "warmup": false
+        },
+        {
+          "start_ns": 0,
+          "first_ns": 29265041,
+          "end_ns": 159043750,
+          "tokens": 32,
+          "warmup": false
+        },
+        {
+          "start_ns": 0,
+          "first_ns": 29797666,
+          "end_ns": 160452916,
+          "tokens": 32,
+          "warmup": false
+        },
+        {
+          "start_ns": 0,
+          "first_ns": 26780833,
+          "end_ns": 158333500,
+          "tokens": 32,
+          "warmup": false
+        },
+        {
+          "start_ns": 0,
+          "first_ns": 37336375,
+          "end_ns": 164332500,
+          "tokens": 32,
+          "warmup": false
+        },
+        {
+          "start_ns": 0,
+          "first_ns": 29481334,
+          "end_ns": 161789709,
+          "tokens": 32,
+          "warmup": false
+        },
+        {
+          "start_ns": 0,
+          "first_ns": 30901708,
+          "end_ns": 161911250,
+          "tokens": 32,
+          "warmup": false
+        },
+        {
+          "start_ns": 0,
+          "first_ns": 27438708,
+          "end_ns": 159538125,
+          "tokens": 32,
+          "warmup": false
+        }
+      ]
+    ]
+  ]
+}
