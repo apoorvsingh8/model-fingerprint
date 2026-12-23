@@ -167,7 +167,7 @@ $$
 H_p=-\sum_{v:n_{p,v}>0}q_{p,v}\log_2 q_{p,v}.
 $$
 
-Order histogram buckets by frequency before summing their entropy contributions so equivalent frequency distributions are evaluated consistently. Break equal-entropy ties by choosing the lowest unused slot index within the selected set.
+For a fixed number of viable groups, maximizing entropy is equivalent to minimizing the product of each nonempty bucket size raised to its own size. Comparing these integer products avoids rounding errors, even when different histograms have identical entropy. Break equal-entropy ties by choosing the lowest unused slot index within the selected set.
 
 When only one viable group remains, every unused slot has zero predicted entropy. The lowest unused slot is selected until a stopping condition is satisfied. Zero entropy alone is insufficient grounds to stop.
 
