@@ -44,3 +44,11 @@ Set PIN to the saved digest. Repeat with `blind` and its own predictions. Replay
 The tokenizer ranks groups by exact delta matches, breaking ties by total absolute error and then reference order. It abstains below nine matches. Combined rankings sum reciprocal ranks across participating signals. A tie broken by order provides no evidence for distinguishing individual models.
 
 Top-1 and top-3 count an abstention as correct for an unknown case. Unknown correctness uses only unknown cases as its denominator. Optional `confidence` values estimate the probability that each signal's first decision is correct, including abstentions. Expected calibration error uses ten equal-width bins and only supplied probabilities. Check the calibrated case count in JSON. Repeated measurements increase the row count without increasing the number of independent checkpoints.
+
+## Comparing two runs
+
+Use `compare(cases, split, baseline, candidate, groups)` in [paired.py](../eval/paired.py) after verifying the frozen manifest and reference. Pass the full case list and a list of group names. Each arm uses accounting records with an additional `ranking` array. Baseline rows must have empty routes. Both arms must use identical ordinary counts for each shared alias. See [synthetic examples](../eval/test_paired.py).
+
+Accounting covers every submitted row in each arm. Accuracy and mean request cost use only aliases present in both arms. Read the missing counts and complete checkpoint count first. A missing difficult case can inflate a paired score. An undefined ratio appears as null. When both arms replay the same measurements, their request costs describe separate strategies. Adding those costs would double-count shared requests.
+
+The review flag requires complete blind coverage, known and unknown cases, no invalid or quarantined measurements and no individual top-1 losses. Improvements elsewhere cannot cancel a loss. The flag does not verify the source of a ranking, prove that every intended panel ran, measure member-level resolution or authorize a release.
