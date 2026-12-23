@@ -37,3 +37,11 @@ See [Custom references](custom-references.md) to compare your own token counts a
 See [Offline evaluation](evaluation.md) to test a reference against labeled cases.
 
 See [Accessibility and page weight](accessibility.md) for the local browser audit and its limits.
+
+## Signal methods
+
+- [Extended vocabulary](signals/extended-vocabulary.md) explains marker controls and when they narrow the candidate list.
+- [Conversation templates](signals/chat-template.md) separates fixed offsets from changes in message structure.
+- [Probability](signals/probability.md) works through next-token distances on shared alternatives.
+- [Behavior](signals/behavioural.md) distinguishes agreement on answers from agreement on checks.
+- [Performance](signals/performance.md) explains why timing gets zero weight.
