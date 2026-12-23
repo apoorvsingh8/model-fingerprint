@@ -18,7 +18,7 @@
 <small>Interpret a test</small>
 <a href="#method">How counts work</a><a href="#example">Interactive example</a>
 <a href="#scoring">Scoring and ties</a><a href="#coverage">Model directory</a>
-<a href="#limits">What a match means</a><a href="#playground">Tokenizer playground</a><a href="#templates">Compare chat templates</a>
+<a href="#limits">What a match means</a><a href="#playground">Tokenizer playground</a><a href="#models">Compare models</a><a href="#templates">Compare chat templates</a>
 <a href="#extended">When several models tie</a>
 <small>Technical reference</small>
 <a href="#build">Building the reference</a><a href="#audit">Reproduce a score</a>
@@ -240,6 +240,12 @@ lead  = best score − second-best score</code></pre>
 <article id="playground"><h2>Tokenizer playground</h2>
 <p>In builds with the playground enabled, follow the playground link on the identification page. Choose two tokenizers, review the download sizes and licenses, then load them. Enter text and select <strong>Compare text</strong>. Your text stays in the browser and comparisons work offline while the tab remains open.</p>
 <p>Each chip shows the token ID and its bytes. Whitespace uses escapes. Hex bytes mark partial UTF-8 characters. Qwen normalizes ordinary text to NFC. Counts exclude chat formatting. Shared IDs alone cannot identify model weights.</p>
+</article>
+<article id="models"><h2>Compare models</h2>
+<p>From the playground, choose <strong>Models</strong> and select <strong>Compare</strong> to load the catalog. Start with Glimmer and Spark or select any two of the 42 pinned models. After the first comparison you can switch pairs offline while the page remains open.</p>
+<p>Glimmer, Spark and Llama 4 Scout share 200,000 base entries at the same IDs. All 120 wrapped probes give the same baseline-subtracted counts. Glimmer and Spark share only 15 added strings. Each shares nine with Scout. A server can treat those strings differently or reject them.</p>
+<p>Vocabulary overlap covers 39 dictionaries. Jaccard similarity divides shared strings by all distinct strings across both dictionaries. Missing data appears as unknown. The examples show up to five of the largest differences in baseline-subtracted counts.</p>
+<p>Expand the template counts to compare offline variants against their user-only baselines. Declared ancestry follows model card parent links only. Configured positions and modality settings do not establish endpoint capabilities. Check the source revision and license terms before reuse.</p>
 </article>
 <article id="templates"><h2>Compare chat templates</h2>
 <p>This optional panel compares prompt token counts with a public chat template catalog. It works independently of the tokenizer workflow and uses a separate reference.</p>

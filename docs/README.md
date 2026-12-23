@@ -12,6 +12,8 @@ See [Extended tokenizer references](extended.md) for the offline marker comparis
 
 See [Tokenizer playground](playground.md) to compare three tokenizers locally without a model endpoint.
 
+See [Compare models and trace declared parents](model-comparison.md) for vocabulary overlap, template counts and model card evidence.
+
 ## Script settings
 
 | Setting | What to provide |

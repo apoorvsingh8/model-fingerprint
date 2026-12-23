@@ -91,7 +91,7 @@ async function loadReference(){
   observer?.disconnect()
  }catch{
   $('verdict').textContent='Sample unavailable. Reload the guide and check the reference version.'
-  if(!$('total').textContent)$('total').textContent='Reference unavailable. Reload the guide.'
+  $('total').textContent='Directory unavailable. Type in the filter to retry.'
  }finally{
   loading=false
  }

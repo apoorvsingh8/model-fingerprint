@@ -45,6 +45,8 @@ Their added tokens differ, so text containing added literals can reveal differen
 
 The playground compares tokenizer behavior. It cannot identify model weights or establish training ancestry. See the [lineage study](../research/lineage.md) for the pinned comparisons and their limits.
 
+Open [Models](model-comparison.md) in the same explorer to compare evidence across the full catalog. The three local encoders are a subset of that catalog.
+
 ## Verification and licenses
 
 - [Playground evaluation results](../eval/results/2026-12-23-playground.md)

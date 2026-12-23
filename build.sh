@@ -29,6 +29,8 @@ done
 if [ "${WITH_PLAYGROUND:-0}" = 1 ]; then
   sed 's/\.mjs/.js/g' site/explore.html > dist/explore.html
 fi
+mkdir -p dist/docs
+cp site/docs/index.html site/docs/guide.js site/docs/guide.css data/sources.json dist/docs/
 # Keep the selector usable before the first reference request.
 python3 - <<'OPTIONS'
 from html import escape
@@ -44,9 +46,11 @@ page = path.read_text(encoding="utf-8")
 page = page.replace('<span id="stats"></span>', f'<span id="stats">{stats}</span>')
 page = page.replace('Restore a set by ID</option>', 'Restore a set by ID</option>' + options)
 path.write_text(page, encoding="utf-8")
+guide = Path("dist/docs/index.html")
+marker = '<p id="total" role="status">'
+summary = stats + " · " + escape(str(ref["version"]))
+guide.write_text(guide.read_text(encoding="utf-8").replace(marker, marker + summary), encoding="utf-8")
 OPTIONS
-mkdir -p dist/docs
-cp site/docs/index.html site/docs/guide.js site/docs/guide.css data/sources.json dist/docs/
 chmod -R a+rX dist
 du -sh dist
 
